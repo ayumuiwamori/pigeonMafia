@@ -6,7 +6,7 @@ public class StartButtonn : MonoBehaviour
     
     public void onClickStartButton()
     {
-        SceneManager.LoadScene("q");
+        SceneManager.LoadScene("GameSeen1");
     }
 
 
