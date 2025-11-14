@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.Rendering.Universal; // Light2Dを使うために必要
+using UnityEngine.UI;  // UIコンポーネントを使用するために追加
 
 public class PlayerController : MonoBehaviour
 {
@@ -13,6 +14,9 @@ public class PlayerController : MonoBehaviour
     public float K_batteryRechargeRate = 2f; // 秒あたりの回復量
     private float K_currentBattery;
 
+    // UIのTextコンポーネントを参照するための変数を追加
+    public Text K_batteryText;  // バッテリー残量を表示するためのTextコンポーネント
+
     void Start()
     {
         K_currentBattery = K_maxBattery;
@@ -21,6 +25,11 @@ public class PlayerController : MonoBehaviour
         {
             K_flashlight.enabled = false; // 初期状態はOFF
         }
+
+        if (K_batteryText != null)
+        {
+            K_batteryText.text = $"Battery: {K_currentBattery:F0}/{K_maxBattery}"; // 初期バッテリー残量を整数のみで表示
+        }
     }
 
     void Update()
@@ -28,6 +37,7 @@ public class PlayerController : MonoBehaviour
         PlayerMove();
         LightMove();
         Debug.Log(K_currentBattery);
+        UpdateBatteryUI();  // バッテリー残量をUIに表示
     }
     void PlayerMove()
     {
@@ -70,7 +80,6 @@ public class PlayerController : MonoBehaviour
         {
             if (K_flashlight != null)
             {
-                Debug.Log("RIGHT");
                 // バッテリーが残っている時のみON可能
                 if (K_currentBattery > 0f)
                 {
@@ -94,7 +103,7 @@ public class PlayerController : MonoBehaviour
         // バッテリー残量に応じて明るさを変化させる
         if (K_flashlight != null)
         {
-            float intensity = Mathf.Lerp(0.2f, 1f, K_currentBattery / K_maxBattery);
+            float intensity = Mathf.Lerp(0.2f, 5f, K_currentBattery / K_maxBattery);
             K_flashlight.intensity = intensity;
         }
     }
@@ -102,6 +111,34 @@ public class PlayerController : MonoBehaviour
     public void RechargeBattery(float K_amount)
     {
         K_currentBattery = Mathf.Min(K_currentBattery + K_amount, K_maxBattery);
-        Debug.Log($"電池を拾った！ 残量: {K_currentBattery:F1}/{K_maxBattery}");
+        Debug.Log($"電池を拾った！ 残量: {K_currentBattery:F0}/{K_maxBattery}");
+    }
+
+    // バッテリー残量をUIに更新するメソッド
+    void UpdateBatteryUI()
+    {
+        if (K_batteryText != null)
+        {
+            // 基本表示
+            K_batteryText.text = $"電源: {K_currentBattery:F0}/{K_maxBattery}％";
+
+            // バッテリー 10 以下 → 赤 & 警告強
+            if (K_currentBattery == 0f)
+            {
+                K_batteryText.color = Color.red;
+                K_batteryText.text += "  <バッテリー切れ>";
+            }
+            // バッテリー 20 以下 → 黄 & 警告弱
+            else if (K_currentBattery <= 20f)
+            {
+                K_batteryText.color = Color.yellow;
+                K_batteryText.text += "  <注意>";
+            }
+            // 通常
+            else
+            {
+                K_batteryText.color = Color.green;
+            }
+        }
     }
 }
