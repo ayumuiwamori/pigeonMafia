@@ -12,7 +12,7 @@ EditorBuildSettings:
     path: Assets/MURATA/Seens/OptionSeen.unity
     guid: 8603199a4bb571c4ea11921786237542
   - enabled: 1
-    path: Assets/MURATA/Seens/MURATA.unity
+    path: Assets/MURATA/Seens/Title.unity
     guid: 6493fa3bc4ec934429775526d1fe6e76
   - enabled: 1
     path: Assets/MURATA/Seens/q.unity
@@ -20,6 +20,9 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/MURATA/Seens/GameSeen1.unity
     guid: 838e94e9b5b908b45a468302fdfca648
+  - enabled: 1
+    path: Assets/MURATA/Seens/Staff.unity
+    guid: b60e65551b747fa469b694b11643bb20
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
   m_UseUCBPForAssetBundles: 0
