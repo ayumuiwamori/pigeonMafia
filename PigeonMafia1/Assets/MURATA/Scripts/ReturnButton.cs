@@ -6,7 +6,7 @@ public class ReturntButton : MonoBehaviour
     
     public void onClickStartButton()
     {
-        SceneManager.LoadScene("MURATA");
+        SceneManager.LoadScene("Title");
     }
 
 

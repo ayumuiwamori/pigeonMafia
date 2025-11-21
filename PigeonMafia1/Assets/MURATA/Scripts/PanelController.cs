@@ -3,19 +3,19 @@ using UnityEngine;
 public class PanelController : MonoBehaviour
 {
     [SerializeField] GameObject configPanel;
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
-    {
-        
-    }
 
-    // Update is called once per frame
     void Update()
     {
         if (Input.GetKeyDown(KeyCode.Escape))
         {
-            configPanel.SetActive(!configPanel.activeSelf);
-            
+            if (configPanel != null) // null チェックを追加
+            {
+                configPanel.SetActive(!configPanel.activeSelf);
+            }
+            else
+            {
+                Debug.LogWarning("configPanel が割り当てられていません！");
+            }
         }
     }
 }

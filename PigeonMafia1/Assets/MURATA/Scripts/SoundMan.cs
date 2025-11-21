@@ -1,12 +1,15 @@
+using System.Collections;
 using UnityEngine;
 using UnityEngine.Audio;
-using System.Collections;
+using UnityEngine.SceneManagement;
 public class SoundMan : MonoBehaviour
 
 {
+
+    public static SoundMan Instance;
+
     [SerializeField]
     AudioMixer mixer;
-
     void Start()
     {
 
@@ -16,6 +19,20 @@ public class SoundMan : MonoBehaviour
     {
 
     }
+
+    private void Awake()
+    {
+        if (Instance != null && Instance != this)
+        {
+            Destroy(gameObject);
+            return;
+        }
+
+        Instance = this;
+        DontDestroyOnLoad(gameObject);
+    }
+
+
 
     public void ChangeBGMVol(float v)
     {
