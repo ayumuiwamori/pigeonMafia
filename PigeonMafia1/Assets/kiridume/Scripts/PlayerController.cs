@@ -17,9 +17,13 @@ public class PlayerController : MonoBehaviour
     // UIのTextコンポーネントを参照するための変数を追加
     public Text K_batteryText;  // バッテリー残量を表示するためのTextコンポーネント
 
+    private Animator K_Walk;
+
     void Start()
     {
         K_currentBattery = K_maxBattery;
+
+        K_Walk=GetComponent<Animator>();
 
         if (K_flashlight != null)
         {
@@ -36,7 +40,7 @@ public class PlayerController : MonoBehaviour
     {
         PlayerMove();
         LightMove();
-        Debug.Log(K_currentBattery);
+        
         UpdateBatteryUI();  // バッテリー残量をUIに表示
     }
     void PlayerMove()
@@ -46,7 +50,9 @@ public class PlayerController : MonoBehaviour
         if (Input.GetKey(KeyCode.W))
         {
             moveDir += Vector3.up;
+            K_Walk.SetBool("Walk",true);
         }
+        else { K_Walk.SetBool("Walk", false); }
         if (Input.GetKey(KeyCode.S))
         {
             moveDir += Vector3.down;
