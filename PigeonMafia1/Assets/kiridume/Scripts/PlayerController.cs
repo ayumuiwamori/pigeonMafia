@@ -36,7 +36,7 @@ public class PlayerController : MonoBehaviour
     {
         PlayerMove();
         LightMove();
-        Debug.Log(K_currentBattery);
+        
         UpdateBatteryUI();  // バッテリー残量をUIに表示
     }
     void PlayerMove()
