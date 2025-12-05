@@ -50,24 +50,29 @@ public class PlayerController : MonoBehaviour
         if (Input.GetKey(KeyCode.W))
         {
             moveDir += Vector3.up;
-            K_Walk.SetBool("Walk",true);
         }
-        else { K_Walk.SetBool("Walk", false); }
         if (Input.GetKey(KeyCode.S))
         {
             moveDir += Vector3.down;
-            K_Walk.SetBool("Walk", true);
         }
         if (Input.GetKey(KeyCode.A))
         {
             moveDir += Vector3.left;
-            K_Walk.SetBool("Walk", true);
         }
         if (Input.GetKey(KeyCode.D))
         {
             moveDir += Vector3.right;
-            K_Walk.SetBool("Walk", true);
         }
+
+        // アニメーション用パラメータ設定
+        Vector2 animDir = new Vector2(moveDir.x, moveDir.y);
+
+        if (animDir.sqrMagnitude > 1)
+            animDir.Normalize();  // 斜めの時に 1.4 → 1 の補正
+
+        K_Walk.SetFloat("MoveX", animDir.x);
+        K_Walk.SetFloat("MoveY", animDir.y);
+        K_Walk.SetBool("IsMoving", animDir.sqrMagnitude > 0.01f);
 
         // 移動
         if (moveDir != Vector3.zero)
