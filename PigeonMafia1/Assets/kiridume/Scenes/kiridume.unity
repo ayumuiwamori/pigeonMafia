@@ -209,38 +209,11 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &324077158 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 2407826305381109782, guid: 05b1bfe6979bba242a5edce47d09f4ee, type: 3}
-  m_PrefabInstance: {fileID: 6251440992534827064}
-  m_PrefabAsset: {fileID: 0}
 --- !u!4 &324077161 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 2823011390056093291, guid: 05b1bfe6979bba242a5edce47d09f4ee, type: 3}
   m_PrefabInstance: {fileID: 6251440992534827064}
   m_PrefabAsset: {fileID: 0}
---- !u!95 &324077165
-Animator:
-  serializedVersion: 7
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 324077158}
-  m_Enabled: 1
-  m_Avatar: {fileID: 0}
-  m_Controller: {fileID: 9100000, guid: 207d34b158f3ddd42ae417c2305c9679, type: 2}
-  m_CullingMode: 0
-  m_UpdateMode: 0
-  m_ApplyRootMotion: 0
-  m_LinearVelocityBlending: 0
-  m_StabilizeFeet: 0
-  m_AnimatePhysics: 0
-  m_WarningMessage: 
-  m_HasTransformHierarchy: 1
-  m_AllowConstantClipSamplingOptimization: 1
-  m_KeepAnimatorStateOnDisable: 0
-  m_WriteDefaultValuesOnDisable: 0
 --- !u!1 &484558112
 GameObject:
   m_ObjectHideFlags: 0
@@ -1039,7 +1012,7 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 925316968}
   m_CullTransparentMesh: 1
---- !u!43 &997209460
+--- !u!43 &1266058962
 Mesh:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -1627,7 +1600,7 @@ MonoBehaviour:
     rid: 4858900530573606977
   m_ShadowCastingSource: 2
   m_ShadowMesh:
-    m_Mesh: {fileID: 997209460}
+    m_Mesh: {fileID: 1266058962}
     m_LocalBounds:
       m_Center: {x: 0, y: 0, z: 0}
       m_Extent: {x: 0.44999695, y: 0.44999695, z: 0}
@@ -1734,10 +1707,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
-    - target: {fileID: 1026637078806359178, guid: 05b1bfe6979bba242a5edce47d09f4ee, type: 3}
-      propertyPath: m_Sprite
-      value: 
-      objectReference: {fileID: -2138278861034803948, guid: caa2537a66db8a94294c88662eff4a67, type: 3}
     - target: {fileID: 1644091396419026773, guid: 05b1bfe6979bba242a5edce47d09f4ee, type: 3}
       propertyPath: K_batteryText
       value: 
@@ -1745,14 +1714,6 @@ PrefabInstance:
     - target: {fileID: 2407826305381109782, guid: 05b1bfe6979bba242a5edce47d09f4ee, type: 3}
       propertyPath: m_Name
       value: Player
-      objectReference: {fileID: 0}
-    - target: {fileID: 2823011390056093291, guid: 05b1bfe6979bba242a5edce47d09f4ee, type: 3}
-      propertyPath: m_LocalScale.x
-      value: 0.2
-      objectReference: {fileID: 0}
-    - target: {fileID: 2823011390056093291, guid: 05b1bfe6979bba242a5edce47d09f4ee, type: 3}
-      propertyPath: m_LocalScale.y
-      value: 0.2
       objectReference: {fileID: 0}
     - target: {fileID: 2823011390056093291, guid: 05b1bfe6979bba242a5edce47d09f4ee, type: 3}
       propertyPath: m_LocalPosition.x
@@ -1794,29 +1755,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 5242536189516667641, guid: 05b1bfe6979bba242a5edce47d09f4ee, type: 3}
-      propertyPath: m_Size.x
-      value: 4
-      objectReference: {fileID: 0}
-    - target: {fileID: 5242536189516667641, guid: 05b1bfe6979bba242a5edce47d09f4ee, type: 3}
-      propertyPath: m_Size.y
-      value: 8
-      objectReference: {fileID: 0}
-    - target: {fileID: 5242536189516667641, guid: 05b1bfe6979bba242a5edce47d09f4ee, type: 3}
-      propertyPath: m_SpriteTilingProperty.oldSize.x
-      value: 4.36
-      objectReference: {fileID: 0}
-    - target: {fileID: 5242536189516667641, guid: 05b1bfe6979bba242a5edce47d09f4ee, type: 3}
-      propertyPath: m_SpriteTilingProperty.oldSize.y
-      value: 9.39
-      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 2407826305381109782, guid: 05b1bfe6979bba242a5edce47d09f4ee, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 324077165}
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 05b1bfe6979bba242a5edce47d09f4ee, type: 3}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:

@@ -56,14 +56,17 @@ public class PlayerController : MonoBehaviour
         if (Input.GetKey(KeyCode.S))
         {
             moveDir += Vector3.down;
+            K_Walk.SetBool("Walk", true);
         }
         if (Input.GetKey(KeyCode.A))
         {
             moveDir += Vector3.left;
+            K_Walk.SetBool("Walk", true);
         }
         if (Input.GetKey(KeyCode.D))
         {
             moveDir += Vector3.right;
+            K_Walk.SetBool("Walk", true);
         }
 
         // ˆÚ“®
