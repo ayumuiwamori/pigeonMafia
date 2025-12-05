@@ -32,9 +32,9 @@ public class Interect : MonoBehaviour
     }
     public enum ItemType
     {
-        Wood,
-        Stone,
-        ThrowAxe
+       BOSS_Hint1,
+              BOSS_Hint2,
+              BOSS_Hint3
     }
 
     [SerializeField] private ItemType type;

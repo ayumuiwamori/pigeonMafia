@@ -16,7 +16,7 @@ public class OwnedItemsData : MonoBehaviour
         if (Instance == null)
         {
             Instance = this;
-            Load();  // ここでロード
+            // ここでロード
         }
         else
         {
@@ -51,10 +51,7 @@ public class OwnedItemsData : MonoBehaviour
             item = new ItemData { Type = type, Number = 1 };
             OwnedItems.Add(item);
         }
-        else
-        {
-            item.Number++;
-        }
+       
     }
 }
 
