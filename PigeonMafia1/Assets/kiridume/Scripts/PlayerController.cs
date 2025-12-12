@@ -40,9 +40,9 @@ public class PlayerController : MonoBehaviour
     {
         PlayerMove();
         LightMove();
-        
         UpdateBatteryUI();  // バッテリー残量をUIに表示
     }
+
     void PlayerMove()
     {
         Vector3 moveDir = Vector3.zero;
@@ -64,26 +64,34 @@ public class PlayerController : MonoBehaviour
             moveDir += Vector3.right;
         }
 
-        // アニメーション用パラメータ設定
-        Vector2 animDir = new Vector2(moveDir.x, moveDir.y);
-
-        if (animDir.sqrMagnitude > 1)
-            animDir.Normalize();  // 斜めの時に 1.4 → 1 の補正
-
-        K_Walk.SetFloat("MoveX", animDir.x);
-        K_Walk.SetFloat("MoveY", animDir.y);
-        K_Walk.SetBool("IsMoving", animDir.sqrMagnitude > 0.01f);
-
-        // 移動
-        if (moveDir != Vector3.zero)
+        // アニメーション制御（方法B）
+        if (moveDir == Vector3.zero)
         {
+            K_Walk.Play("Idle_Player");
+        }
+        else
+        {
+            // 方向判定 → Animator.Play
+            if (Mathf.Abs(moveDir.x) > Mathf.Abs(moveDir.y))
+            {
+                // 横方向
+                if (moveDir.x > 0)
+                    K_Walk.Play("WalkRight_Player");
+                else
+                    K_Walk.Play("WalkLeft_Player");
+            }
+            else
+            {
+                // 縦方向
+                if (moveDir.y > 0)
+                    K_Walk.Play("WalkUp_Player");
+                else
+                    K_Walk.Play("WalkDown_Player");
+            }
+
+            // 移動処理
             moveDir.Normalize();
             transform.Translate(moveDir * K_moveSpeed * Time.deltaTime, Space.World);
-
-            // 向きを移動方向に合わせる
-            float angle = Mathf.Atan2(moveDir.y, moveDir.x) * Mathf.Rad2Deg;
-            transform.rotation = Quaternion.Euler(0, 0, angle - 90f);
-            // ↑ スプライトの「上」が前なら -90f。右が前なら 0f にする。
         }
     }
 
