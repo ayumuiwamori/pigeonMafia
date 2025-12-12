@@ -2,49 +2,64 @@ using DG.Tweening;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.UI;
 [RequireComponent(typeof(Collider2D))]
 public class Interect : MonoBehaviour
 {
-    [SerializeField]
-    GameObject InteractTextUI;
-  
-    GameObject LockonTarget;
+    [SerializeField] private Image ImagePrefab;
 
 
+    private GameObject lockonTarget;
+    private Collider2D colliderCache;
+    private Transform transformCache;
+    private bool isPlayerInRange;
+
+    // Awake is called when the script instance is being loaded
+    void Awake()
+    {
+        colliderCache = GetComponent<Collider2D>();
+        transformCache = transform;
+
+        if (colliderCache != null)
+        {
+            colliderCache.isTrigger = true; // トリガとして扱う
+        }
+    }
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        if (InteractTextUI != null)
+        if (ImagePrefab != null) // 最初はイメージを非表示に
         {
-            InteractTextUI.SetActive(false);
+            ImagePrefab.gameObject.SetActive(false);
+            ImagePrefab.enabled = false;
         }
+
     }
 
     void Update()
     {
-        if(Input.GetKeyDown(KeyCode.E)&& (LockonTarget != null))
+        if (isPlayerInRange && Input.GetKeyDown(KeyCode.E)) // Eキーを押したらアイテムを拾う
         {
-            
-                PickItem();
-            
+            PickItem();
         }
     }
-    public enum ItemType
+
+    public enum ItemType // アイテムの種類
     {
-       BOSS_Hint1,
-              BOSS_Hint2,
-              BOSS_Hint3
+        BOSS_Hint1,
+        BOSS_Hint2,
+        BOSS_Hint3
     }
 
     [SerializeField] private ItemType type;
 
-    public void Initialize()
+    public void Initialize()  // アイテムの近くにいったら獲得できるようにする
     {
-        Collider2D colliderCache = GetComponent<Collider2D>();
+        if (colliderCache == null) colliderCache = GetComponent<Collider2D>();
         colliderCache.enabled = false;
 
-        Transform transformCache = transform;
+        if (transformCache == null) transformCache = transform;
         Vector3 dropPosition = transformCache.localPosition +
                                new Vector3(Random.Range(-1f, 1f), 0f, Random.Range(-1f, 1f));
 
@@ -57,31 +72,32 @@ public class Interect : MonoBehaviour
 
         sequence.OnComplete(() => { colliderCache.enabled = true; });
     }
-    // Update is called once per frame
-    
-    public void OnTriggerEnter2D(Collider2D collision)　　//collの範囲内でimageを表示
+
+    // 他のオブジェクトがトリガーに入ったとき
+    public void OnTriggerEnter2D(Collider2D collision)
     {
-
-        if (InteractTextUI != null)
-        {
-            InteractTextUI.SetActive(true);
-        }
-
-
+        Debug.Log($"OnTriggerEnter2D: '{gameObject.name}' collided with '{collision.gameObject.name}' (Tag={collision.gameObject.tag})");
 
         if (!collision.CompareTag("Player"))
         {
-            LockonTarget =collision.gameObject;
-            if (InteractTextUI != null)
-            {
-                InteractTextUI.SetActive(true);
-            }
+            return;
         }
 
-           
-            
-        
+        lockonTarget = collision.gameObject;
+        isPlayerInRange = true;
+
+        if (ImagePrefab != null)
+        {
+            Debug.Log("Interect: enabling ImagePrefab");
+            ImagePrefab.gameObject.SetActive(true);
+            ImagePrefab.enabled = true;
+        }
+        else
+        {
+            Debug.LogWarning("Interect: ImagePrefab is not assigned in inspector.");
+        }
     }
+
     void PickItem()
     {
         OwnedItemsData.Instance.Add(type);
@@ -94,15 +110,25 @@ public class Interect : MonoBehaviour
 
         Destroy(gameObject);
         Debug.Log("なんかアイテムを拾った！！");
-        //何らかのアイテムを取得
     }
+
     public void OnTriggerExit2D(Collider2D collision)
     {
+        Debug.Log($"OnTriggerExit2D: '{gameObject.name}' exit by '{collision.gameObject.name}' (Tag={collision.gameObject.tag})");
 
-        if (InteractTextUI != null)
+        if (!collision.CompareTag("Player"))
         {
-            InteractTextUI.SetActive(false);
+            return;
+        }
+
+        lockonTarget = null;
+        isPlayerInRange = false;
+
+        if (ImagePrefab != null)
+        {
+            Debug.Log("Interect: disabling ImagePrefab");
+            ImagePrefab.gameObject.SetActive(false);
+            ImagePrefab.enabled = false;
         }
     }
-    
 }
