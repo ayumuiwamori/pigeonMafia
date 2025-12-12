@@ -14,6 +14,8 @@ public class PlayerController : MonoBehaviour
     public float K_batteryRechargeRate = 2f; // 秒あたりの回復量
     private float K_currentBattery;
 
+    private Vector3 K_moveDir; // プレイヤーの現在の移動方向
+
     // UIのTextコンポーネントを参照するための変数を追加
     public Text K_batteryText;  // バッテリー残量を表示するためのTextコンポーネント
 
@@ -41,41 +43,44 @@ public class PlayerController : MonoBehaviour
         PlayerMove();
         LightMove();
         UpdateBatteryUI();  // バッテリー残量をUIに表示
+                            
+        UpdateLightDirection(K_moveDir);// 移動処理後にライト向きも更新
     }
 
     void PlayerMove()
     {
-        Vector3 moveDir = Vector3.zero;
+        K_moveDir = Vector3.zero;
+
         // 入力方向を取得
         if (Input.GetKey(KeyCode.W))
         {
-            moveDir += Vector3.up;
+            K_moveDir += Vector3.up;
         }
         if (Input.GetKey(KeyCode.S))
         {
-            moveDir += Vector3.down;
+            K_moveDir += Vector3.down;
         }
         if (Input.GetKey(KeyCode.A))
         {
-            moveDir += Vector3.left;
+            K_moveDir += Vector3.left;
         }
         if (Input.GetKey(KeyCode.D))
         {
-            moveDir += Vector3.right;
+            K_moveDir += Vector3.right;
         }
 
         // アニメーション制御（方法B）
-        if (moveDir == Vector3.zero)
+        if (K_moveDir == Vector3.zero)
         {
             K_Walk.Play("Idle_Player");
         }
         else
         {
             // 方向判定 → Animator.Play
-            if (Mathf.Abs(moveDir.x) > Mathf.Abs(moveDir.y))
+            if (Mathf.Abs(K_moveDir.x) > Mathf.Abs(K_moveDir.y))
             {
                 // 横方向
-                if (moveDir.x > 0)
+                if (K_moveDir.x > 0)
                     K_Walk.Play("WalkRight_Player");
                 else
                     K_Walk.Play("WalkLeft_Player");
@@ -83,15 +88,18 @@ public class PlayerController : MonoBehaviour
             else
             {
                 // 縦方向
-                if (moveDir.y > 0)
+                if (K_moveDir.y > 0)
                     K_Walk.Play("WalkUp_Player");
                 else
                     K_Walk.Play("WalkDown_Player");
             }
 
             // 移動処理
-            moveDir.Normalize();
-            transform.Translate(moveDir * K_moveSpeed * Time.deltaTime, Space.World);
+            K_moveDir.Normalize();
+            transform.Translate(K_moveDir * K_moveSpeed * Time.deltaTime, Space.World);
+
+            // ←ここでライト向きを更新
+            UpdateLightDirection(K_moveDir);
         }
     }
 
@@ -130,6 +138,29 @@ public class PlayerController : MonoBehaviour
         }
     }
 
+    void UpdateLightDirection(Vector3 moveDir)
+    {
+        if (K_flashlight == null) return;
+
+        if (moveDir == Vector3.zero) return; // 移動していないときは回転させない
+
+        float angle = 0f;
+
+        // 方向判定
+        if (Mathf.Abs(moveDir.x) > Mathf.Abs(moveDir.y))
+        {
+            // 横
+            angle = moveDir.x > 0 ? 0f : 180f;
+        }
+        else
+        {
+            // 縦
+            angle = moveDir.y > 0 ? 90f : 270f;
+        }
+
+        K_flashlight.transform.localEulerAngles = new Vector3(0, 0, angle - 90);
+    }
+
     public void RechargeBattery(float K_amount)
     {
         K_currentBattery = Mathf.Min(K_currentBattery + K_amount, K_maxBattery);
@@ -163,4 +194,19 @@ public class PlayerController : MonoBehaviour
             }
         }
     }
+
+    private Vector3 lastPosition;
+
+    void LateUpdate()
+    {
+        Collider2D hit = Physics2D.OverlapCircle(transform.position, 0.1f, LayerMask.GetMask("Wall"));
+        if (hit != null)
+        {
+            transform.position = lastPosition;
+        }
+
+        lastPosition = transform.position;
+    }
+
+
 }
