@@ -194,4 +194,19 @@ public class PlayerController : MonoBehaviour
             }
         }
     }
+
+    private Vector3 lastPosition;
+
+    void LateUpdate()
+    {
+        Collider2D hit = Physics2D.OverlapCircle(transform.position, 0.1f, LayerMask.GetMask("Wall"));
+        if (hit != null)
+        {
+            transform.position = lastPosition;
+        }
+
+        lastPosition = transform.position;
+    }
+
+
 }
