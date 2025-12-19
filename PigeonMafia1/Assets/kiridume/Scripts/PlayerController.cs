@@ -164,7 +164,7 @@ public class PlayerController : MonoBehaviour
     public void RechargeBattery(float K_amount)
     {
         K_currentBattery = Mathf.Min(K_currentBattery + K_amount, K_maxBattery);
-        Debug.Log($"電池を拾った！ 残量: {K_currentBattery:F0}/{K_maxBattery}");
+        Debug.Log($"電池を拾った！ 残量： {K_currentBattery:F0}/{K_maxBattery}");
     }
 
     // バッテリー残量をUIに更新するメソッド
