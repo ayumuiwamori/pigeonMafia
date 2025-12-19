@@ -14,7 +14,7 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/MURATA/Scene/Title.unity
     guid: 6493fa3bc4ec934429775526d1fe6e76
-  - enabled: 1
+  - enabled: 0
     path: Assets/MURATA/Seens/q.unity
     guid: 0f92b6c42d89e3947bb8af9c01a00539
   - enabled: 1
@@ -23,6 +23,12 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/MURATA/Scene/Staff.unity
     guid: b60e65551b747fa469b694b11643bb20
+  - enabled: 1
+    path: Assets/kiridume/Scenes/kiridume.unity
+    guid: 7475f9d16ddf57e49acad762dfcfd76a
+  - enabled: 1
+    path: Assets/TAKESHITA_prototype/Scenes/Typing.unity
+    guid: 1279288ff557fe04eb53166b37daa337
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
   m_UseUCBPForAssetBundles: 0
