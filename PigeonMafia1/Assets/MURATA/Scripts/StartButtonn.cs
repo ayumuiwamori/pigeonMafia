@@ -43,7 +43,14 @@ public class StartButton : MonoBehaviour
         UnityEditor.EditorApplication.isPlaying = false;
 #endif
     }
-
+    public void onClickLoadButton()
+    {
+        SceneManager.LoadScene(" ");
+    }
+    public void onClickEXTRAButton()
+    {
+        SceneManager.LoadScene(" ");
+    }
 
 
     void Start()
