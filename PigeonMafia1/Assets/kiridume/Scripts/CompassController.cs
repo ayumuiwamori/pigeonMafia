@@ -23,7 +23,7 @@ public class CompassController : MonoBehaviour
         float angle = Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg;
 
         // コンパス（矢印）の回転を更新
-        K_arrow.localRotation = Quaternion.Euler(0, 0, angle + 0f);
+        K_arrow.localRotation = Quaternion.Euler(0, 0, angle + -90f);
         // ┗ Spriteによっては -90f を 0f や +90f に調整
 
         float distance = Vector2.Distance(K_player.position, K_target.position);
