@@ -36,11 +36,11 @@ public class SoundMan : MonoBehaviour
 
     public void ChangeBGMVol(float v)
     {
-        mixer.SetFloat("BGMvol", CalcDB(v));
+        mixer.SetFloat("BGM", CalcDB(v));
     }
     public void ChangeSEVol(float v)
     {
-        mixer.SetFloat("SEvol", CalcDB(v));
+        mixer.SetFloat("SE", CalcDB(v));
     }
     public void ChangeVoiceVol(float V)
     {
