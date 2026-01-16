@@ -4,6 +4,7 @@ public class ControllerUI : MonoBehaviour
 {
     [SerializeField] private GameObject instructionUI; // 親UIをインスペクタで設定
     [SerializeField] private GameObject mapUI;         // マップUI
+    [SerializeField] private GameObject compasUI; //コンパスのUI
 
     private bool isInstructionVisible = true;
     private bool isMapVisible = false;
