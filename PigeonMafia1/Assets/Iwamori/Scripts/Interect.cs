@@ -3,11 +3,11 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
+
 [RequireComponent(typeof(Collider2D))]
 public class Interect : MonoBehaviour
 {
     [SerializeField] private Image ImagePrefab;
-
 
     private GameObject lockonTarget;
     private Collider2D colliderCache;
@@ -22,30 +22,29 @@ public class Interect : MonoBehaviour
 
         if (colliderCache != null)
         {
-            colliderCache.isTrigger = true; // ƒgƒŠƒK‚Æ‚µ‚Äˆµ‚¤
+            colliderCache.isTrigger = true; // ãƒˆãƒªã‚¬ãƒ¼ã¨ã—ã¦æ‰±ã†
         }
     }
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        if (ImagePrefab != null) // Å‰‚ÍƒCƒ[ƒW‚ğ”ñ•\¦‚É
+        if (ImagePrefab != null) // æœ€åˆã¯ã‚¤ãƒ¡ãƒ¼ã‚¸ã‚’éè¡¨ç¤º
         {
             ImagePrefab.gameObject.SetActive(false);
             ImagePrefab.enabled = false;
         }
-
     }
 
     void Update()
     {
-        if (isPlayerInRange && Input.GetKeyDown(KeyCode.E)) // EƒL[‚ğ‰Ÿ‚µ‚½‚çƒAƒCƒeƒ€‚ğE‚¤
+        if (isPlayerInRange && Input.GetKeyDown(KeyCode.E)) // Eã‚­ãƒ¼ãŒæŠ¼ã•ã‚ŒãŸã‚‰ã‚¢ã‚¤ãƒ†ãƒ ã‚’æ‹¾ã†
         {
             PickItem();
         }
     }
 
-    public enum ItemType // ƒAƒCƒeƒ€‚Ìí—Ş
+    public enum ItemType // ã‚¢ã‚¤ãƒ†ãƒ ã®ç¨®é¡
     {
         BOSS_Hint1,
         BOSS_Hint2,
@@ -54,12 +53,13 @@ public class Interect : MonoBehaviour
 
     [SerializeField] private ItemType type;
 
-    public void Initialize()  // ƒAƒCƒeƒ€‚Ì‹ß‚­‚É‚¢‚Á‚½‚çŠl“¾‚Å‚«‚é‚æ‚¤‚É‚·‚é
+    public void Initialize()  // ã‚¢ã‚¤ãƒ†ãƒ ã‚’è¿‘ãã«è½ã¨ã—ãŸã‚ˆã†ã«è¦‹ã›ã‚‹
     {
         if (colliderCache == null) colliderCache = GetComponent<Collider2D>();
         colliderCache.enabled = false;
 
         if (transformCache == null) transformCache = transform;
+
         Vector3 dropPosition = transformCache.localPosition +
                                new Vector3(Random.Range(-1f, 1f), 0f, Random.Range(-1f, 1f));
 
@@ -73,7 +73,7 @@ public class Interect : MonoBehaviour
         sequence.OnComplete(() => { colliderCache.enabled = true; });
     }
 
-    // ‘¼‚ÌƒIƒuƒWƒFƒNƒg‚ªƒgƒŠƒK[‚É“ü‚Á‚½‚Æ‚«
+    // ã“ã®ã‚ªãƒ–ã‚¸ã‚§ã‚¯ãƒˆãŒãƒˆãƒªã‚¬ãƒ¼ã«å…¥ã£ãŸã¨ã
     public void OnTriggerEnter2D(Collider2D collision)
     {
         Debug.Log($"OnTriggerEnter2D: '{gameObject.name}' collided with '{collision.gameObject.name}' (Tag={collision.gameObject.tag})");
@@ -105,13 +105,14 @@ public class Interect : MonoBehaviour
 
         foreach (var item in OwnedItemsData.Instance.OwnedItems)
         {
-            Debug.Log($"{item.Type}‚ğ{item.Number}ŒÂŠ");
+            Debug.Log($"{item.Type}ã‚’{item.Number}å€‹æ‰€æŒ");
         }
 
         Destroy(gameObject);
-        Debug.Log("‚È‚ñ‚©ƒAƒCƒeƒ€‚ğE‚Á‚½II");
+        Debug.Log("ãªã‚“ã‹ã‚¢ã‚¤ãƒ†ãƒ æ‹¾ã£ãŸï¼ï¼");
     }
 
+    // ãƒˆãƒªã‚¬ãƒ¼ã‹ã‚‰å‡ºãŸã¨ã
     public void OnTriggerExit2D(Collider2D collision)
     {
         Debug.Log($"OnTriggerExit2D: '{gameObject.name}' exit by '{collision.gameObject.name}' (Tag={collision.gameObject.tag})");
