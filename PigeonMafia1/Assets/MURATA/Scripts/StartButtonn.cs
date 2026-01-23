@@ -49,7 +49,7 @@ public class StartButton : MonoBehaviour
     }
     public void onClickEXTRAButton()
     {
-        SceneManager.LoadScene(" ");
+        SceneManager.LoadScene("ExtraScene");
     }
 
 
