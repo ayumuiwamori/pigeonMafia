@@ -2,7 +2,7 @@ using UnityEngine;
 using System.Collections;
 using UnityEngine.SceneManagement;
 
-public class BGMSceneChenge : MonoBehaviour
+public class BgmSeNoDestroy : MonoBehaviour
 {
     public bool DontDestroyEnabled = true;
 
