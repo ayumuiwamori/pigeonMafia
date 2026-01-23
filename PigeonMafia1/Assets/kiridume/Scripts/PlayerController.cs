@@ -25,6 +25,7 @@ public class PlayerController : MonoBehaviour
 
     // UIのTextコンポーネントを参照するための変数を追加
     public Text K_batteryText;  // バッテリー残量を表示するためのTextコンポーネント
+    public Slider K_batterySlider; // バッテリー用Slider
 
     private Animator K_Walk;
 
@@ -42,6 +43,12 @@ public class PlayerController : MonoBehaviour
         if (K_batteryText != null)
         {
             K_batteryText.text = $"Battery: {K_currentBattery:F0}/{K_maxBattery}"; // 初期バッテリー残量を整数のみで表示
+        }
+
+        if (K_batterySlider != null)
+        {
+            K_batterySlider.maxValue = K_maxBattery;
+            K_batterySlider.value = K_currentBattery;
         }
     }
 
@@ -285,25 +292,31 @@ public class PlayerController : MonoBehaviour
         if (K_batteryText != null)
         {
             // 基本表示
-            K_batteryText.text = $"電源: {K_currentBattery:F0}/{K_maxBattery}％";
+            K_batteryText.text = $"{K_currentBattery:F0}/{K_maxBattery}％";
 
             // バッテリー 10 以下 → 赤 & 警告強
             if (K_currentBattery == 0f)
             {
-                K_batteryText.color = Color.red;
-                K_batteryText.text += "  <バッテリー切れ>";
+                K_batteryText.color = new Color(1f, 0.4f, 0.4f, 1f);
+                /*K_batteryText.text += "  <バッテリー切れ>";*/
             }
             // バッテリー 20 以下 → 黄 & 警告弱
-            else if (K_currentBattery <= 20f)
+            else if (K_currentBattery <= 40f)
             {
-                K_batteryText.color = Color.yellow;
-                K_batteryText.text += "  <注意>";
+                K_batteryText.color = new Color(0.9f, 0.9f, 0.4f, 1f);
+                /*K_batteryText.text += "  <注意>";*/
             }
             // 通常
             else
             {
-                K_batteryText.color = Color.green;
+                K_batteryText.color = new Color(0.6f, 0.9f, 0.5f, 1f);
             }
+        }
+
+        // Slider更新
+        if (K_batterySlider != null)
+        {
+            K_batterySlider.value = K_currentBattery;
         }
     }
 
