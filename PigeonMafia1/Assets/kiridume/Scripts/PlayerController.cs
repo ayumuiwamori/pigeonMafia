@@ -23,6 +23,9 @@ public class PlayerController : MonoBehaviour
     public Vector3 K_lightPosUp = new Vector3(0f, 0.3f, 0f);
     public Vector3 K_lightPosDown = new Vector3(0f, -0.3f, 0f);
 
+    public GameObject K_BatteryLightON;  // バッテリーがあるときONのオブジェクト
+    public GameObject K_BatteryLightOFF; // バッテリー切れ時ONのオブジェクト
+
     // UIのTextコンポーネントを参照するための変数を追加
     public Text K_batteryText;  // バッテリー残量を表示するためのTextコンポーネント
     public Slider K_batterySlider; // バッテリー用Slider
@@ -184,6 +187,18 @@ public class PlayerController : MonoBehaviour
                 {
                     K_isFlashlightOn = !K_isFlashlightOn;
                     K_flashlight.enabled = K_isFlashlightOn;
+
+                    // OFFになったらライトオブジェクトを切り替え
+                    if (!K_isFlashlightOn)
+                    {
+                        if (K_BatteryLightON != null) K_BatteryLightON.SetActive(false);
+                        if (K_BatteryLightOFF != null) K_BatteryLightOFF.SetActive(true);
+                    }
+                    else
+                    {
+                        if (K_BatteryLightON != null) K_BatteryLightON.SetActive(true);
+                        if (K_BatteryLightOFF != null) K_BatteryLightOFF.SetActive(false);
+                    }
                 }
             }
         }
@@ -197,6 +212,10 @@ public class PlayerController : MonoBehaviour
                 K_isFlashlightOn = false;
                 K_flashlight.enabled = false;
                 Debug.Log("バッテリー切れ！");
+
+                // バッテリーOFFにしたタイミングでライトオブジェクトを切り替え
+                if (K_BatteryLightON != null) K_BatteryLightON.SetActive(false);
+                if (K_BatteryLightOFF != null) K_BatteryLightOFF.SetActive(true);
             }
         }
         // バッテリー残量に応じて明るさを変化させる
