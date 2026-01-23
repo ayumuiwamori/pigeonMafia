@@ -1146,7 +1146,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5f7201a12d95ffc409449d95f23cf332, type: 3}
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Text
---- !u!43 &933710568
+--- !u!4 &1270243580 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 3455911655205453876, guid: 90096a208c7be174cb66f07bb6741c4c, type: 3}
+  m_PrefabInstance: {fileID: 8154398319456393983}
+  m_PrefabAsset: {fileID: 0}
+--- !u!43 &1582568588
 Mesh:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -1324,11 +1329,6 @@ Mesh:
       - serializedVersion: 1
         m_IndexStart: 0
         m_IndexCount: 0
---- !u!4 &1270243580 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 3455911655205453876, guid: 90096a208c7be174cb66f07bb6741c4c, type: 3}
-  m_PrefabInstance: {fileID: 8154398319456393983}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1595293780
 GameObject:
   m_ObjectHideFlags: 0
@@ -1886,7 +1886,7 @@ PrefabInstance:
     - target: {fileID: 1026637078806359178, guid: 05b1bfe6979bba242a5edce47d09f4ee, type: 3}
       propertyPath: m_Sprite
       value: 
-      objectReference: {fileID: 4723107735738678597, guid: 5788499ac4f007d4bbc8fe631c5e1c49, type: 3}
+      objectReference: {fileID: 6832367681506333567, guid: 9ef48963bbe7b484986cf62779121184, type: 3}
     - target: {fileID: 1422518780693735264, guid: 05b1bfe6979bba242a5edce47d09f4ee, type: 3}
       propertyPath: m_Enabled
       value: 1
@@ -1899,9 +1899,49 @@ PrefabInstance:
       propertyPath: K_batteryText
       value: 
       objectReference: {fileID: 1902163855}
+    - target: {fileID: 1644091396419026773, guid: 05b1bfe6979bba242a5edce47d09f4ee, type: 3}
+      propertyPath: K_lightPosUp.x
+      value: 0.1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1644091396419026773, guid: 05b1bfe6979bba242a5edce47d09f4ee, type: 3}
+      propertyPath: K_lightPosUp.y
+      value: 0.45
+      objectReference: {fileID: 0}
+    - target: {fileID: 1644091396419026773, guid: 05b1bfe6979bba242a5edce47d09f4ee, type: 3}
+      propertyPath: K_lightPosDown.x
+      value: -0.1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1644091396419026773, guid: 05b1bfe6979bba242a5edce47d09f4ee, type: 3}
+      propertyPath: K_lightPosLeft.x
+      value: -0.2
+      objectReference: {fileID: 0}
+    - target: {fileID: 1644091396419026773, guid: 05b1bfe6979bba242a5edce47d09f4ee, type: 3}
+      propertyPath: K_lightPosLeft.y
+      value: -0.25
+      objectReference: {fileID: 0}
+    - target: {fileID: 1644091396419026773, guid: 05b1bfe6979bba242a5edce47d09f4ee, type: 3}
+      propertyPath: K_lightPosRight.x
+      value: 0.2
+      objectReference: {fileID: 0}
+    - target: {fileID: 1644091396419026773, guid: 05b1bfe6979bba242a5edce47d09f4ee, type: 3}
+      propertyPath: K_lightPosRight.y
+      value: -0.25
+      objectReference: {fileID: 0}
     - target: {fileID: 2407826305381109782, guid: 05b1bfe6979bba242a5edce47d09f4ee, type: 3}
       propertyPath: m_Name
       value: Player
+      objectReference: {fileID: 0}
+    - target: {fileID: 2407826305381109782, guid: 05b1bfe6979bba242a5edce47d09f4ee, type: 3}
+      propertyPath: m_Layer
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2823011390056093291, guid: 05b1bfe6979bba242a5edce47d09f4ee, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2823011390056093291, guid: 05b1bfe6979bba242a5edce47d09f4ee, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 2823011390056093291, guid: 05b1bfe6979bba242a5edce47d09f4ee, type: 3}
       propertyPath: m_LocalPosition.x
@@ -1944,20 +1984,80 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5242536189516667641, guid: 05b1bfe6979bba242a5edce47d09f4ee, type: 3}
+      propertyPath: m_Size.x
+      value: 0.7
+      objectReference: {fileID: 0}
+    - target: {fileID: 5242536189516667641, guid: 05b1bfe6979bba242a5edce47d09f4ee, type: 3}
+      propertyPath: m_Size.y
+      value: 0.9
+      objectReference: {fileID: 0}
+    - target: {fileID: 5242536189516667641, guid: 05b1bfe6979bba242a5edce47d09f4ee, type: 3}
       propertyPath: m_SpriteTilingProperty.oldSize.x
-      value: 5.15
+      value: 0.73
       objectReference: {fileID: 0}
     - target: {fileID: 5242536189516667641, guid: 05b1bfe6979bba242a5edce47d09f4ee, type: 3}
       propertyPath: m_SpriteTilingProperty.oldSize.y
-      value: 9.21
+      value: 0.95
       objectReference: {fileID: 0}
     - target: {fileID: 6527076192473767438, guid: 05b1bfe6979bba242a5edce47d09f4ee, type: 3}
       propertyPath: m_LocalScale.x
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 6527076192473767438, guid: 05b1bfe6979bba242a5edce47d09f4ee, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 6527076192473767438, guid: 05b1bfe6979bba242a5edce47d09f4ee, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6887301269460087454, guid: 05b1bfe6979bba242a5edce47d09f4ee, type: 3}
+      propertyPath: m_Layer
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 7620421249471276132, guid: 05b1bfe6979bba242a5edce47d09f4ee, type: 3}
       propertyPath: m_Intensity
       value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 7620421249471276132, guid: 05b1bfe6979bba242a5edce47d09f4ee, type: 3}
+      propertyPath: m_LightOrder
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7620421249471276132, guid: 05b1bfe6979bba242a5edce47d09f4ee, type: 3}
+      propertyPath: m_ShadowSoftness
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 7620421249471276132, guid: 05b1bfe6979bba242a5edce47d09f4ee, type: 3}
+      propertyPath: m_BlendStyleIndex
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7620421249471276132, guid: 05b1bfe6979bba242a5edce47d09f4ee, type: 3}
+      propertyPath: m_ShadowIntensity
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7620421249471276132, guid: 05b1bfe6979bba242a5edce47d09f4ee, type: 3}
+      propertyPath: m_FalloffIntensity
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 7620421249471276132, guid: 05b1bfe6979bba242a5edce47d09f4ee, type: 3}
+      propertyPath: m_OverlapOperation
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7620421249471276132, guid: 05b1bfe6979bba242a5edce47d09f4ee, type: 3}
+      propertyPath: m_PointLightInnerAngle
+      value: 70
+      objectReference: {fileID: 0}
+    - target: {fileID: 7620421249471276132, guid: 05b1bfe6979bba242a5edce47d09f4ee, type: 3}
+      propertyPath: m_PointLightOuterAngle
+      value: 100
+      objectReference: {fileID: 0}
+    - target: {fileID: 7620421249471276132, guid: 05b1bfe6979bba242a5edce47d09f4ee, type: 3}
+      propertyPath: m_ShadowSoftnessFalloffIntensity
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7620421249471276132, guid: 05b1bfe6979bba242a5edce47d09f4ee, type: 3}
+      propertyPath: m_ApplyToSortingLayers.Array.size
+      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

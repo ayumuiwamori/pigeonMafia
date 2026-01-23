@@ -15,6 +15,13 @@ public class PlayerController : MonoBehaviour
     private float K_currentBattery;
 
     private Vector3 K_moveDir; // プレイヤーの現在の移動方向
+    private Vector3 K_lastMoveDir=Vector3.down; // 初期向き（下向きなど）
+
+    // 懐中電灯の向き別ローカル位置
+    public Vector3 K_lightPosRight = new Vector3(0.3f, 0f, 0f);
+    public Vector3 K_lightPosLeft = new Vector3(-0.3f, 0f, 0f);
+    public Vector3 K_lightPosUp = new Vector3(0f, 0.3f, 0f);
+    public Vector3 K_lightPosDown = new Vector3(0f, -0.3f, 0f);
 
     // UIのTextコンポーネントを参照するための変数を追加
     public Text K_batteryText;  // バッテリー残量を表示するためのTextコンポーネント
@@ -50,7 +57,7 @@ public class PlayerController : MonoBehaviour
     void PlayerMove()
     {
         K_moveDir = Vector3.zero;
-
+        /*
         // 入力方向を取得
         if (Input.GetKey(KeyCode.W))
         {
@@ -67,8 +74,63 @@ public class PlayerController : MonoBehaviour
         if (Input.GetKey(KeyCode.D))
         {
             K_moveDir += Vector3.right;
+        }*/
+
+        // 入力方向を取得（上下左右のみ）
+        float h = Input.GetAxisRaw("Horizontal");
+        float v = Input.GetAxisRaw("Vertical");
+
+        // 縦入力を優先（W/S）
+        if (v != 0)
+        {
+            K_moveDir = new Vector3(0, v, 0);
+        }
+        else if (h != 0)
+        {
+            K_moveDir = new Vector3(h, 0, 0);
+        }
+        else
+        {
+            K_moveDir = Vector3.zero;
         }
 
+
+        // 入力がある場合
+        if (K_moveDir != Vector3.zero)
+        {
+            K_moveDir.Normalize();
+            K_lastMoveDir = K_moveDir; // ★ 最後の向きを保存
+
+            PlayAnimation(); // ★ アニメ再開
+
+            // 移動アニメーション
+            if (Mathf.Abs(K_moveDir.x) > Mathf.Abs(K_moveDir.y))
+            {
+                if (K_moveDir.x > 0)
+                    K_Walk.Play("WalkRight_Player");
+                else
+                    K_Walk.Play("WalkLeft_Player");
+            }
+            else
+            {
+                if (K_moveDir.y > 0)
+                    K_Walk.Play("WalkUp_Player");
+                else
+                    K_Walk.Play("WalkDown_Player");
+            }
+
+            transform.Translate(K_moveDir * K_moveSpeed * Time.deltaTime, Space.World);
+            UpdateLightDirection(K_moveDir);
+        }
+        else
+        {
+            // ★ 操作していないとき：最後の方向のIdle
+            StopAnimation();
+            UpdateLightDirection(K_lastMoveDir);
+        }
+
+
+        /*
         // アニメーション制御（方法B）
         if (K_moveDir == Vector3.zero)
         {
@@ -100,7 +162,7 @@ public class PlayerController : MonoBehaviour
 
             // ←ここでライト向きを更新
             UpdateLightDirection(K_moveDir);
-        }
+        }*/
     }
 
     void LightMove()
@@ -141,24 +203,74 @@ public class PlayerController : MonoBehaviour
     void UpdateLightDirection(Vector3 moveDir)
     {
         if (K_flashlight == null) return;
-
         if (moveDir == Vector3.zero) return; // 移動していないときは回転させない
 
         float angle = 0f;
+        Vector3 pos = Vector3.zero;
 
         // 方向判定
+        // 横方向
         if (Mathf.Abs(moveDir.x) > Mathf.Abs(moveDir.y))
         {
-            // 横
-            angle = moveDir.x > 0 ? 0f : 180f;
+            if (moveDir.x > 0)
+            {
+                angle = 0f;
+                pos = K_lightPosRight;
+            }
+            else
+            {
+                angle = 180f;
+                pos = K_lightPosLeft;
+            }
+        }
+        // 縦方向
+        else
+        {
+            if (moveDir.y > 0)
+            {
+                angle = 90f;
+                pos = K_lightPosUp;
+            }
+            else
+            {
+                angle = 270f;
+                pos = K_lightPosDown;
+            }
+        }
+
+        // 回転
+        K_flashlight.transform.localEulerAngles = new Vector3(0, 0, angle - 90f);
+        // 位置変更
+        K_flashlight.transform.localPosition = pos;
+    }
+
+    
+    void PlayIdleAnimation(Vector3 dir)
+    {
+        if (Mathf.Abs(dir.x) > Mathf.Abs(dir.y))
+        {
+            if (dir.x > 0)
+                K_Walk.Play("IdleRight_Player");
+            else
+                K_Walk.Play("IdleLeft_Player");
         }
         else
         {
-            // 縦
-            angle = moveDir.y > 0 ? 90f : 270f;
+            if (dir.y > 0)
+                K_Walk.Play("IdleUp_Player");
+            else
+                K_Walk.Play("IdleDown_Player");
         }
+    }
 
-        K_flashlight.transform.localEulerAngles = new Vector3(0, 0, angle - 90);
+    void StopAnimation()
+    {
+        K_Walk.speed = 0f;   // アニメ停止
+    }
+
+    void PlayAnimation()
+    {
+        K_Walk.speed = 1f;   // アニメ再開
     }
 
     public void RechargeBattery(float K_amount)
