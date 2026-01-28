@@ -14,9 +14,9 @@ public class TypingL1 : MonoBehaviour
     private Text judgeTxt;
     public GameObject ScoreObj;
     private Text scoreTxt;
-    public GameObject PlayerObj;
-    public GameObject EnemyObj;
-    private int gameState;
+    //public GameObject PlayerObj;
+    //public GameObject EnemyObj;
+    public int gameState;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -41,21 +41,20 @@ public class TypingL1 : MonoBehaviour
                 if (Input.GetKeyDown(KeyCode.Space) && timer > 0)
                 {
                     mp += 1;
-                    PlayerObj.transform.localScale += new Vector3(0.05f, 0.05f, 0);
+                    //PlayerObj.transform.localScale += new Vector3(0.05f, 0.05f, 0);
                 }
                 enemyVal -= Time.deltaTime;
                 if (enemyVal <= 0 && timer > 0)
                 {
                     enemyMp += 1;
-                    EnemyObj.transform.localScale += new Vector3(0.05f, 0.05f, 0);
+                    //EnemyObj.transform.localScale += new Vector3(0.05f, 0.05f, 0);
                     //enemyVal = 0.15f;
                     enemyVal = Random.Range(0.1f, 0.2f);
                 }
                 timer -= Time.deltaTime;
-                timerTxt.text = "残り：" + timer.ToString("f1") + "秒";
+                timerTxt.text = timer.ToString("f1");
                 if (timer <= 0)
                 {
-                    timerTxt.text = "タイムアップ！";
                     timer = 0;
                     scoreTxt.text = "スコア：" + mp;
                     if (mp > enemyMp)
