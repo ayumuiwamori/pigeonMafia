@@ -32,11 +32,15 @@ public class PlayerController : MonoBehaviour
 
     private Animator K_Walk;
 
+    Rigidbody2D rb;
+    Vector2 moveInput;
+
     void Start()
     {
         K_currentBattery = K_maxBattery;
 
-        K_Walk=GetComponent<Animator>();
+        rb = GetComponent<Rigidbody2D>();
+        K_Walk =GetComponent<Animator>();
 
         if (K_flashlight != null)
         {
@@ -57,11 +61,26 @@ public class PlayerController : MonoBehaviour
 
     void Update()
     {
+        float h = Input.GetAxisRaw("Horizontal");
+        float v = Input.GetAxisRaw("Vertical");
+
+        if (v != 0)
+            moveInput = new Vector2(0, v);
+        else
+            moveInput = new Vector2(h, 0);
+
+        moveInput = moveInput.normalized;
+
         PlayerMove();
         LightMove();
         UpdateBatteryUI();  // バッテリー残量をUIに表示
                             
         UpdateLightDirection(K_moveDir);// 移動処理後にライト向きも更新
+    }
+
+    void FixedUpdate()
+    {
+        rb.linearVelocity = moveInput * K_moveSpeed;
     }
 
     void PlayerMove()
@@ -129,7 +148,7 @@ public class PlayerController : MonoBehaviour
                     K_Walk.Play("WalkDown_Player");
             }
 
-            transform.Translate(K_moveDir * K_moveSpeed * Time.deltaTime, Space.World);
+            /*transform.Translate(K_moveDir * K_moveSpeed * Time.deltaTime, Space.World);*/
             UpdateLightDirection(K_moveDir);
         }
         else
@@ -339,8 +358,30 @@ public class PlayerController : MonoBehaviour
         }
     }
 
-    private Vector3 lastPosition;
+    void OnTriggerEnter2D(Collider2D other)
+    {
+        if (other.CompareTag("Item"))
+        {
+            other.GetComponent<ItemHint>()?.ShowHint();
+        }
 
+        if (other.CompareTag("Enemy"))
+        {
+            Debug.Log("戦闘開始！");
+        }
+    }
+
+    void OnTriggerExit2D(Collider2D other)
+    {
+        if (other.CompareTag("Item"))
+        {
+            other.GetComponent<ItemHint>()?.HideHint();
+        }
+    }
+
+    /*
+    private Vector3 lastPosition;
+    
     void LateUpdate()
     {
         Collider2D hit = Physics2D.OverlapCircle(transform.position, 0.1f, LayerMask.GetMask("Wall"));
@@ -351,6 +392,6 @@ public class PlayerController : MonoBehaviour
 
         lastPosition = transform.position;
     }
-
+    */
 
 }

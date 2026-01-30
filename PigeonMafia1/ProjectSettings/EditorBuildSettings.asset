@@ -32,6 +32,9 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/MURATA/Scene/ExtraScene.unity
     guid: 7303b3815bbe79e42b033d4633778c26
+  - enabled: 1
+    path: Assets/TAKESHITA/Scenes/Level1Scene.unity
+    guid: 8ded5e0398a9c284387cd4f94eebfc0c
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
   m_UseUCBPForAssetBundles: 0

@@ -10,7 +10,7 @@ public class K_Enemy01 : MonoBehaviour
         if (collision.gameObject.CompareTag("Player"))
         {
             // 戦闘シーンに遷移
-            SceneManager.LoadScene("Typing"); // "BattleScene" は実際の戦闘シーン名に変更
+            SceneManager.LoadScene("Level1Scene"); // "BattleScene" は実際の戦闘シーン名に変更
         }
     }
     void Start()
