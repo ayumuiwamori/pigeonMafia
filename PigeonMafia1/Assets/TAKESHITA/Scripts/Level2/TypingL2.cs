@@ -8,7 +8,8 @@ public class TypingL2 : MonoBehaviour
     private char[] typeList;
     private int[] typeIdArr;
     public GameObject wordObj;
-    private Text wordTxt;
+    private SpriteRenderer wordSp;
+    //private Text wordTxt;
     private string currentWord;
     private int Idindex;
     private int gameState;
@@ -21,6 +22,15 @@ public class TypingL2 : MonoBehaviour
     public GameObject timeObj;
     private Text timeTxt;
 
+    [SerializeField]
+    private Sprite Up;
+    [SerializeField]
+    private Sprite Down;
+    [SerializeField]
+    private Sprite Left;
+    [SerializeField]
+    private Sprite Right;
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -31,7 +41,7 @@ public class TypingL2 : MonoBehaviour
             'Å™', 'Å´', 'Å©', 'Å®'
         };
         typeIdArr = new int[6];
-        wordTxt = wordObj.GetComponent<Text>();
+        wordSp = wordObj.GetComponent<SpriteRenderer>();
         timeTxt = timeObj.GetComponent<Text>();
         maxScore = typeIdArr.Length * 5;
         scoreSlider.maxValue = maxScore;
@@ -43,7 +53,24 @@ public class TypingL2 : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        wordTxt.text = currentWord;
+        switch (typeIdArr[gameIndex])
+        { 
+            case 0:
+                wordSp.sprite = Up;
+                break;
+            case 1:
+                wordSp.sprite = Down;
+                break;
+            case 2:
+                wordSp.sprite = Left;
+                break;
+            case 3:
+                wordSp.sprite = Right;
+                break;
+            default:
+                break;
+        }
+
         switch (gameState)
         {
             case 0:
@@ -92,17 +119,17 @@ public class TypingL2 : MonoBehaviour
                     scoreTime = 0f;
                 }
                 time += Time.deltaTime;
-                timeTxt.text = "écÇËéûä‘ÅF" + (timeLimit - time).ToString("f1") + "ïb";
+                timeTxt.text = (timeLimit - time).ToString("f1");
                 if (time >= timeLimit)
                 {
                     gameState = 3;
                 }
                 break;
             case 2:
-                wordTxt.text = "Game Clear!";
+                //wordTxt.text = "Game Clear!";
                 break;
             case 3:
-                wordTxt.text = "Game Over";
+                //wordTxt.text = "Game Over";
                 if (Input.GetKeyDown(KeyCode.Space))
                 {
                     gameState = 0;

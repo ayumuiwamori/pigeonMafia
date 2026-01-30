@@ -3,14 +3,7 @@
 --- !u!78 &1
 TagManager:
   serializedVersion: 3
-  tags:
-  - Buttery
-<<<<<<< HEAD
-  - Enemy
-  - Item
-=======
-  - Wall
->>>>>>> 9247ba95ea9ac988574b921aed1950cd7b2719aa
+  tags: []
   layers:
   - Default
   - TransparentFX
@@ -18,7 +11,7 @@ TagManager:
   - 
   - Water
   - UI
-  - Wall
+  - 
   - 
   - 
   - 
