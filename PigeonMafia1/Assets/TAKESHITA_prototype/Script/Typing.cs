@@ -1,0 +1,151 @@
+using UnityEngine;
+using UnityEngine.SocialPlatforms.Impl;
+using UnityEngine.UI;
+
+public class Typing : MonoBehaviour
+{
+    private int[] typeId;
+    private char[] typeList;
+    private int[] typeIdArr;
+    public GameObject wordObj;
+    private Text wordTxt;
+    private string currentWord;
+    private int Idindex;
+    private int gameState;
+    private int gameIndex;
+    private float score;
+    public Slider scoreSlider;
+    private float maxScore;
+    private float scoreVal, scoreTime;
+    private float timeLimit, time;
+    public GameObject timeObj;
+    private Text timeTxt;
+
+    // Start is called once before the first execution of Update after the MonoBehaviour is created
+    void Start()
+    {
+        typeId = new int[] {
+            0, 1, 2, 3
+        };
+        typeList = new char[] {
+            '↑', '↓', '←', '→'
+        };
+        typeIdArr = new int[6];
+        wordTxt = wordObj.GetComponent<Text>();
+        timeTxt = timeObj.GetComponent<Text>();
+        maxScore = typeIdArr.Length * 5;
+        scoreSlider.maxValue = maxScore;
+        scoreVal = 0.25f;
+        timeLimit = 20f;
+        gameState = 0;
+    }
+
+    // Update is called once per frame
+    void Update()
+    {
+        wordTxt.text = currentWord;
+        switch (gameState)
+        {
+            case 0:
+                Init();
+                CreateWord();
+                gameState = 1;
+                break;
+            case 1:
+                if (Input.GetKeyDown(KeyCode.UpArrow))
+                {
+                    if (typeIdArr[gameIndex] == 0)
+                    {
+                        ScoreUpdate();
+                    }
+                }
+                else if (Input.GetKeyDown(KeyCode.DownArrow))
+                {
+                    if (typeIdArr[gameIndex] == 1)
+                    {
+                        ScoreUpdate();
+                    }
+                }
+                if (Input.GetKeyDown(KeyCode.LeftArrow))
+                {
+                    if (typeIdArr[gameIndex] == 2)
+                    {
+                        ScoreUpdate();
+                    }
+                }
+                if (Input.GetKeyDown(KeyCode.RightArrow))
+                {
+                    if (typeIdArr[gameIndex] == 3)
+                    {
+                        ScoreUpdate();
+                    }
+                }
+                if (score >= typeIdArr.Length * 5)
+                {
+                    gameState = 2;
+                }
+                scoreSlider.value = score;
+                scoreTime += Time.deltaTime;
+                if (scoreVal <= scoreTime && score > 0)
+                {
+                    score -= 0.1f;
+                    scoreTime = 0f;
+                }
+                time += Time.deltaTime;
+                timeTxt.text = "残り時間：" + (timeLimit - time).ToString("f1") + "秒";
+                if (time >= timeLimit)
+                {
+                    gameState = 3;
+                }
+                break;
+            case 2:
+                wordTxt.text = "Game Clear!";
+                break;
+            case 3:
+                wordTxt.text = "Game Over";
+                if (Input.GetKeyDown(KeyCode.Space))
+                {
+                    gameState = 0;
+                }
+                break;
+            default:
+                break;
+
+        }
+    }
+
+    private void Init()
+    {
+        gameIndex = 0;
+        score = 0f;
+        scoreTime = 0f;
+        time = 0f;
+    }
+
+    private void ScoreUpdate()
+    {
+        gameIndex++;
+        score += 1f;
+        currentWord = currentWord.Remove(0, 2);
+        Debug.Log("スコアは" + score);
+        if (gameIndex >= typeIdArr.Length)
+        {
+            CreateWord();
+            gameIndex = 0;
+        }
+    }
+
+    private void CreateWord()
+    {
+        for (int i = 0; i < typeIdArr.Length; i++)
+        {
+            Idindex = Random.Range(0, typeId.Length);
+            currentWord += typeList[Idindex] + "　";
+            typeIdArr[i] = typeId[Idindex];
+            Debug.Log(i + "のtypeIdArrは" + typeIdArr[i]);
+        }
+
+    }
+
+
+}

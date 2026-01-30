@@ -16,7 +16,7 @@ GameObject:
   - component: {fileID: 1422518780693735264}
   m_Layer: 0
   m_Name: Player
-  m_TagString: Untagged
+  m_TagString: Player
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -31,7 +31,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 0.2, y: 0.2, z: 1}
+  m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 6527076192473767438}
@@ -84,7 +84,7 @@ SpriteRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
-  m_Sprite: {fileID: -2138278861034803948, guid: caa2537a66db8a94294c88662eff4a67, type: 3}
+  m_Sprite: {fileID: 6832367681506333567, guid: 9ef48963bbe7b484986cf62779121184, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -110,9 +110,14 @@ MonoBehaviour:
   K_flashlight: {fileID: 7620421249471276132}
   K_moveSpeed: 4
   K_maxBattery: 100
-  K_batteryDrainRate: 5
+  K_batteryDrainRate: 10
   K_batteryRechargeRate: 5
+  K_lightPosRight: {x: 0.2, y: -0.25, z: 0}
+  K_lightPosLeft: {x: -0.2, y: -0.25, z: 0}
+  K_lightPosUp: {x: 0.1, y: 0.45, z: 0}
+  K_lightPosDown: {x: -0.1, y: -0.3, z: 0}
   K_batteryText: {fileID: 0}
+  K_batterySlider: {fileID: 0}
 --- !u!50 &8779915447427644953
 Rigidbody2D:
   serializedVersion: 5
@@ -178,13 +183,13 @@ BoxCollider2D:
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 4.36, y: 9.39}
+    oldSize: {x: 0.73, y: 0.95}
     newSize: {x: 1, y: 1}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 4, y: 8}
+  m_Size: {x: 0.7, y: 0.9}
   m_EdgeRadius: 0
 --- !u!95 &1422518780693735264
 Animator:
@@ -271,15 +276,15 @@ MonoBehaviour:
   m_UseNormalMap: 0
   m_ShadowsEnabled: 1
   m_ShadowIntensity: 1
-  m_ShadowSoftness: 0.3
-  m_ShadowSoftnessFalloffIntensity: 0.5
+  m_ShadowSoftness: 0.5
+  m_ShadowSoftnessFalloffIntensity: 0
   m_ShadowVolumeIntensityEnabled: 0
   m_ShadowVolumeIntensity: 0.75
   m_LocalBounds:
     m_Center: {x: 0, y: -0.00000011920929, z: 0}
     m_Extent: {x: 0.9985302, y: 0.99853027, z: 0}
-  m_PointLightInnerAngle: 80
-  m_PointLightOuterAngle: 80
+  m_PointLightInnerAngle: 70
+  m_PointLightOuterAngle: 100
   m_PointLightInnerRadius: 1
   m_PointLightOuterRadius: 5
   m_ShapeLightParametricSides: 5

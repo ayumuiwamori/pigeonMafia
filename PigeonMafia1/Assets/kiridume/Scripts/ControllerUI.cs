@@ -3,21 +3,28 @@ using UnityEngine;
 public class ControllerUI : MonoBehaviour
 {
     [SerializeField] private GameObject instructionUI; // 親UIをインスペクタで設定
+    [SerializeField] private GameObject mapUI;         // マップUI
+    [SerializeField] private GameObject compasUI; //コンパスのUI
 
-    private bool isVisible = true;
+    private bool isInstructionVisible = true;
+    private bool isMapVisible = false;
 
     void Start()
     {
         
     }
 
-    // Update is called once per frame
     void Update()
     {
         if (Input.GetKeyDown(KeyCode.Q))
         {
-            isVisible = !isVisible;
-            instructionUI.SetActive(isVisible);
+            isInstructionVisible = !isInstructionVisible;
+            instructionUI.SetActive(isInstructionVisible);
+        }
+        if (Input.GetKeyDown(KeyCode.M))
+        {
+            isMapVisible = !isMapVisible;
+            mapUI.SetActive(isMapVisible);
         }
     }
 }

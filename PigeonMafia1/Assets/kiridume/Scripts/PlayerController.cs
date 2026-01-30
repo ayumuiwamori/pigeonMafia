@@ -14,8 +14,21 @@ public class PlayerController : MonoBehaviour
     public float K_batteryRechargeRate = 2f; // 秒あたりの回復量
     private float K_currentBattery;
 
+    private Vector3 K_moveDir; // プレイヤーの現在の移動方向
+    private Vector3 K_lastMoveDir=Vector3.down; // 初期向き（下向きなど）
+
+    // 懐中電灯の向き別ローカル位置
+    public Vector3 K_lightPosRight = new Vector3(0.3f, 0f, 0f);
+    public Vector3 K_lightPosLeft = new Vector3(-0.3f, 0f, 0f);
+    public Vector3 K_lightPosUp = new Vector3(0f, 0.3f, 0f);
+    public Vector3 K_lightPosDown = new Vector3(0f, -0.3f, 0f);
+
+    public GameObject K_BatteryLightON;  // バッテリーがあるときONのオブジェクト
+    public GameObject K_BatteryLightOFF; // バッテリー切れ時ONのオブジェクト
+
     // UIのTextコンポーネントを参照するための変数を追加
     public Text K_batteryText;  // バッテリー残量を表示するためのTextコンポーネント
+    public Slider K_batterySlider; // バッテリー用Slider
 
     private Animator K_Walk;
 
@@ -34,6 +47,12 @@ public class PlayerController : MonoBehaviour
         {
             K_batteryText.text = $"Battery: {K_currentBattery:F0}/{K_maxBattery}"; // 初期バッテリー残量を整数のみで表示
         }
+
+        if (K_batterySlider != null)
+        {
+            K_batterySlider.maxValue = K_maxBattery;
+            K_batterySlider.value = K_currentBattery;
+        }
     }
 
     void Update()
@@ -41,41 +60,99 @@ public class PlayerController : MonoBehaviour
         PlayerMove();
         LightMove();
         UpdateBatteryUI();  // バッテリー残量をUIに表示
+                            
+        UpdateLightDirection(K_moveDir);// 移動処理後にライト向きも更新
     }
 
     void PlayerMove()
     {
-        Vector3 moveDir = Vector3.zero;
+        K_moveDir = Vector3.zero;
+        /*
         // 入力方向を取得
         if (Input.GetKey(KeyCode.W))
         {
-            moveDir += Vector3.up;
+            K_moveDir += Vector3.up;
         }
         if (Input.GetKey(KeyCode.S))
         {
-            moveDir += Vector3.down;
+            K_moveDir += Vector3.down;
         }
         if (Input.GetKey(KeyCode.A))
         {
-            moveDir += Vector3.left;
+            K_moveDir += Vector3.left;
         }
         if (Input.GetKey(KeyCode.D))
         {
-            moveDir += Vector3.right;
+            K_moveDir += Vector3.right;
+        }*/
+
+        // 入力方向を取得（上下左右のみ）
+        float h = Input.GetAxisRaw("Horizontal");
+        float v = Input.GetAxisRaw("Vertical");
+
+        // 縦入力を優先（W/S）
+        if (v != 0)
+        {
+            K_moveDir = new Vector3(0, v, 0);
+        }
+        else if (h != 0)
+        {
+            K_moveDir = new Vector3(h, 0, 0);
+        }
+        else
+        {
+            K_moveDir = Vector3.zero;
         }
 
+
+        // 入力がある場合
+        if (K_moveDir != Vector3.zero)
+        {
+            K_moveDir.Normalize();
+            K_lastMoveDir = K_moveDir; // ★ 最後の向きを保存
+
+            PlayAnimation(); // ★ アニメ再開
+
+            // 移動アニメーション
+            if (Mathf.Abs(K_moveDir.x) > Mathf.Abs(K_moveDir.y))
+            {
+                if (K_moveDir.x > 0)
+                    K_Walk.Play("WalkRight_Player");
+                else
+                    K_Walk.Play("WalkLeft_Player");
+            }
+            else
+            {
+                if (K_moveDir.y > 0)
+                    K_Walk.Play("WalkUp_Player");
+                else
+                    K_Walk.Play("WalkDown_Player");
+            }
+
+            transform.Translate(K_moveDir * K_moveSpeed * Time.deltaTime, Space.World);
+            UpdateLightDirection(K_moveDir);
+        }
+        else
+        {
+            // ★ 操作していないとき：最後の方向のIdle
+            StopAnimation();
+            UpdateLightDirection(K_lastMoveDir);
+        }
+
+
+        /*
         // アニメーション制御（方法B）
-        if (moveDir == Vector3.zero)
+        if (K_moveDir == Vector3.zero)
         {
             K_Walk.Play("Idle_Player");
         }
         else
         {
             // 方向判定 → Animator.Play
-            if (Mathf.Abs(moveDir.x) > Mathf.Abs(moveDir.y))
+            if (Mathf.Abs(K_moveDir.x) > Mathf.Abs(K_moveDir.y))
             {
                 // 横方向
-                if (moveDir.x > 0)
+                if (K_moveDir.x > 0)
                     K_Walk.Play("WalkRight_Player");
                 else
                     K_Walk.Play("WalkLeft_Player");
@@ -83,16 +160,19 @@ public class PlayerController : MonoBehaviour
             else
             {
                 // 縦方向
-                if (moveDir.y > 0)
+                if (K_moveDir.y > 0)
                     K_Walk.Play("WalkUp_Player");
                 else
                     K_Walk.Play("WalkDown_Player");
             }
 
             // 移動処理
-            moveDir.Normalize();
-            transform.Translate(moveDir * K_moveSpeed * Time.deltaTime, Space.World);
-        }
+            K_moveDir.Normalize();
+            transform.Translate(K_moveDir * K_moveSpeed * Time.deltaTime, Space.World);
+
+            // ←ここでライト向きを更新
+            UpdateLightDirection(K_moveDir);
+        }*/
     }
 
     void LightMove()
@@ -107,6 +187,18 @@ public class PlayerController : MonoBehaviour
                 {
                     K_isFlashlightOn = !K_isFlashlightOn;
                     K_flashlight.enabled = K_isFlashlightOn;
+
+                    // OFFになったらライトオブジェクトを切り替え
+                    if (!K_isFlashlightOn)
+                    {
+                        if (K_BatteryLightON != null) K_BatteryLightON.SetActive(false);
+                        if (K_BatteryLightOFF != null) K_BatteryLightOFF.SetActive(true);
+                    }
+                    else
+                    {
+                        if (K_BatteryLightON != null) K_BatteryLightON.SetActive(true);
+                        if (K_BatteryLightOFF != null) K_BatteryLightOFF.SetActive(false);
+                    }
                 }
             }
         }
@@ -120,6 +212,10 @@ public class PlayerController : MonoBehaviour
                 K_isFlashlightOn = false;
                 K_flashlight.enabled = false;
                 Debug.Log("バッテリー切れ！");
+
+                // バッテリーOFFにしたタイミングでライトオブジェクトを切り替え
+                if (K_BatteryLightON != null) K_BatteryLightON.SetActive(false);
+                if (K_BatteryLightOFF != null) K_BatteryLightOFF.SetActive(true);
             }
         }
         // バッテリー残量に応じて明るさを変化させる
@@ -130,10 +226,83 @@ public class PlayerController : MonoBehaviour
         }
     }
 
+    void UpdateLightDirection(Vector3 moveDir)
+    {
+        if (K_flashlight == null) return;
+        if (moveDir == Vector3.zero) return; // 移動していないときは回転させない
+
+        float angle = 0f;
+        Vector3 pos = Vector3.zero;
+
+        // 方向判定
+        // 横方向
+        if (Mathf.Abs(moveDir.x) > Mathf.Abs(moveDir.y))
+        {
+            if (moveDir.x > 0)
+            {
+                angle = 0f;
+                pos = K_lightPosRight;
+            }
+            else
+            {
+                angle = 180f;
+                pos = K_lightPosLeft;
+            }
+        }
+        // 縦方向
+        else
+        {
+            if (moveDir.y > 0)
+            {
+                angle = 90f;
+                pos = K_lightPosUp;
+            }
+            else
+            {
+                angle = 270f;
+                pos = K_lightPosDown;
+            }
+        }
+
+        // 回転
+        K_flashlight.transform.localEulerAngles = new Vector3(0, 0, angle - 90f);
+        // 位置変更
+        K_flashlight.transform.localPosition = pos;
+    }
+
+    
+    void PlayIdleAnimation(Vector3 dir)
+    {
+        if (Mathf.Abs(dir.x) > Mathf.Abs(dir.y))
+        {
+            if (dir.x > 0)
+                K_Walk.Play("IdleRight_Player");
+            else
+                K_Walk.Play("IdleLeft_Player");
+        }
+        else
+        {
+            if (dir.y > 0)
+                K_Walk.Play("IdleUp_Player");
+            else
+                K_Walk.Play("IdleDown_Player");
+        }
+    }
+
+    void StopAnimation()
+    {
+        K_Walk.speed = 0f;   // アニメ停止
+    }
+
+    void PlayAnimation()
+    {
+        K_Walk.speed = 1f;   // アニメ再開
+    }
+
     public void RechargeBattery(float K_amount)
     {
         K_currentBattery = Mathf.Min(K_currentBattery + K_amount, K_maxBattery);
-        Debug.Log($"電池を拾った！ 残量: {K_currentBattery:F0}/{K_maxBattery}");
+        Debug.Log($"電池を拾った！ 残量： {K_currentBattery:F0}/{K_maxBattery}");
     }
 
     // バッテリー残量をUIに更新するメソッド
@@ -142,25 +311,31 @@ public class PlayerController : MonoBehaviour
         if (K_batteryText != null)
         {
             // 基本表示
-            K_batteryText.text = $"電源: {K_currentBattery:F0}/{K_maxBattery}％";
+            K_batteryText.text = $"{K_currentBattery:F0}/{K_maxBattery}％";
 
             // バッテリー 10 以下 → 赤 & 警告強
             if (K_currentBattery == 0f)
             {
-                K_batteryText.color = Color.red;
-                K_batteryText.text += "  <バッテリー切れ>";
+                K_batteryText.color = new Color(1f, 0.4f, 0.4f, 1f);
+                /*K_batteryText.text += "  <バッテリー切れ>";*/
             }
             // バッテリー 20 以下 → 黄 & 警告弱
-            else if (K_currentBattery <= 20f)
+            else if (K_currentBattery <= 40f)
             {
-                K_batteryText.color = Color.yellow;
-                K_batteryText.text += "  <注意>";
+                K_batteryText.color = new Color(0.9f, 0.9f, 0.4f, 1f);
+                /*K_batteryText.text += "  <注意>";*/
             }
             // 通常
             else
             {
-                K_batteryText.color = Color.green;
+                K_batteryText.color = new Color(0.6f, 0.9f, 0.5f, 1f);
             }
+        }
+
+        // Slider更新
+        if (K_batterySlider != null)
+        {
+            K_batterySlider.value = K_currentBattery;
         }
     }
 
