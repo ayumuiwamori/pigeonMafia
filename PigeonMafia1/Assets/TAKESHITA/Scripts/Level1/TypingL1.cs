@@ -11,19 +11,24 @@ public class TypingL1 : MonoBehaviour
     public GameObject TimerObj;
     private Text timerTxt;
     public GameObject JudgeObj;
-    private Text judgeTxt;
+    private SpriteRenderer judgeTxt;
     public GameObject ScoreObj;
     private Text scoreTxt;
-    //public GameObject PlayerObj;
+    public GameObject PlayerObj;
     //public GameObject EnemyObj;
     public int gameState;
+
+    [SerializeField]
+    private Sprite Victory;
+    [SerializeField]
+    private Sprite TayAgain;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         enemyVal = 0.15f;
         timerTxt = TimerObj.GetComponent<Text>();
-        judgeTxt = JudgeObj.GetComponent<Text>();
+        judgeTxt = JudgeObj.GetComponent<SpriteRenderer>();
         scoreTxt = ScoreObj.GetComponent<Text>();
         gameState = 0;
 
@@ -41,7 +46,7 @@ public class TypingL1 : MonoBehaviour
                 if (Input.GetKeyDown(KeyCode.Space) && timer > 0)
                 {
                     mp += 1;
-                    //PlayerObj.transform.localScale += new Vector3(0.05f, 0.05f, 0);
+                    PlayerObj.transform.localScale += new Vector3(0.05f, 0.05f, 0);
                 }
                 enemyVal -= Time.deltaTime;
                 if (enemyVal <= 0 && timer > 0)
@@ -68,14 +73,14 @@ public class TypingL1 : MonoBehaviour
                 }
                 break;
             case 2:
-                judgeTxt.text = "You Win!";
+                judgeTxt.sprite = Victory;
                 if (Input.GetKeyDown(KeyCode.E))
                 {
                     //ScreenManager.LoadScene("");
                 }
                 break;
             case 3:
-                judgeTxt.text = "You Lose...";
+                judgeTxt.sprite = TayAgain;
                 if (Input.GetKeyDown(KeyCode.E))
                 {
                     gameState = 0;
@@ -91,8 +96,6 @@ public class TypingL1 : MonoBehaviour
     private void Init()
     {
         timer = 10.0f;
-        judgeTxt.text = " ";
-        scoreTxt.text = " ";
         gameState = 1;
         mp = 0;
     }

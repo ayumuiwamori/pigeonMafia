@@ -21,6 +21,8 @@ public class TypingL2 : MonoBehaviour
     private float timeLimit, time;
     public GameObject timeObj;
     private Text timeTxt;
+    public GameObject resultObj;
+    private SpriteRenderer resultSp;
 
     [SerializeField]
     private Sprite Up;
@@ -30,6 +32,10 @@ public class TypingL2 : MonoBehaviour
     private Sprite Left;
     [SerializeField]
     private Sprite Right;
+    [SerializeField]
+    private Sprite Great;
+    [SerializeField]
+    private Sprite Miss;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -48,6 +54,7 @@ public class TypingL2 : MonoBehaviour
         scoreVal = 0.25f;
         timeLimit = 20f;
         gameState = 0;
+        resultSp = resultObj.GetComponent<SpriteRenderer>();
     }
 
     // Update is called once per frame
@@ -85,12 +92,20 @@ public class TypingL2 : MonoBehaviour
                     {
                         ScoreUpdate();
                     }
+                    else
+                    {
+                        gameState = 3;
+                    }
                 }
                 else if (Input.GetKeyDown(KeyCode.DownArrow))
                 {
                     if (typeIdArr[gameIndex] == 1)
                     {
                         ScoreUpdate();
+                    }
+                    else
+                    {
+                        gameState = 3;
                     }
                 }
                 if (Input.GetKeyDown(KeyCode.LeftArrow))
@@ -99,12 +114,20 @@ public class TypingL2 : MonoBehaviour
                     {
                         ScoreUpdate();
                     }
+                    else
+                    {
+                        gameState = 3;
+                    }
                 }
                 if (Input.GetKeyDown(KeyCode.RightArrow))
                 {
                     if (typeIdArr[gameIndex] == 3)
                     {
                         ScoreUpdate();
+                    }
+                    else
+                    {
+                        gameState = 3;
                     }
                 }
                 if (score >= typeIdArr.Length * 5)
@@ -126,15 +149,22 @@ public class TypingL2 : MonoBehaviour
                 }
                 break;
             case 2:
-                //wordTxt.text = "Game Clear!";
+                resultSp.sprite = Great;
                 break;
             case 3:
-                //wordTxt.text = "Game Over";
+                resultSp.sprite = Miss;
                 if (Input.GetKeyDown(KeyCode.Space))
                 {
                     gameState = 0;
                 }
                 break;
+            //case 4:
+
+                //if (Input.GetKeyDown(KeyCode.Space))
+                //{
+                //    gameState = 0;
+                //}
+                //break;
             default:
                 break;
 
