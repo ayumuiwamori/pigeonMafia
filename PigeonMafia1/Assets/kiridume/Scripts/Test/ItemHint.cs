@@ -12,10 +12,15 @@ public class ItemHint : MonoBehaviour
     public void ShowHint()
     {
         exclamationMark.SetActive(true);
+        Debug.Log("アイテムを取得する");
     }
 
     public void HideHint()
     {
-        exclamationMark.SetActive(false);
+        if (exclamationMark != null) // nullチェック
+        {
+            exclamationMark.SetActive(false);
+            Debug.Log("アイテムから離れる");
+        }
     }
 }
