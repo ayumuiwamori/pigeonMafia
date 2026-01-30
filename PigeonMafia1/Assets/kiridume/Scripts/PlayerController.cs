@@ -15,7 +15,7 @@ public class PlayerController : MonoBehaviour
     private float K_currentBattery;
 
     private Vector3 K_moveDir; // プレイヤーの現在の移動方向
-    private Vector3 K_lastMoveDir=Vector3.down; // 初期向き（下向きなど）
+    private Vector3 K_lastMoveDir = Vector3.down; // 初期向き（下向きなど）
 
     // 懐中電灯の向き別ローカル位置
     public Vector3 K_lightPosRight = new Vector3(0.3f, 0f, 0f);
@@ -25,6 +25,11 @@ public class PlayerController : MonoBehaviour
 
     public GameObject K_BatteryLightON;  // バッテリーがあるときONのオブジェクト
     public GameObject K_BatteryLightOFF; // バッテリー切れ時ONのオブジェクト
+
+    [Header("アイテム発見UI")]
+    public GameObject detectionUI;        // Detectionオブジェクト
+    private GameObject undiscoveredUI;    // Detection > Undiscovered
+    private GameObject discoveryUI;       // Detection > Discovery
 
     // UIのTextコンポーネントを参照するための変数を追加
     public Text K_batteryText;  // バッテリー残量を表示するためのTextコンポーネント
@@ -40,7 +45,7 @@ public class PlayerController : MonoBehaviour
         K_currentBattery = K_maxBattery;
 
         rb = GetComponent<Rigidbody2D>();
-        K_Walk =GetComponent<Animator>();
+        K_Walk = GetComponent<Animator>();
 
         if (K_flashlight != null)
         {
@@ -56,6 +61,17 @@ public class PlayerController : MonoBehaviour
         {
             K_batterySlider.maxValue = K_maxBattery;
             K_batterySlider.value = K_currentBattery;
+        }
+
+        // Detectionオブジェクトの中身を取得
+        if (detectionUI != null)
+        {
+            undiscoveredUI = detectionUI.transform.Find("Undiscovered")?.gameObject;
+            discoveryUI = detectionUI.transform.Find("Discovery")?.gameObject;
+
+            // 初期状態
+            if (undiscoveredUI != null) undiscoveredUI.SetActive(true);
+            if (discoveryUI != null) discoveryUI.SetActive(false);
         }
     }
 
@@ -74,7 +90,7 @@ public class PlayerController : MonoBehaviour
         PlayerMove();
         LightMove();
         UpdateBatteryUI();  // バッテリー残量をUIに表示
-                            
+
         UpdateLightDirection(K_moveDir);// 移動処理後にライト向きも更新
     }
 
@@ -289,7 +305,7 @@ public class PlayerController : MonoBehaviour
         K_flashlight.transform.localPosition = pos;
     }
 
-    
+
     void PlayIdleAnimation(Vector3 dir)
     {
         if (Mathf.Abs(dir.x) > Mathf.Abs(dir.y))
@@ -363,6 +379,9 @@ public class PlayerController : MonoBehaviour
         if (other.CompareTag("Item"))
         {
             other.GetComponent<ItemHint>()?.ShowHint();
+            // DetectionのUI切り替え
+            if (undiscoveredUI != null) undiscoveredUI.SetActive(false);
+            if (discoveryUI != null) discoveryUI.SetActive(true);
         }
 
         if (other.CompareTag("Enemy"))
@@ -376,6 +395,9 @@ public class PlayerController : MonoBehaviour
         if (other.CompareTag("Item"))
         {
             other.GetComponent<ItemHint>()?.HideHint();
+            // DetectionのUI切り替えを元に戻す
+            if (undiscoveredUI != null) undiscoveredUI.SetActive(true);
+            if (discoveryUI != null) discoveryUI.SetActive(false);
         }
     }
 

@@ -150,4 +150,4 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2832d53b382558544b0c9672f9c9cfa8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BatteryController
-  K_rechargeAmount: 50
+  K_rechargeAmount: 10
