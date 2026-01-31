@@ -9,6 +9,8 @@ public class K_NotesClick : MonoBehaviour,
     [SerializeField, Header("通常状態のノート")] GameObject nonClick;
     [SerializeField, Header("マウスを重ねたときのノート")] GameObject click;
     [SerializeField, Header("クリックしたときに表示するもの")] GameObject info;   // Info（親）
+    [SerializeField, Header("クリックしたときに表示消すもの(オプションボタン)")] GameObject option;
+    [SerializeField, Header("クリックしたときに表示消すもの(カラス)")] GameObject detection;
 
     void Start()
     {
@@ -43,6 +45,9 @@ public class K_NotesClick : MonoBehaviour,
     void OpenInfo()
     {
         info.SetActive(true);        // Infoを表示
+        gameObject.SetActive(false); // Notesを非表示
+        option.SetActive(false); // Optionを非表示
+        detection.SetActive(false);//カラスを非表示
         Time.timeScale = 0f;         // ゲーム停止
     }
 }

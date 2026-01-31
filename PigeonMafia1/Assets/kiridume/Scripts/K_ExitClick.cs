@@ -6,9 +6,12 @@ public class K_ExitClick : MonoBehaviour,
      IPointerExitHandler,
      IPointerClickHandler
 {
-    [SerializeField, Header("通常状態のノート")] GameObject nonClick;
-    [SerializeField, Header("マウスを重ねたときのノート")] GameObject click;
+    [SerializeField, Header("通常状態のExit")] GameObject nonClick;
+    [SerializeField, Header("マウスを重ねたときのExit")] GameObject click;
     [SerializeField, Header("クリックしたときに表示するもの")] GameObject info;   // Info（親）
+    [SerializeField, Header("クリックしたときに表示するもの(ノート)")] GameObject notes;
+    [SerializeField, Header("クリックしたときに表示するもの(オプション)")] GameObject option;
+    [SerializeField, Header("クリックしたときに表示するもの(カラス)")] GameObject detection;
 
     void Start()
     {
@@ -42,6 +45,9 @@ public class K_ExitClick : MonoBehaviour,
     void CloseInfo()
     {
         info.SetActive(false);    // Info非表示
+        notes.SetActive(true); // Notesを表示
+        option.SetActive(true); // Optionを表示
+        detection.SetActive(true);//カラスを表示
         Time.timeScale = 1f;      // ゲーム再開
     }
 }

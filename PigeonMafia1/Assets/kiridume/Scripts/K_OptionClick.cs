@@ -6,15 +6,17 @@ public class K_OptionClick : MonoBehaviour,
      IPointerExitHandler,
      IPointerClickHandler
 {
-    [SerializeField, Header("通常状態のノート")] GameObject nonClick;
-    [SerializeField, Header("マウスを重ねたときのノート")] GameObject click;
-    [SerializeField, Header("クリックしたときに表示するもの")] GameObject info;   // Info（親）
+    [SerializeField, Header("通常状態のオプション")] GameObject nonClick;
+    [SerializeField, Header("マウスを重ねたときのオプション")] GameObject click;
+    [SerializeField, Header("クリックしたときに表示するもの")] GameObject option;   // Option（親）
+    [SerializeField, Header("クリックしたときに表示消すもの(ノート)")] GameObject notes;
+    [SerializeField, Header("クリックしたときに表示消すもの(カラス)")] GameObject detection;
 
     void Start()
     {
         nonClick.SetActive(true);
         click.SetActive(false);
-        info.SetActive(false); // Infoは最初非表示
+        option.SetActive(false); // Infoは最初非表示
     }
 
     // マウスが乗った
@@ -42,7 +44,10 @@ public class K_OptionClick : MonoBehaviour,
 
     void OpenInfo()
     {
-        info.SetActive(true);        // Infoを表示
+        option.SetActive(true);        // Optionを表示
+        gameObject.SetActive(false); // OptionButtonを非表示
+        notes.SetActive(false); // Notesを非表示
+        detection.SetActive(false);//カラスを非表示
         Time.timeScale = 0f;         // ゲーム停止
     }
 }
