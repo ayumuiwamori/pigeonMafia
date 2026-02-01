@@ -19,6 +19,13 @@ public class K_ExitClick : MonoBehaviour,
         click.SetActive(false);
     }
 
+    void Update()
+    {
+        if (gameObject.activeSelf && Input.GetKeyDown(KeyCode.Escape))
+        {
+            CloseInfo();
+        }
+    }
     // マウスが乗った
     public void OnPointerEnter(PointerEventData eventData)
     {
@@ -49,5 +56,11 @@ public class K_ExitClick : MonoBehaviour,
         option.SetActive(true); // Optionを表示
         detection.SetActive(true);//カラスを表示
         Time.timeScale = 1f;      // ゲーム再開
+    }
+
+    void OnEnable()
+    {
+        nonClick.SetActive(true);
+        click.SetActive(false);
     }
 }

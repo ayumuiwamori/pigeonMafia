@@ -50,4 +50,10 @@ public class K_NotesClick : MonoBehaviour,
         detection.SetActive(false);//カラスを非表示
         Time.timeScale = 0f;         // ゲーム停止
     }
+
+    void OnEnable()
+    {
+        nonClick.SetActive(true);
+        click.SetActive(false);
+    }
 }
