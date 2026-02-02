@@ -1,6 +1,7 @@
 using UnityEngine;
 using UnityEngine.Rendering.Universal; // Light2Dを使うために必要
 using UnityEngine.UI;  // UIコンポーネントを使用するために追加
+using System.Collections;
 
 public class PlayerController : MonoBehaviour
 {
@@ -37,6 +38,24 @@ public class PlayerController : MonoBehaviour
 
     private Animator K_Walk;
 
+    [Header("足音")]
+    public AudioSource K_footstepAudio;   // 足音用AudioSource
+    public float K_footstepInterval = 0.3f; // 鳴らす間隔
+    public float K_footstepPlayTime = 0.1f; // 1回の再生時間
+    private float K_footstepTimer;
+    private Coroutine K_footstepCoroutine;
+
+    [Header("懐中電灯")]
+    public AudioSource K_lightSwitchAudio;
+    public AudioClip K_lightOnSE;
+    public AudioClip K_lightOffSE;
+
+    [Header("バッテリー警告音")]
+    public AudioSource K_batteryWarningAudio;
+    public AudioClip K_batteryEmptySE;
+
+    private bool K_hasPlayedBatteryEmptySE = false;
+
     Rigidbody2D rb;
     Vector2 moveInput;
 
@@ -46,6 +65,25 @@ public class PlayerController : MonoBehaviour
 
         rb = GetComponent<Rigidbody2D>();
         K_Walk = GetComponent<Animator>();
+
+        if (K_footstepAudio != null)
+        {
+            K_footstepAudio.loop = false; // ループは使わない
+            K_footstepAudio.playOnAwake = false;
+        }
+
+        if (K_lightSwitchAudio != null)
+        {
+            K_lightSwitchAudio.playOnAwake = false;
+            K_lightSwitchAudio.loop = false;
+        }
+
+        if (K_batteryWarningAudio != null)
+        {
+            K_batteryWarningAudio.playOnAwake = false;
+            K_batteryWarningAudio.loop = false;
+        }
+
 
         if (K_flashlight != null)
         {
@@ -92,11 +130,61 @@ public class PlayerController : MonoBehaviour
         UpdateBatteryUI();  // バッテリー残量をUIに表示
 
         UpdateLightDirection(K_moveDir);// 移動処理後にライト向きも更新
+
+        UpdateFootstep(); // ← 追加
     }
 
     void FixedUpdate()
     {
         rb.linearVelocity = moveInput * K_moveSpeed;
+    }
+
+    void UpdateFootstep()
+    {
+        if (K_footstepAudio == null) return;
+
+        // 実際に動いているか（Rigidbody基準）
+        bool isMoving = rb.linearVelocity.magnitude > 0.1f;
+
+        if (isMoving)
+        {
+            K_footstepTimer -= Time.deltaTime;
+
+            if (K_footstepTimer <= 0f)
+            {
+                // すでに再生中なら一度止める
+                if (K_footstepCoroutine != null)
+                {
+                    StopCoroutine(K_footstepCoroutine);
+                }
+
+                K_footstepCoroutine = StartCoroutine(PlayFootstepShort());
+                K_footstepTimer = K_footstepInterval;
+            }
+        }
+        else
+        {
+            // 止まったら全部リセット
+            K_footstepTimer = 0f;
+
+            if (K_footstepCoroutine != null)
+            {
+                StopCoroutine(K_footstepCoroutine);
+                K_footstepCoroutine = null;
+            }
+
+            if (K_footstepAudio.isPlaying)
+            {
+                K_footstepAudio.Stop();
+            }
+        }
+    }
+
+    IEnumerator PlayFootstepShort()
+    {
+        K_footstepAudio.Play();
+        yield return new WaitForSeconds(K_footstepPlayTime);
+        K_footstepAudio.Stop();
     }
 
     void PlayerMove()
@@ -223,6 +311,15 @@ public class PlayerController : MonoBehaviour
                     K_isFlashlightOn = !K_isFlashlightOn;
                     K_flashlight.enabled = K_isFlashlightOn;
 
+                    // スイッチ音
+                    if (K_lightSwitchAudio != null)
+                    {
+                        if (K_isFlashlightOn && K_lightOnSE != null)
+                            K_lightSwitchAudio.PlayOneShot(K_lightOnSE);
+                        else if (!K_isFlashlightOn && K_lightOffSE != null)
+                            K_lightSwitchAudio.PlayOneShot(K_lightOffSE);
+                    }
+
                     // OFFになったらライトオブジェクトを切り替え
                     if (!K_isFlashlightOn)
                     {
@@ -244,9 +341,25 @@ public class PlayerController : MonoBehaviour
             if (K_currentBattery <= 0f)
             {
                 K_currentBattery = 0f;
+
+                // バッテリー0警告音（1回だけ）
+                if (!K_hasPlayedBatteryEmptySE)
+                {
+                    if (K_batteryWarningAudio != null && K_batteryEmptySE != null)
+                    {
+                        K_batteryWarningAudio.PlayOneShot(K_batteryEmptySE);
+                    }
+                    K_hasPlayedBatteryEmptySE = true;
+                }
+
                 K_isFlashlightOn = false;
                 K_flashlight.enabled = false;
-                Debug.Log("バッテリー切れ！");
+
+                // バッテリー切れOFF音
+                if (K_lightSwitchAudio != null && K_lightOffSE != null)
+                {
+                    K_lightSwitchAudio.PlayOneShot(K_lightOffSE);
+                }
 
                 // バッテリーOFFにしたタイミングでライトオブジェクトを切り替え
                 if (K_BatteryLightON != null) K_BatteryLightON.SetActive(false);
