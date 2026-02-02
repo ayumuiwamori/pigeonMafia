@@ -2,11 +2,11 @@ using Unity.Mathematics;
 using UnityEngine;
 using UnityEngine.Rendering.Universal;
 using UnityEngine.UI;
+using UnityEngine.UIElements;
 
 public class PlayerMove : MonoBehaviour
 {
     private float spd;
-    private Vector3 ang;
     public bool isGame;
     private Rigidbody2D rb;
     public GameObject reObj;
@@ -22,6 +22,9 @@ public class PlayerMove : MonoBehaviour
     private Sprite[] RightSp;
 
     public GameObject myLight;
+    public GameObject searchLight;
+    private Vector3 lightRot;
+    private Vector3 lightPos;
     private Light2D lightImg;
     private float walk;
     private int spIndex;
@@ -30,11 +33,12 @@ public class PlayerMove : MonoBehaviour
     void Start()
     {
         spd = 0.005f;
-        ang = transform.eulerAngles;
         isGame = true;
         rb = GetComponent<Rigidbody2D>();
         reTxt = reObj.GetComponent<Text>();
         PlayerSp = GetComponent<SpriteRenderer>();
+        lightRot = searchLight.transform.localEulerAngles;
+        lightPos = searchLight.transform.localPosition;
         lightImg = myLight.GetComponent<Light2D>();
         walk = 0;
         spIndex = 0;
@@ -47,38 +51,19 @@ public class PlayerMove : MonoBehaviour
         {
             if (Input.GetKey(KeyCode.W))
             {
-                transform.Translate(0, spd, 0);
-                ang.z = 0f;
-                transform.eulerAngles = ang;
-                PlayerSp.sprite = UpSp[spIndex];
-                lightImg.lightCookieSprite = UpSp[spIndex];
-                Anim();
+                Move(0, spd, 0, new Vector3(0.2f, 0.4f, 0), UpSp[spIndex]);
             }
             if (Input.GetKey(KeyCode.S))
             {
-                transform.Translate(0, spd, 0);
-                ang.z = 180f;
-                transform.eulerAngles = ang;
-                PlayerSp.sprite = DownSp[spIndex];
-                lightImg.lightCookieSprite = DownSp[spIndex];
-                Anim();
+                Move(0, -1 * spd, 180, new Vector3(-0.2f, -0.4f, 0), DownSp[spIndex]);
             }
             if (Input.GetKey(KeyCode.A))
             {
-                transform.Translate(0, spd, 0);
-                ang.z = 90f;
-                transform.eulerAngles = ang;
-                PlayerSp.sprite = LeftSp[spIndex];
-                lightImg.lightCookieSprite = LeftSp[spIndex];
-                Anim();
+                Move(-1 * spd, 0, 90, new Vector3(-0.2f, -0.24f, 0), LeftSp[spIndex]);
             }
             if (Input.GetKey(KeyCode.D))
             {
-                transform.Translate(0, spd, 0);
-                ang.z = -90f;
-                transform.eulerAngles = ang;
-                PlayerSp.sprite = RightSp[spIndex];
-                lightImg.lightCookieSprite = RightSp[spIndex];
+                Move(spd, 0, -90, new Vector3(0.2f, -0.24f, 0), RightSp[spIndex]);
                 Anim();
             }
             transform.position = new Vector2(
@@ -90,6 +75,18 @@ public class PlayerMove : MonoBehaviour
         {
             reTxt.text = "É{ÉXÇÇ¬Ç©Ç‹Ç¶ÇΩÅB";
         }
+    }
+
+    private void Move(float x, float y, float Rot, Vector3 Pos, Sprite sp)
+    {
+        transform.Translate(x, y, 0);
+        lightRot.z = Rot;
+        searchLight.transform.localEulerAngles = lightRot;
+        lightPos = Pos;
+        searchLight.transform.localPosition = lightPos;
+        PlayerSp.sprite = sp;
+        lightImg.lightCookieSprite = sp;
+        Anim();
     }
 
     private void Anim()
@@ -106,6 +103,7 @@ public class PlayerMove : MonoBehaviour
                 spIndex = 0;
             }
         }
+        Debug.Log(walk);
     }
 
     private void OnTriggerEnter2D(Collider2D collision)

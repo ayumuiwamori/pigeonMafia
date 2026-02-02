@@ -46,7 +46,7 @@ public class TypingL1 : MonoBehaviour
                 if (Input.GetKeyDown(KeyCode.Space) && timer > 0)
                 {
                     mp += 1;
-                    PlayerObj.transform.localScale += new Vector3(0.05f, 0.05f, 0);
+                    PlayerObj.transform.localScale += new Vector3(0.0001f, 0.0001f, 0);
                 }
                 enemyVal -= Time.deltaTime;
                 if (enemyVal <= 0 && timer > 0)
@@ -61,7 +61,7 @@ public class TypingL1 : MonoBehaviour
                 if (timer <= 0)
                 {
                     timer = 0;
-                    scoreTxt.text = "スコア：" + mp;
+                    scoreTxt.text = mp.ToString();
                     if (mp > enemyMp)
                     {
                         gameState = 2;
