@@ -56,6 +56,9 @@ public class PlayerController : MonoBehaviour
 
     private bool K_hasPlayedBatteryEmptySE = false;
 
+
+    private GameObject K_currentItem; // 今触れているアイテム
+
     Rigidbody2D rb;
     Vector2 moveInput;
 
@@ -132,6 +135,12 @@ public class PlayerController : MonoBehaviour
         UpdateLightDirection(K_moveDir);// 移動処理後にライト向きも更新
 
         UpdateFootstep(); // ← 追加
+
+        // アイテム取得処理
+        if (K_currentItem != null && Input.GetKeyDown(KeyCode.E))
+        {
+            GetItem(K_currentItem);
+        }
     }
 
     void FixedUpdate()
@@ -487,11 +496,33 @@ public class PlayerController : MonoBehaviour
         }
     }
 
+    void GetItem(GameObject item)
+    {
+        Debug.Log("アイテムAを入手！");
+
+        // ヒント非表示
+        item.GetComponent<ItemHint>()?.HideHint();
+
+        // アイテムを消す
+        Destroy(item);
+
+        // UI戻す
+        if (undiscoveredUI != null) undiscoveredUI.SetActive(true);
+        if (discoveryUI != null) discoveryUI.SetActive(false);
+
+        K_currentItem = null;
+
+        // ここで将来：インベントリに追加など
+    }
+
     void OnTriggerEnter2D(Collider2D other)
     {
         if (other.CompareTag("Item"))
         {
+            K_currentItem = other.gameObject;
+
             other.GetComponent<ItemHint>()?.ShowHint();
+
             // DetectionのUI切り替え
             if (undiscoveredUI != null) undiscoveredUI.SetActive(false);
             if (discoveryUI != null) discoveryUI.SetActive(true);
@@ -507,26 +538,13 @@ public class PlayerController : MonoBehaviour
     {
         if (other.CompareTag("Item"))
         {
+            if (K_currentItem == other.gameObject) K_currentItem = null;
+
             other.GetComponent<ItemHint>()?.HideHint();
+
             // DetectionのUI切り替えを元に戻す
             if (undiscoveredUI != null) undiscoveredUI.SetActive(true);
             if (discoveryUI != null) discoveryUI.SetActive(false);
         }
     }
-
-    /*
-    private Vector3 lastPosition;
-    
-    void LateUpdate()
-    {
-        Collider2D hit = Physics2D.OverlapCircle(transform.position, 0.1f, LayerMask.GetMask("Wall"));
-        if (hit != null)
-        {
-            transform.position = lastPosition;
-        }
-
-        lastPosition = transform.position;
-    }
-    */
-
 }
