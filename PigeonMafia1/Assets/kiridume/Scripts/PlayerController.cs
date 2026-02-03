@@ -59,6 +59,8 @@ public class PlayerController : MonoBehaviour
 
     private GameObject K_currentItem; // ç°êGÇÍÇƒÇ¢ÇÈÉAÉCÉeÉÄ
 
+    private ItemHint currentItem;
+
     Rigidbody2D rb;
     Vector2 moveInput;
 
@@ -140,6 +142,12 @@ public class PlayerController : MonoBehaviour
         if (K_currentItem != null && Input.GetKeyDown(KeyCode.E))
         {
             GetItem(K_currentItem);
+        }
+
+        if (currentItem != null && Input.GetKeyDown(KeyCode.E))
+        {
+            currentItem.Obtain();
+            currentItem = null;
         }
     }
 
@@ -519,13 +527,8 @@ public class PlayerController : MonoBehaviour
     {
         if (other.CompareTag("Item"))
         {
-            K_currentItem = other.gameObject;
-
-            other.GetComponent<ItemHint>()?.ShowHint();
-
-            // DetectionÇÃUIêÿÇËë÷Ç¶
-            if (undiscoveredUI != null) undiscoveredUI.SetActive(false);
-            if (discoveryUI != null) discoveryUI.SetActive(true);
+            currentItem = other.GetComponent<ItemHint>();
+            currentItem?.ShowHint();
         }
 
         if (other.CompareTag("Enemy"))
@@ -538,13 +541,11 @@ public class PlayerController : MonoBehaviour
     {
         if (other.CompareTag("Item"))
         {
-            if (K_currentItem == other.gameObject) K_currentItem = null;
-
-            other.GetComponent<ItemHint>()?.HideHint();
-
-            // DetectionÇÃUIêÿÇËë÷Ç¶Çå≥Ç…ñﬂÇ∑
-            if (undiscoveredUI != null) undiscoveredUI.SetActive(true);
-            if (discoveryUI != null) discoveryUI.SetActive(false);
+            if (currentItem != null)
+            {
+                currentItem.HideHint();
+                currentItem = null;
+            }
         }
     }
 }
