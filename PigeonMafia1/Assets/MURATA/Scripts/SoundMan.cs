@@ -22,14 +22,7 @@ public class SoundMan : MonoBehaviour
 
     private void Awake()
     {
-        if (Instance != null)
-        {
-            Destroy(gameObject); // ‚·‚Å‚É‹‚½‚ç©•ª‚ğÁ‚·
-            return;
-        }
-
-        Instance = this;
-        DontDestroyOnLoad(gameObject);
+       
     
 }
 
