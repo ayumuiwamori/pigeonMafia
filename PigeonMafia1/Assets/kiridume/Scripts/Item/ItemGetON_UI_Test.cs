@@ -8,7 +8,7 @@ public class ItemGetON_UI_Test : MonoBehaviour
 
     public GameObject itemGetONText;
 
-    void Start()
+    void OnEnable()
     {
         UpdateUI();
     }
