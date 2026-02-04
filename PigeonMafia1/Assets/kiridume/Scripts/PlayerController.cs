@@ -509,7 +509,7 @@ public class PlayerController : MonoBehaviour
         Debug.Log("アイテムAを入手！");
 
         // ヒント非表示
-        item.GetComponent<ItemHint>()?.HideHint();
+        //item.GetComponent<ItemHint>()?.HideHint();
 
         // アイテムを消す
         Destroy(item);
