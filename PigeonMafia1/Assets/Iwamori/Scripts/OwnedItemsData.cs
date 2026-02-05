@@ -42,16 +42,23 @@ public class OwnedItemsData : MonoBehaviour
         PlayerPrefs.Save();
     }
 
-    public void Add(Interect.ItemType type)
+    public void Add(Interect.ItemType type, string description = "")
     {
         // ItemDataクラスが必要（後述）
         var item = OwnedItems.Find(x => x.Type == type);
         if (item == null)
         {
-            item = new ItemData { Type = type, Number = 1 };
+            item = new ItemData { Type = type, Number = 1, Description = description };
             OwnedItems.Add(item);
         }
-       
+        else
+        {
+            item.Number++;
+            if (!string.IsNullOrEmpty(description))
+            {
+                item.Description = description;
+            }
+        }
     }
 }
 
@@ -61,4 +68,5 @@ public class ItemData
 {
     public Interect.ItemType Type;
     public int Number;
+    public string Description; // アイテムの説明テキスト
 }

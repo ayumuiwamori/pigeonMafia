@@ -727,6 +727,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Item
       objectReference: {fileID: 0}
+    - target: {fileID: 3199151968834093350, guid: 77af6ad5b54608149b1180f464ed1280, type: 3}
+      propertyPath: m_IsTrigger
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 5712572526854580970, guid: 77af6ad5b54608149b1180f464ed1280, type: 3}
       propertyPath: m_LocalPosition.x
       value: 1.97

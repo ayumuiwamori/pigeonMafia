@@ -43,10 +43,12 @@ public class Interect : MonoBehaviour
             PickItem();
         }
 
+     
     }
 
     public enum ItemType // アイテムの種類
     {
+        Item1,
         BOSS_Hint1,
         BOSS_Hint2,
         BOSS_Hint3

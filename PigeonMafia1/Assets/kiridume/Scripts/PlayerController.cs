@@ -1,63 +1,63 @@
 using UnityEngine;
-using UnityEngine.Rendering.Universal; // Light2D‚ğg‚¤‚½‚ß‚É•K—v
-using UnityEngine.UI;  // UIƒRƒ“ƒ|[ƒlƒ“ƒg‚ğg—p‚·‚é‚½‚ß‚É’Ç‰Á
+using UnityEngine.Rendering.Universal; // Light2Dï¿½ï¿½ï¿½gï¿½ï¿½ï¿½ï¿½ï¿½ß‚É•Kï¿½v
+using UnityEngine.UI;  // UIï¿½Rï¿½ï¿½ï¿½|ï¿½[ï¿½lï¿½ï¿½ï¿½gï¿½ï¿½ï¿½gï¿½pï¿½ï¿½ï¿½é‚½ï¿½ß‚É’Ç‰ï¿½
 using System.Collections;
 
 public class PlayerController : MonoBehaviour
 {
-    public Light2D K_flashlight; // ‰ù’†“d“”—p‚ÌLightƒRƒ“ƒ|[ƒlƒ“ƒg‚ğInspector‚Åİ’è
+    public Light2D K_flashlight; // ï¿½ï¿½ï¿½ï¿½ï¿½dï¿½ï¿½ï¿½pï¿½ï¿½Lightï¿½Rï¿½ï¿½ï¿½|ï¿½[ï¿½lï¿½ï¿½ï¿½gï¿½ï¿½Inspectorï¿½Åİ’ï¿½
     private bool K_isFlashlightOn = false;
 
-    public float K_moveSpeed = 2f; // ˆÚ“®‘¬“x
+    public float K_moveSpeed = 2f; // ï¿½Ú“ï¿½ï¿½ï¿½ï¿½x
 
-    public float K_maxBattery = 100f;     // Å‘åƒoƒbƒeƒŠ[—Ê
-    public float K_batteryDrainRate = 5f; // •b‚ ‚½‚è‚ÌŒ¸­—Ê
-    public float K_batteryRechargeRate = 2f; // •b‚ ‚½‚è‚Ì‰ñ•œ—Ê
+    public float K_maxBattery = 100f;     // ï¿½Å‘ï¿½oï¿½bï¿½eï¿½ï¿½ï¿½[ï¿½ï¿½
+    public float K_batteryDrainRate = 5f; // ï¿½bï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ÌŒï¿½ï¿½ï¿½ï¿½ï¿½
+    public float K_batteryRechargeRate = 2f; // ï¿½bï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ì‰ñ•œ—ï¿½
     private float K_currentBattery;
 
-    private Vector3 K_moveDir; // ƒvƒŒƒCƒ„[‚ÌŒ»İ‚ÌˆÚ“®•ûŒü
-    private Vector3 K_lastMoveDir = Vector3.down; // ‰ŠúŒü‚«i‰ºŒü‚«‚È‚Çj
+    private Vector3 K_moveDir; // ï¿½vï¿½ï¿½ï¿½Cï¿½ï¿½ï¿½[ï¿½ÌŒï¿½ï¿½İ‚ÌˆÚ“ï¿½ï¿½ï¿½ï¿½ï¿½
+    private Vector3 K_lastMoveDir = Vector3.down; // ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½iï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½È‚Çj
 
-    // ‰ù’†“d“”‚ÌŒü‚«•Êƒ[ƒJƒ‹ˆÊ’u
+    // ï¿½ï¿½ï¿½ï¿½ï¿½dï¿½ï¿½ï¿½ÌŒï¿½ï¿½ï¿½ï¿½Êƒï¿½ï¿½[ï¿½Jï¿½ï¿½ï¿½Ê’u
     public Vector3 K_lightPosRight = new Vector3(0.3f, 0f, 0f);
     public Vector3 K_lightPosLeft = new Vector3(-0.3f, 0f, 0f);
     public Vector3 K_lightPosUp = new Vector3(0f, 0.3f, 0f);
     public Vector3 K_lightPosDown = new Vector3(0f, -0.3f, 0f);
 
-    public GameObject K_BatteryLightON;  // ƒoƒbƒeƒŠ[‚ª‚ ‚é‚Æ‚«ON‚ÌƒIƒuƒWƒFƒNƒg
-    public GameObject K_BatteryLightOFF; // ƒoƒbƒeƒŠ[Ø‚êON‚ÌƒIƒuƒWƒFƒNƒg
+    public GameObject K_BatteryLightON;  // ï¿½oï¿½bï¿½eï¿½ï¿½ï¿½[ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Æ‚ï¿½ONï¿½ÌƒIï¿½uï¿½Wï¿½Fï¿½Nï¿½g
+    public GameObject K_BatteryLightOFF; // ï¿½oï¿½bï¿½eï¿½ï¿½ï¿½[ï¿½Ø‚êONï¿½ÌƒIï¿½uï¿½Wï¿½Fï¿½Nï¿½g
 
-    [Header("ƒAƒCƒeƒ€”­Œ©UI")]
-    public GameObject detectionUI;        // DetectionƒIƒuƒWƒFƒNƒg
+    [Header("ï¿½Aï¿½Cï¿½eï¿½ï¿½ï¿½ï¿½ï¿½ï¿½UI")]
+    public GameObject detectionUI;        // Detectionï¿½Iï¿½uï¿½Wï¿½Fï¿½Nï¿½g
     private GameObject undiscoveredUI;    // Detection > Undiscovered
     private GameObject discoveryUI;       // Detection > Discovery
 
-    // UI‚ÌTextƒRƒ“ƒ|[ƒlƒ“ƒg‚ğQÆ‚·‚é‚½‚ß‚Ì•Ï”‚ğ’Ç‰Á
-    public Text K_batteryText;  // ƒoƒbƒeƒŠ[c—Ê‚ğ•\¦‚·‚é‚½‚ß‚ÌTextƒRƒ“ƒ|[ƒlƒ“ƒg
-    public Slider K_batterySlider; // ƒoƒbƒeƒŠ[—pSlider
+    // UIï¿½ï¿½Textï¿½Rï¿½ï¿½ï¿½|ï¿½[ï¿½lï¿½ï¿½ï¿½gï¿½ï¿½ï¿½Qï¿½Æ‚ï¿½ï¿½é‚½ï¿½ß‚Ì•Ïï¿½ï¿½ï¿½Ç‰ï¿½
+    public Text K_batteryText;  // ï¿½oï¿½bï¿½eï¿½ï¿½ï¿½[ï¿½cï¿½Ê‚ï¿½\ï¿½ï¿½ï¿½ï¿½ï¿½é‚½ï¿½ß‚ï¿½Textï¿½Rï¿½ï¿½ï¿½|ï¿½[ï¿½lï¿½ï¿½ï¿½g
+    public Slider K_batterySlider; // ï¿½oï¿½bï¿½eï¿½ï¿½ï¿½[ï¿½pSlider
 
     private Animator K_Walk;
 
-    [Header("‘«‰¹")]
-    public AudioSource K_footstepAudio;   // ‘«‰¹—pAudioSource
-    public float K_footstepInterval = 0.3f; // –Â‚ç‚·ŠÔŠu
-    public float K_footstepPlayTime = 0.1f; // 1‰ñ‚ÌÄ¶ŠÔ
+    [Header("ï¿½ï¿½ï¿½ï¿½")]
+    public AudioSource K_footstepAudio;   // ï¿½ï¿½ï¿½ï¿½ï¿½pAudioSource
+    public float K_footstepInterval = 0.3f; // ï¿½Â‚ç‚·ï¿½ÔŠu
+    public float K_footstepPlayTime = 0.1f; // 1ï¿½ï¿½ÌÄï¿½ï¿½ï¿½ï¿½ï¿½
     private float K_footstepTimer;
     private Coroutine K_footstepCoroutine;
 
-    [Header("‰ù’†“d“”")]
+    [Header("ï¿½ï¿½ï¿½ï¿½ï¿½dï¿½ï¿½")]
     public AudioSource K_lightSwitchAudio;
     public AudioClip K_lightOnSE;
     public AudioClip K_lightOffSE;
 
-    [Header("ƒoƒbƒeƒŠ[Œx‰¹")]
+    [Header("ï¿½oï¿½bï¿½eï¿½ï¿½ï¿½[ï¿½xï¿½ï¿½ï¿½ï¿½")]
     public AudioSource K_batteryWarningAudio;
     public AudioClip K_batteryEmptySE;
 
     private bool K_hasPlayedBatteryEmptySE = false;
 
     /*
-    private GameObject K_currentItem; // ¡G‚ê‚Ä‚¢‚éƒAƒCƒeƒ€
+    private GameObject K_currentItem; // ï¿½ï¿½ï¿½Gï¿½ï¿½Ä‚ï¿½ï¿½ï¿½Aï¿½Cï¿½eï¿½ï¿½
 
     private ItemHint currentItem;*/
 
@@ -73,7 +73,7 @@ public class PlayerController : MonoBehaviour
 
         if (K_footstepAudio != null)
         {
-            K_footstepAudio.loop = false; // ƒ‹[ƒv‚Íg‚í‚È‚¢
+            K_footstepAudio.loop = false; // ï¿½ï¿½ï¿½[ï¿½vï¿½Ígï¿½ï¿½È‚ï¿½
             K_footstepAudio.playOnAwake = false;
         }
 
@@ -92,12 +92,12 @@ public class PlayerController : MonoBehaviour
 
         if (K_flashlight != null)
         {
-            K_flashlight.enabled = false; // ‰Šúó‘Ô‚ÍOFF
+            K_flashlight.enabled = false; // ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ô‚ï¿½OFF
         }
 
         if (K_batteryText != null)
         {
-            K_batteryText.text = $"Battery: {K_currentBattery:F0}/{K_maxBattery}"; // ‰ŠúƒoƒbƒeƒŠ[c—Ê‚ğ®”‚Ì‚İ‚Å•\¦
+            K_batteryText.text = $"Battery: {K_currentBattery:F0}/{K_maxBattery}"; // ï¿½ï¿½ï¿½ï¿½ï¿½oï¿½bï¿½eï¿½ï¿½ï¿½[ï¿½cï¿½Ê‚ğ®ï¿½ï¿½Ì‚İ‚Å•\ï¿½ï¿½
         }
 
         if (K_batterySlider != null)
@@ -106,13 +106,13 @@ public class PlayerController : MonoBehaviour
             K_batterySlider.value = K_currentBattery;
         }
 
-        // DetectionƒIƒuƒWƒFƒNƒg‚Ì’†g‚ğæ“¾
+        // Detectionï¿½Iï¿½uï¿½Wï¿½Fï¿½Nï¿½gï¿½Ì’ï¿½ï¿½gï¿½ï¿½ï¿½æ“¾
         if (detectionUI != null)
         {
             undiscoveredUI = detectionUI.transform.Find("Undiscovered")?.gameObject;
             discoveryUI = detectionUI.transform.Find("Discovery")?.gameObject;
 
-            // ‰Šúó‘Ô
+            // ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
             if (undiscoveredUI != null) undiscoveredUI.SetActive(true);
             if (discoveryUI != null) discoveryUI.SetActive(false);
         }
@@ -132,13 +132,17 @@ public class PlayerController : MonoBehaviour
 
         PlayerMove();
         LightMove();
-        UpdateBatteryUI();  // ƒoƒbƒeƒŠ[c—Ê‚ğUI‚É•\¦
+        UpdateBatteryUI();  // ï¿½oï¿½bï¿½eï¿½ï¿½ï¿½[ï¿½cï¿½Ê‚ï¿½UIï¿½É•\ï¿½ï¿½
 
-        UpdateLightDirection(K_moveDir);// ˆÚ“®ˆ—Œã‚Éƒ‰ƒCƒgŒü‚«‚àXV
+        UpdateLightDirection(K_moveDir);// ï¿½Ú“ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Éƒï¿½ï¿½Cï¿½gï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Xï¿½V
 
-        UpdateFootstep(); // © ’Ç‰Á
-        /*
-        // ƒAƒCƒeƒ€æ“¾ˆ—
+        UpdateFootstep(); // ï¿½ï¿½ ï¿½Ç‰ï¿½        
+        if (Input.GetKeyDown(KeyCode.T)) // Tã‚­ãƒ¼ãŒæŠ¼ã•ã‚ŒãŸã‚‰æ‰€æŒã‚¢ã‚¤ãƒ†ãƒ ã‚’è¡¨ç¤º
+        {
+            ShowOwnedItems();
+        }
+                /*
+        // ï¿½Aï¿½Cï¿½eï¿½ï¿½ï¿½æ“¾ï¿½ï¿½ï¿½ï¿½
         if (K_currentItem != null && Input.GetKeyDown(KeyCode.E))
         {
             GetItem(K_currentItem);
@@ -149,6 +153,7 @@ public class PlayerController : MonoBehaviour
             currentItem.Obtain();
             currentItem = null;
         }*/
+        
     }
 
     void FixedUpdate()
@@ -160,7 +165,7 @@ public class PlayerController : MonoBehaviour
     {
         if (K_footstepAudio == null) return;
 
-        // ÀÛ‚É“®‚¢‚Ä‚¢‚é‚©iRigidbodyŠî€j
+        // ï¿½ï¿½ï¿½Û‚É“ï¿½ï¿½ï¿½ï¿½Ä‚ï¿½ï¿½é‚©ï¿½iRigidbodyï¿½î€ï¿½j
         bool isMoving = rb.linearVelocity.magnitude > 0.1f;
 
         if (isMoving)
@@ -169,7 +174,7 @@ public class PlayerController : MonoBehaviour
 
             if (K_footstepTimer <= 0f)
             {
-                // ‚·‚Å‚ÉÄ¶’†‚È‚çˆê“x~‚ß‚é
+                // ï¿½ï¿½ï¿½Å‚ÉÄï¿½ï¿½ï¿½ï¿½È‚ï¿½ï¿½xï¿½~ï¿½ß‚ï¿½
                 if (K_footstepCoroutine != null)
                 {
                     StopCoroutine(K_footstepCoroutine);
@@ -181,7 +186,7 @@ public class PlayerController : MonoBehaviour
         }
         else
         {
-            // ~‚Ü‚Á‚½‚ç‘S•”ƒŠƒZƒbƒg
+            // ï¿½~ï¿½Ü‚ï¿½ï¿½ï¿½ï¿½ï¿½Sï¿½ï¿½ï¿½ï¿½ï¿½Zï¿½bï¿½g
             K_footstepTimer = 0f;
 
             if (K_footstepCoroutine != null)
@@ -208,7 +213,7 @@ public class PlayerController : MonoBehaviour
     {
         K_moveDir = Vector3.zero;
         /*
-        // “ü—Í•ûŒü‚ğæ“¾
+        // ï¿½ï¿½ï¿½Í•ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½æ“¾
         if (Input.GetKey(KeyCode.W))
         {
             K_moveDir += Vector3.up;
@@ -226,11 +231,11 @@ public class PlayerController : MonoBehaviour
             K_moveDir += Vector3.right;
         }*/
 
-        // “ü—Í•ûŒü‚ğæ“¾iã‰º¶‰E‚Ì‚İj
+        // ï¿½ï¿½ï¿½Í•ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½æ“¾ï¿½iï¿½ã‰ºï¿½ï¿½ï¿½Eï¿½Ì‚İj
         float h = Input.GetAxisRaw("Horizontal");
         float v = Input.GetAxisRaw("Vertical");
 
-        // c“ü—Í‚ğ—DæiW/Sj
+        // ï¿½cï¿½ï¿½ï¿½Í‚ï¿½Dï¿½ï¿½iW/Sï¿½j
         if (v != 0)
         {
             K_moveDir = new Vector3(0, v, 0);
@@ -245,15 +250,15 @@ public class PlayerController : MonoBehaviour
         }
 
 
-        // “ü—Í‚ª‚ ‚éê‡
+        // ï¿½ï¿½ï¿½Í‚ï¿½ï¿½ï¿½ï¿½ï¿½ê‡
         if (K_moveDir != Vector3.zero)
         {
             K_moveDir.Normalize();
-            K_lastMoveDir = K_moveDir; // š ÅŒã‚ÌŒü‚«‚ğ•Û‘¶
+            K_lastMoveDir = K_moveDir; // ï¿½ï¿½ ï¿½ÅŒï¿½ÌŒï¿½ï¿½ï¿½ï¿½ï¿½Û‘ï¿½
 
-            PlayAnimation(); // š ƒAƒjƒÄŠJ
+            PlayAnimation(); // ï¿½ï¿½ ï¿½Aï¿½jï¿½ï¿½ï¿½ÄŠJ
 
-            // ˆÚ“®ƒAƒjƒ[ƒVƒ‡ƒ“
+            // ï¿½Ú“ï¿½ï¿½Aï¿½jï¿½ï¿½ï¿½[ï¿½Vï¿½ï¿½ï¿½ï¿½
             if (Mathf.Abs(K_moveDir.x) > Mathf.Abs(K_moveDir.y))
             {
                 if (K_moveDir.x > 0)
@@ -274,24 +279,24 @@ public class PlayerController : MonoBehaviour
         }
         else
         {
-            // š ‘€ì‚µ‚Ä‚¢‚È‚¢‚Æ‚«FÅŒã‚Ì•ûŒü‚ÌIdle
+            // ï¿½ï¿½ ï¿½ï¿½ï¿½ì‚µï¿½Ä‚ï¿½ï¿½È‚ï¿½ï¿½Æ‚ï¿½ï¿½Fï¿½ÅŒï¿½Ì•ï¿½ï¿½ï¿½ï¿½ï¿½Idle
             StopAnimation();
             UpdateLightDirection(K_lastMoveDir);
         }
 
 
         /*
-        // ƒAƒjƒ[ƒVƒ‡ƒ“§Œäi•û–@Bj
+        // ï¿½Aï¿½jï¿½ï¿½ï¿½[ï¿½Vï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½iï¿½ï¿½ï¿½@Bï¿½j
         if (K_moveDir == Vector3.zero)
         {
             K_Walk.Play("Idle_Player");
         }
         else
         {
-            // •ûŒü”»’è ¨ Animator.Play
+            // ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ Animator.Play
             if (Mathf.Abs(K_moveDir.x) > Mathf.Abs(K_moveDir.y))
             {
-                // ‰¡•ûŒü
+                // ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
                 if (K_moveDir.x > 0)
                     K_Walk.Play("WalkRight_Player");
                 else
@@ -299,36 +304,36 @@ public class PlayerController : MonoBehaviour
             }
             else
             {
-                // c•ûŒü
+                // ï¿½cï¿½ï¿½ï¿½ï¿½
                 if (K_moveDir.y > 0)
                     K_Walk.Play("WalkUp_Player");
                 else
                     K_Walk.Play("WalkDown_Player");
             }
 
-            // ˆÚ“®ˆ—
+            // ï¿½Ú“ï¿½ï¿½ï¿½ï¿½ï¿½
             K_moveDir.Normalize();
             transform.Translate(K_moveDir * K_moveSpeed * Time.deltaTime, Space.World);
 
-            // ©‚±‚±‚Åƒ‰ƒCƒgŒü‚«‚ğXV
+            // ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Åƒï¿½ï¿½Cï¿½gï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Xï¿½V
             UpdateLightDirection(K_moveDir);
         }*/
     }
 
     void LightMove()
     {
-        // ‰ù’†“d“”ON/OFFØ‚è‘Ö‚¦i‰EƒNƒŠƒbƒNj
+        // ï¿½ï¿½ï¿½ï¿½ï¿½dï¿½ï¿½ON/OFFï¿½Ø‚ï¿½Ö‚ï¿½ï¿½iï¿½Eï¿½Nï¿½ï¿½ï¿½bï¿½Nï¿½j
         if (Input.GetMouseButtonDown(1))
         {
             if (K_flashlight != null)
             {
-                // ƒoƒbƒeƒŠ[‚ªc‚Á‚Ä‚¢‚é‚Ì‚İON‰Â”\
+                // ï¿½oï¿½bï¿½eï¿½ï¿½ï¿½[ï¿½ï¿½ï¿½cï¿½ï¿½ï¿½Ä‚ï¿½ï¿½éï¿½Ì‚ï¿½ONï¿½Â”\
                 if (K_currentBattery > 0f)
                 {
                     K_isFlashlightOn = !K_isFlashlightOn;
                     K_flashlight.enabled = K_isFlashlightOn;
 
-                    // ƒXƒCƒbƒ`‰¹
+                    // ï¿½Xï¿½Cï¿½bï¿½`ï¿½ï¿½
                     if (K_lightSwitchAudio != null)
                     {
                         if (K_isFlashlightOn && K_lightOnSE != null)
@@ -337,7 +342,7 @@ public class PlayerController : MonoBehaviour
                             K_lightSwitchAudio.PlayOneShot(K_lightOffSE);
                     }
 
-                    // OFF‚É‚È‚Á‚½‚çƒ‰ƒCƒgƒIƒuƒWƒFƒNƒg‚ğØ‚è‘Ö‚¦
+                    // OFFï¿½É‚È‚ï¿½ï¿½ï¿½ï¿½çƒ‰ï¿½Cï¿½gï¿½Iï¿½uï¿½Wï¿½Fï¿½Nï¿½gï¿½ï¿½Ø‚ï¿½Ö‚ï¿½
                     if (!K_isFlashlightOn)
                     {
                         if (K_BatteryLightON != null) K_BatteryLightON.SetActive(false);
@@ -351,7 +356,7 @@ public class PlayerController : MonoBehaviour
                 }
             }
         }
-        // ƒoƒbƒeƒŠ[Œ¸­ˆ—
+        // ï¿½oï¿½bï¿½eï¿½ï¿½ï¿½[ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
         if (K_isFlashlightOn)
         {
             K_currentBattery -= K_batteryDrainRate * Time.deltaTime;
@@ -359,7 +364,7 @@ public class PlayerController : MonoBehaviour
             {
                 K_currentBattery = 0f;
 
-                // ƒoƒbƒeƒŠ[0Œx‰¹i1‰ñ‚¾‚¯j
+                // ï¿½oï¿½bï¿½eï¿½ï¿½ï¿½[0ï¿½xï¿½ï¿½ï¿½ï¿½ï¿½i1ï¿½ñ‚¾‚ï¿½ï¿½j
                 if (!K_hasPlayedBatteryEmptySE)
                 {
                     if (K_batteryWarningAudio != null && K_batteryEmptySE != null)
@@ -372,18 +377,18 @@ public class PlayerController : MonoBehaviour
                 K_isFlashlightOn = false;
                 K_flashlight.enabled = false;
 
-                // ƒoƒbƒeƒŠ[Ø‚êOFF‰¹
+                // ï¿½oï¿½bï¿½eï¿½ï¿½ï¿½[ï¿½Ø‚ï¿½OFFï¿½ï¿½
                 if (K_lightSwitchAudio != null && K_lightOffSE != null)
                 {
                     K_lightSwitchAudio.PlayOneShot(K_lightOffSE);
                 }
 
-                // ƒoƒbƒeƒŠ[OFF‚É‚µ‚½ƒ^ƒCƒ~ƒ“ƒO‚Åƒ‰ƒCƒgƒIƒuƒWƒFƒNƒg‚ğØ‚è‘Ö‚¦
+                // ï¿½oï¿½bï¿½eï¿½ï¿½ï¿½[OFFï¿½É‚ï¿½ï¿½ï¿½ï¿½^ï¿½Cï¿½~ï¿½ï¿½ï¿½Oï¿½Åƒï¿½ï¿½Cï¿½gï¿½Iï¿½uï¿½Wï¿½Fï¿½Nï¿½gï¿½ï¿½Ø‚ï¿½Ö‚ï¿½
                 if (K_BatteryLightON != null) K_BatteryLightON.SetActive(false);
                 if (K_BatteryLightOFF != null) K_BatteryLightOFF.SetActive(true);
             }
         }
-        // ƒoƒbƒeƒŠ[c—Ê‚É‰‚¶‚Ä–¾‚é‚³‚ğ•Ï‰»‚³‚¹‚é
+        // ï¿½oï¿½bï¿½eï¿½ï¿½ï¿½[ï¿½cï¿½Ê‚É‰ï¿½ï¿½ï¿½ï¿½Ä–ï¿½ï¿½é‚³ï¿½ï¿½Ï‰ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
         if (K_flashlight != null)
         {
             float intensity = Mathf.Lerp(0.2f, 5f, K_currentBattery / K_maxBattery);
@@ -394,13 +399,13 @@ public class PlayerController : MonoBehaviour
     void UpdateLightDirection(Vector3 moveDir)
     {
         if (K_flashlight == null) return;
-        if (moveDir == Vector3.zero) return; // ˆÚ“®‚µ‚Ä‚¢‚È‚¢‚Æ‚«‚Í‰ñ“]‚³‚¹‚È‚¢
+        if (moveDir == Vector3.zero) return; // ï¿½Ú“ï¿½ï¿½ï¿½ï¿½Ä‚ï¿½ï¿½È‚ï¿½ï¿½Æ‚ï¿½ï¿½Í‰ï¿½]ï¿½ï¿½ï¿½ï¿½ï¿½È‚ï¿½
 
         float angle = 0f;
         Vector3 pos = Vector3.zero;
 
-        // •ûŒü”»’è
-        // ‰¡•ûŒü
+        // ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
+        // ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
         if (Mathf.Abs(moveDir.x) > Mathf.Abs(moveDir.y))
         {
             if (moveDir.x > 0)
@@ -414,7 +419,7 @@ public class PlayerController : MonoBehaviour
                 pos = K_lightPosLeft;
             }
         }
-        // c•ûŒü
+        // ï¿½cï¿½ï¿½ï¿½ï¿½
         else
         {
             if (moveDir.y > 0)
@@ -429,9 +434,9 @@ public class PlayerController : MonoBehaviour
             }
         }
 
-        // ‰ñ“]
+        // ï¿½ï¿½]
         K_flashlight.transform.localEulerAngles = new Vector3(0, 0, angle - 90f);
-        // ˆÊ’u•ÏX
+        // ï¿½Ê’uï¿½ÏX
         K_flashlight.transform.localPosition = pos;
     }
 
@@ -456,48 +461,48 @@ public class PlayerController : MonoBehaviour
 
     void StopAnimation()
     {
-        K_Walk.speed = 0f;   // ƒAƒjƒ’â~
+        K_Walk.speed = 0f;   // ï¿½Aï¿½jï¿½ï¿½ï¿½ï¿½~
     }
 
     void PlayAnimation()
     {
-        K_Walk.speed = 1f;   // ƒAƒjƒÄŠJ
+        K_Walk.speed = 1f;   // ï¿½Aï¿½jï¿½ï¿½ï¿½ÄŠJ
     }
 
     public void RechargeBattery(float K_amount)
     {
         K_currentBattery = Mathf.Min(K_currentBattery + K_amount, K_maxBattery);
-        Debug.Log($"“d’r‚ğE‚Á‚½I c—ÊF {K_currentBattery:F0}/{K_maxBattery}");
+        Debug.Log($"ï¿½dï¿½rï¿½ï¿½ï¿½Eï¿½ï¿½ï¿½ï¿½ï¿½I ï¿½cï¿½ÊF {K_currentBattery:F0}/{K_maxBattery}");
     }
 
-    // ƒoƒbƒeƒŠ[c—Ê‚ğUI‚ÉXV‚·‚éƒƒ\ƒbƒh
+    // ï¿½oï¿½bï¿½eï¿½ï¿½ï¿½[ï¿½cï¿½Ê‚ï¿½UIï¿½ÉXï¿½Vï¿½ï¿½ï¿½éƒï¿½\ï¿½bï¿½h
     void UpdateBatteryUI()
     {
         if (K_batteryText != null)
         {
-            // Šî–{•\¦
-            K_batteryText.text = $"{K_currentBattery:F0}/{K_maxBattery}“";
+            // ï¿½ï¿½{ï¿½\ï¿½ï¿½
+            K_batteryText.text = $"{K_currentBattery:F0}/{K_maxBattery}ï¿½ï¿½";
 
-            // ƒoƒbƒeƒŠ[ 10 ˆÈ‰º ¨ Ô & Œx‹­
+            // ï¿½oï¿½bï¿½eï¿½ï¿½ï¿½[ 10 ï¿½È‰ï¿½ ï¿½ï¿½ ï¿½ï¿½ & ï¿½xï¿½ï¿½ï¿½ï¿½
             if (K_currentBattery == 0f)
             {
                 K_batteryText.color = new Color(1f, 0.4f, 0.4f, 1f);
-                /*K_batteryText.text += "  <ƒoƒbƒeƒŠ[Ø‚ê>";*/
+                /*K_batteryText.text += "  <ï¿½oï¿½bï¿½eï¿½ï¿½ï¿½[ï¿½Ø‚ï¿½>";*/
             }
-            // ƒoƒbƒeƒŠ[ 20 ˆÈ‰º ¨ ‰© & Œxã
+            // ï¿½oï¿½bï¿½eï¿½ï¿½ï¿½[ 20 ï¿½È‰ï¿½ ï¿½ï¿½ ï¿½ï¿½ & ï¿½xï¿½ï¿½ï¿½ï¿½
             else if (K_currentBattery <= 40f)
             {
                 K_batteryText.color = new Color(0.9f, 0.9f, 0.4f, 1f);
-                /*K_batteryText.text += "  <’ˆÓ>";*/
+                /*K_batteryText.text += "  <ï¿½ï¿½ï¿½ï¿½>";*/
             }
-            // ’Êí
+            // ï¿½Êï¿½
             else
             {
                 K_batteryText.color = new Color(0.6f, 0.9f, 0.5f, 1f);
             }
         }
 
-        // SliderXV
+        // Sliderï¿½Xï¿½V
         if (K_batterySlider != null)
         {
             K_batterySlider.value = K_currentBattery;
@@ -506,21 +511,21 @@ public class PlayerController : MonoBehaviour
 
     void GetItem(GameObject item)
     {
-        Debug.Log("ƒAƒCƒeƒ€A‚ğ“üèI");
+        Debug.Log("ï¿½Aï¿½Cï¿½eï¿½ï¿½Aï¿½ï¿½ï¿½ï¿½ï¿½I");
 
-        // ƒqƒ“ƒg”ñ•\¦
+        // ï¿½qï¿½ï¿½ï¿½gï¿½ï¿½\ï¿½ï¿½
         //item.GetComponent<ItemHint>()?.HideHint();
 
-        // ƒAƒCƒeƒ€‚ğÁ‚·
+        // ï¿½Aï¿½Cï¿½eï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
         Destroy(item);
 
-        // UI–ß‚·
+        // UIï¿½ß‚ï¿½
         if (undiscoveredUI != null) undiscoveredUI.SetActive(true);
         if (discoveryUI != null) discoveryUI.SetActive(false);
         /*
         K_currentItem = null;*/
 
-        // ‚±‚±‚Å«—ˆFƒCƒ“ƒxƒ“ƒgƒŠ‚É’Ç‰Á‚È‚Ç
+        // ï¿½ï¿½ï¿½ï¿½ï¿½Åï¿½ï¿½ï¿½ï¿½Fï¿½Cï¿½ï¿½ï¿½xï¿½ï¿½ï¿½gï¿½ï¿½ï¿½É’Ç‰ï¿½ï¿½È‚ï¿½
     }
     /*
     void OnTriggerEnter2D(Collider2D other)
@@ -533,7 +538,7 @@ public class PlayerController : MonoBehaviour
 
         if (other.CompareTag("Enemy"))
         {
-            Debug.Log("í“¬ŠJnI");
+            Debug.Log("ï¿½í“¬ï¿½Jï¿½nï¿½I");
         }
     }
 
@@ -548,4 +553,20 @@ public class PlayerController : MonoBehaviour
             }
         }
     }*/
+
+    void ShowOwnedItems()
+    {
+        if (OwnedItemsData.Instance.OwnedItems.Count == 0)
+        {
+            Debug.Log("æ‰€æŒã‚¢ã‚¤ãƒ†ãƒ ãŒã‚ã‚Šã¾ã›ã‚“");
+            return;
+        }
+
+        
+        foreach (var item in OwnedItemsData.Instance.OwnedItems)
+        {
+            Debug.Log($"{item.Type}: {item.Number}å€‹");
+        }
+      
+    }
 }

@@ -3,8 +3,8 @@ using UnityEngine.UI;
 
 public class ItemGetON_UI_Test : MonoBehaviour
 {
-    [Header("•\Ž¦‚µ‚½‚¢ƒAƒCƒeƒ€ID")]
-    public string itemID;   // —á: "Item_A"
+    [Header("ID")]
+    public string itemID;   // ï¿½ï¿½: "Item_A"
 
     public GameObject itemGetONText;
 
@@ -15,7 +15,11 @@ public class ItemGetON_UI_Test : MonoBehaviour
 
     public void UpdateUI()
     {
-        bool hasItem = PlayerPrefs.GetInt(itemID, 0) == 1;
+        
+        if (itemGetONText == null) return;
+        {
+            bool hasItem = PlayerPrefs.GetInt(itemID, 0) == 1;
         itemGetONText.SetActive(hasItem);
+        }
     }
 }
