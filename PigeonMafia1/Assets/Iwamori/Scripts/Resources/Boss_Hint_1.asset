@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5032f0be14d606548a2780c8d5e021f3, type: 3}
   m_Name: Boss_Hint_1
   m_EditorClassIdentifier: Assembly-CSharp::ItemDefinition
-  id: 
-  displayName: 
-  description: 
-  icon: {fileID: 0}
+  id: boss_hint_1
+  displayName: au
+  description: a
+  icon: {fileID: -8017466272654136038, guid: 8f1582acd71086642bcaf4100c4e5c1c, type: 3}

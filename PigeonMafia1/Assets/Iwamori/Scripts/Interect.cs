@@ -42,6 +42,7 @@ public class Interect : MonoBehaviour
         {
             PickItem();
         }
+
     }
 
     public enum ItemType // アイテムの種類

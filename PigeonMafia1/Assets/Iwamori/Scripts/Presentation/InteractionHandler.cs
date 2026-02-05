@@ -13,9 +13,8 @@ public class InteractionHandler : MonoBehaviour
     [SerializeField] private ItemDefinition itemDefinition;
     [SerializeField] private bool useAnimationOnPickup = true;
     [SerializeField] private Animator uiAnimator;
-    [SerializeField] private string showTrigger = "Show";
-    [SerializeField] private string hideTrigger = "Hide";
-    
+
+
     [Header("テキストアニメーション")]
     [SerializeField] private Text pickupText;
     [SerializeField] private float textAnimationDuration = 1.5f;
@@ -86,7 +85,7 @@ public class InteractionHandler : MonoBehaviour
         {
             interactionUI.gameObject.SetActive(true);
             interactionUI.enabled = true;
-            
+
             Debug.Log("[InteractionHandler] インタラクションUIを表示");
         }
     }
@@ -97,7 +96,7 @@ public class InteractionHandler : MonoBehaviour
         {
             interactionUI.gameObject.SetActive(false);
             interactionUI.enabled = false;
-            
+
             Debug.Log("[InteractionHandler] インタラクションUIを非表示");
         }
     }
@@ -140,7 +139,7 @@ public class InteractionHandler : MonoBehaviour
     {
         // アイテムの出現時と同様の逆アニメーション
         Sequence sequence = DOTween.Sequence();
-        
+
         sequence.Append(transform.DOScale(Vector3.zero, 0.3f).SetEase(Ease.InBounce));
         sequence.OnComplete(() =>
         {
@@ -158,7 +157,7 @@ public class InteractionHandler : MonoBehaviour
         // テキストを有効化
         pickupText.gameObject.SetActive(true);
         pickupText.text = $"{itemDefinition.DisplayName} を取得！";
-        
+
         // 初期設定
         Color textColor = pickupText.color;
         textColor.a = 1f;
@@ -169,10 +168,10 @@ public class InteractionHandler : MonoBehaviour
 
         // アニメーション: 上昇 + フェードアウト
         Sequence textSequence = DOTween.Sequence();
-        
+
         textSequence.Append(pickupText.transform.DOLocalMove(endPosition, textAnimationDuration).SetEase(Ease.OutQuad));
         textSequence.Join(pickupText.DOFade(0f, textAnimationDuration));
-        
+
         textSequence.OnComplete(() =>
         {
             pickupText.gameObject.SetActive(false);
@@ -189,7 +188,7 @@ public class InteractionHandler : MonoBehaviour
         // テキストを表示するだけ（アニメーションなし）
         pickupText.gameObject.SetActive(true);
         pickupText.text = $"{itemDefinition.DisplayName} を取得！";
-        
+
         // テキストの透明度をリセット
         Color textColor = pickupText.color;
         textColor.a = 1f;
