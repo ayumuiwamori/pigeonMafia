@@ -382,7 +382,7 @@ if (currentItem != null && Input.GetKeyDown(KeyCode.E))
                         K_batteryWarningAudio.PlayOneShot(K_batteryEmptySE);
                     }*/
                     // ここ
-                    SEManager.Instance.Play(SEType.BatteryEmpty);
+                    SEManager.Instance.Play(SEType.BatteryEmpty, 0.2f);
                     K_hasPlayedBatteryEmptySE = true;
                 }
 

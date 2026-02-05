@@ -49,6 +49,10 @@ public class Interect : MonoBehaviour
         if (isPlayerInRange && Input.GetKeyDown(KeyCode.E)) // Eキーが押されたらアイテムを拾う
         {
             PickItem();
+            // GameManager に
+            K_GameManager.Instance
+                ?.ShowItemMessage("てがかりを手に入れました");
+            SEManager.Instance.Play(SEType.BatteryGet, 0.2f);
         }
 
     }

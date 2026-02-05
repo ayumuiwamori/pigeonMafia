@@ -1,24 +1,45 @@
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using UnityEngine.Video;
+using System.Collections;
 
 public class K_Enemy01 : MonoBehaviour
 {
+    [Header("ムービー")]
+    [SerializeField] VideoPlayer videoPlayer;
+    [SerializeField] string nextSceneName = "Level1Scene";
+
+    bool isPlaying = false;
+
 
     private void OnTriggerEnter2D(Collider2D collision)
     {
+        if (isPlaying) return;
+
         // 衝突したオブジェクトが敵かどうかを判定
         if (collision.gameObject.CompareTag("Player"))
         {
-            // 戦闘シーンに遷移
-            SceneManager.LoadScene("Level1Scene"); // "BattleScene" は実際の戦闘シーン名に変更
+            StartCoroutine(PlayMovieAndLoadScene());
         }
     }
-    void Start()
+    IEnumerator PlayMovieAndLoadScene()
     {
-        
-    }
-    void Update()
-    {
-        
+        isPlaying = true;
+
+        // プレイヤー操作停止（任意）
+        Time.timeScale = 0f;
+
+        videoPlayer.gameObject.SetActive(true);
+        videoPlayer.Play();
+
+        // 動画終了まで待つ
+        while (videoPlayer.isPlaying)
+        {
+            yield return null;
+        }
+
+        Time.timeScale = 1f;
+
+        SceneManager.LoadScene(nextSceneName);
     }
 }
