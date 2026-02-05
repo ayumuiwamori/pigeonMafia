@@ -3,23 +3,28 @@ using UnityEngine.UI;
 
 public class ItemGetON_UI_Test : MonoBehaviour
 {
-    [Header("ID")]
-    public string itemID;   // ��: "Item_A"
+    [Header("アイテムタイプ")]
+    public Interect.ItemType itemType;  // チェック対象のアイテムタイプ
 
     public GameObject itemGetONText;
 
     void OnEnable()
     {
-        UpdateUI();
+        if (OwnedItemsData.Instance != null)
+        {
+            UpdateUI();
+        }
     }
 
     public void UpdateUI()
     {
-        
         if (itemGetONText == null) return;
+
+        if (OwnedItemsData.Instance != null)
         {
-            bool hasItem = PlayerPrefs.GetInt(itemID, 0) == 1;
-        itemGetONText.SetActive(hasItem);
+            // OwnedItemsDataから所持状況を取得
+            bool hasItem = OwnedItemsData.Instance.HasItem(itemType);
+            itemGetONText.SetActive(hasItem);
         }
     }
 }
