@@ -26,18 +26,35 @@ public class K_Enemy01 : MonoBehaviour
     {
         isPlaying = true;
 
-        // プレイヤー操作停止（任意）
+        // ゲーム停止
         Time.timeScale = 0f;
 
+        // BGM停止
+        if (K_BGMManager.Instance != null)
+            K_BGMManager.Instance.StopBGM();
+
+        // SE停止
+        if (SEManager.Instance != null)
+            SEManager.Instance.StopFootstep();
+
         videoPlayer.gameObject.SetActive(true);
-        videoPlayer.Play();
+        videoPlayer.Prepare();
 
         // 動画終了まで待つ
+        while (!videoPlayer.isPrepared)
+        {
+            yield return null;
+        }
+
+        videoPlayer.Play();
+
+        // 再生終了まで待つ
         while (videoPlayer.isPlaying)
         {
             yield return null;
         }
 
+        // ゲーム再開（念のため）
         Time.timeScale = 1f;
 
         SceneManager.LoadScene(nextSceneName);

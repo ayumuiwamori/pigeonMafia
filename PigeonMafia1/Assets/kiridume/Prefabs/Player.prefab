@@ -126,14 +126,8 @@ MonoBehaviour:
   detectionUI: {fileID: 0}
   K_batteryText: {fileID: 0}
   K_batterySlider: {fileID: 0}
-  K_footstepAudio: {fileID: 4980230387495654193}
-  K_footstepInterval: 0.5
-  K_footstepPlayTime: 0.5
-  K_lightSwitchAudio: {fileID: 8305106121229310849}
-  K_lightOnSE: {fileID: 8300000, guid: 616592c66963f6f4d9378cacbfa04303, type: 3}
-  K_lightOffSE: {fileID: 8300000, guid: 616592c66963f6f4d9378cacbfa04303, type: 3}
-  K_batteryWarningAudio: {fileID: 6095610093728724528}
-  K_batteryEmptySE: {fileID: 8300000, guid: b1fb0a35bb9ddd44999da6e02bb4420a, type: 3}
+  K_footstepInterval: 0.6
+  K_footstepPlayTime: 0.4
 --- !u!50 &8779915447427644953
 Rigidbody2D:
   serializedVersion: 5
