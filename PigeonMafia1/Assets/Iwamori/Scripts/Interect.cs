@@ -7,7 +7,10 @@ using UnityEngine.UI;
 [RequireComponent(typeof(Collider2D))]
 public class Interect : MonoBehaviour
 {
-    [SerializeField] private Image ImagePrefab;
+     [Header("Detection UI（Canvas内）")]
+    public GameObject undiscoveredUI;
+    public GameObject discoveryUI;
+
 
     private GameObject lockonTarget;
     private Collider2D colliderCache;
@@ -29,11 +32,11 @@ public class Interect : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        if (ImagePrefab != null) // 最初はイメージを非表示
-        {
-            ImagePrefab.gameObject.SetActive(false);
-            ImagePrefab.enabled = false;
-        }
+         if (undiscoveredUI != null)
+            undiscoveredUI.SetActive(true);
+
+        if (discoveryUI != null)
+            discoveryUI.SetActive(false);
     }
 
     void Update()
@@ -55,6 +58,7 @@ public class Interect : MonoBehaviour
     }
 
     [SerializeField] private ItemType type;
+    [SerializeField] private bool removeBossHintOnInteract = false; // ノート等でBOSS_Hint1を消したい場合にチェック
 
     public void Initialize()  // アイテムを近くに落としたように見せる
     {
@@ -89,16 +93,7 @@ public class Interect : MonoBehaviour
         lockonTarget = collision.gameObject;
         isPlayerInRange = true;
 
-        if (ImagePrefab != null)
-        {
-            Debug.Log("Interect: enabling ImagePrefab");
-            ImagePrefab.gameObject.SetActive(true);
-            ImagePrefab.enabled = true;
-        }
-        else
-        {
-            Debug.LogWarning("Interect: ImagePrefab is not assigned in inspector.");
-        }
+     ShowDiscovery();
     }
 
     void PickItem()
@@ -113,6 +108,13 @@ public class Interect : MonoBehaviour
 
         Destroy(gameObject);
         Debug.Log("なんかアイテム拾った！！");
+
+        // ノートなどのインタラクトでBOSS_Hint1を消す設定がある場合
+        if (removeBossHintOnInteract && OwnedItemsData.Instance != null)
+        {
+            OwnedItemsData.Instance.Remove(ItemType.BOSS_Hint1);
+            Debug.Log("BOSS_Hint1 を削除しました（ノートとインタラクト）");
+        }
     }
 
     // トリガーから出たとき
@@ -128,11 +130,24 @@ public class Interect : MonoBehaviour
         lockonTarget = null;
         isPlayerInRange = false;
 
-        if (ImagePrefab != null)
-        {
-            Debug.Log("Interect: disabling ImagePrefab");
-            ImagePrefab.gameObject.SetActive(false);
-            ImagePrefab.enabled = false;
-        }
+       HideDiscovery();
+    }
+    public void ShowDiscovery()
+    {
+        if (undiscoveredUI != null)
+            undiscoveredUI.SetActive(false);
+
+        if (discoveryUI != null)
+            discoveryUI.SetActive(true);
+    }
+
+    // ▶ 離れた
+    public void HideDiscovery()
+    {
+        if (undiscoveredUI != null)
+            undiscoveredUI.SetActive(true);
+
+        if (discoveryUI != null)
+            discoveryUI.SetActive(false);
     }
 }

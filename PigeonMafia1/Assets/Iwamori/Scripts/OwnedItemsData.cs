@@ -59,6 +59,48 @@ public class OwnedItemsData : MonoBehaviour
                 item.Description = description;
             }
         }
+        // UI更新
+        UpdateAllItemUI();
+    }
+
+    // アイテムを減らす／削除する
+    public void Remove(Interect.ItemType type, int count = 1)
+    {
+        var item = OwnedItems.Find(x => x.Type == type);
+        if (item == null) return;
+
+        item.Number -= count;
+        if (item.Number <= 0)
+        {
+            OwnedItems.Remove(item);
+        }
+
+        // UI更新と自動保存
+        UpdateAllItemUI();
+        Save();
+    }
+
+    // アイテム所持状況をチェック
+    public bool HasItem(Interect.ItemType type)
+    {
+        return OwnedItems.Find(x => x.Type == type) != null;
+    }
+
+    // アイテム数を取得
+    public int GetItemCount(Interect.ItemType type)
+    {
+        var item = OwnedItems.Find(x => x.Type == type);
+        return item != null ? item.Number : 0;
+    }
+
+    // すべてのItemGetON_UI_TestのUIを更新
+    private void UpdateAllItemUI()
+    {
+        var uiControllers = FindObjectsByType<ItemGetON_UI_Test>(FindObjectsSortMode.None);
+        foreach (var uiController in uiControllers)
+        {
+            uiController.UpdateUI();
+        }
     }
 }
 
