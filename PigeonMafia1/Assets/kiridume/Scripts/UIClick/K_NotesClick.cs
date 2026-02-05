@@ -12,11 +12,22 @@ public class K_NotesClick : MonoBehaviour,
     [SerializeField, Header("クリックしたときに表示消すもの(オプションボタン)")] GameObject option;
     [SerializeField, Header("クリックしたときに表示消すもの(カラス)")] GameObject detection;
 
+    private bool isOpened = false;
+
     void Start()
     {
         nonClick.SetActive(true);
         click.SetActive(false);
         info.SetActive(false); // Infoは最初非表示
+    }
+
+    void Update()
+    {
+        // Qキーでノートを開く（常に）
+        if (!isOpened && Input.GetKeyDown(KeyCode.Q))
+        {
+            OpenInfo();
+        }
     }
 
     // マウスが乗った

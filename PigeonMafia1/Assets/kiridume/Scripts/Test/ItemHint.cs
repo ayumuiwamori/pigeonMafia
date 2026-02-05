@@ -5,9 +5,11 @@ public class ItemHint : MonoBehaviour
     [Header("アイテムID（重複禁止）")]
     public string itemID; // 例: "Key_A", "Battery_01"
 
-    public GameObject exclamationMark; // 感叹号对象
+    [Header("Detection UI（Canvas内）")]
+    public GameObject undiscoveredUI;
+    public GameObject discoveryUI;
 
-    public ItemGetON_UI_Test ItemGetON_UI_Test; // Inspectorでセット
+    public ItemGetON_UI_Test itemGetUI; // 取得時UI
 
     void Start()
     {
@@ -18,8 +20,12 @@ public class ItemHint : MonoBehaviour
             return;
         }
 
-        if (exclamationMark != null)
-            exclamationMark.SetActive(false);
+        // 初期状態
+        if (undiscoveredUI != null)
+            undiscoveredUI.SetActive(true);
+
+        if (discoveryUI != null)
+            discoveryUI.SetActive(false);
     }
 
     public void Obtain()
@@ -29,23 +35,30 @@ public class ItemHint : MonoBehaviour
         PlayerPrefs.Save();
 
         Debug.Log($"アイテム取得：{itemID}");
-        if (ItemGetON_UI_Test != null)
-        {
-            ItemGetON_UI_Test.UpdateUI();
-        }
+
+        if (itemGetUI != null)
+            itemGetUI.UpdateUI();
 
         Destroy(gameObject);
     }
 
-    public void ShowHint()
+    // ▶ プレイヤーが近づいた
+    public void ShowDiscovery()
     {
-        if (exclamationMark != null)
-            exclamationMark.SetActive(true);
+        if (undiscoveredUI != null)
+            undiscoveredUI.SetActive(false);
+
+        if (discoveryUI != null)
+            discoveryUI.SetActive(true);
     }
 
-    public void HideHint()
+    // ▶ 離れた
+    public void HideDiscovery()
     {
-        if (exclamationMark != null)
-            exclamationMark.SetActive(false);
+        if (undiscoveredUI != null)
+            undiscoveredUI.SetActive(true);
+
+        if (discoveryUI != null)
+            discoveryUI.SetActive(false);
     }
 }

@@ -56,10 +56,10 @@ public class PlayerController : MonoBehaviour
 
     private bool K_hasPlayedBatteryEmptySE = false;
 
-
+    /*
     private GameObject K_currentItem; // 今触れているアイテム
 
-    private ItemHint currentItem;
+    private ItemHint currentItem;*/
 
     Rigidbody2D rb;
     Vector2 moveInput;
@@ -137,7 +137,7 @@ public class PlayerController : MonoBehaviour
         UpdateLightDirection(K_moveDir);// 移動処理後にライト向きも更新
 
         UpdateFootstep(); // ← 追加
-
+        /*
         // アイテム取得処理
         if (K_currentItem != null && Input.GetKeyDown(KeyCode.E))
         {
@@ -148,7 +148,7 @@ public class PlayerController : MonoBehaviour
         {
             currentItem.Obtain();
             currentItem = null;
-        }
+        }*/
     }
 
     void FixedUpdate()
@@ -509,7 +509,7 @@ public class PlayerController : MonoBehaviour
         Debug.Log("アイテムAを入手！");
 
         // ヒント非表示
-        item.GetComponent<ItemHint>()?.HideHint();
+        //item.GetComponent<ItemHint>()?.HideHint();
 
         // アイテムを消す
         Destroy(item);
@@ -517,12 +517,12 @@ public class PlayerController : MonoBehaviour
         // UI戻す
         if (undiscoveredUI != null) undiscoveredUI.SetActive(true);
         if (discoveryUI != null) discoveryUI.SetActive(false);
-
-        K_currentItem = null;
+        /*
+        K_currentItem = null;*/
 
         // ここで将来：インベントリに追加など
     }
-
+    /*
     void OnTriggerEnter2D(Collider2D other)
     {
         if (other.CompareTag("Item"))
@@ -547,5 +547,5 @@ public class PlayerController : MonoBehaviour
                 currentItem = null;
             }
         }
-    }
+    }*/
 }
