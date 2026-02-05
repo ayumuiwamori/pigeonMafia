@@ -26,10 +26,10 @@ public class ItemTriggerArea : MonoBehaviour
             {
                 itemHint.Obtain();
             }
-
-            if (getTextCanvas != null)
-                getTextCanvas.SetActive(false);
         }
+
+        if (getTextCanvas != null)
+            getTextCanvas.SetActive(false);
     }
 
     private void OnTriggerEnter2D(Collider2D other)

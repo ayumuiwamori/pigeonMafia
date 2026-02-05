@@ -45,3 +45,5 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ControllerUI
   instructionUI: {fileID: 0}
+  mapUI: {fileID: 0}
+  compasUI: {fileID: 0}

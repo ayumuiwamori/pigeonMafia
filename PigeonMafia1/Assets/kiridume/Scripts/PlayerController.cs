@@ -39,20 +39,20 @@ public class PlayerController : MonoBehaviour
     private Animator K_Walk;
 
     [Header("����")]
-    public AudioSource K_footstepAudio;   // �����pAudioSource
+    //public AudioSource K_footstepAudio;   // �����pAudioSource
     public float K_footstepInterval = 0.3f; // �炷�Ԋu
     public float K_footstepPlayTime = 0.1f; // 1��̍Đ�����
     private float K_footstepTimer;
     private Coroutine K_footstepCoroutine;
 
     [Header("�����d��")]
-    public AudioSource K_lightSwitchAudio;
-    public AudioClip K_lightOnSE;
-    public AudioClip K_lightOffSE;
+    //public AudioSource K_lightSwitchAudio;
+    //public AudioClip K_lightOnSE;
+    //public AudioClip K_lightOffSE;
 
     [Header("�o�b�e���[�x����")]
-    public AudioSource K_batteryWarningAudio;
-    public AudioClip K_batteryEmptySE;
+    //public AudioSource K_batteryWarningAudio;
+    //public AudioClip K_batteryEmptySE;
 
     private bool K_hasPlayedBatteryEmptySE = false;
 
@@ -71,7 +71,7 @@ public class PlayerController : MonoBehaviour
         rb = GetComponent<Rigidbody2D>();
         K_Walk = GetComponent<Animator>();
 
-        if (K_footstepAudio != null)
+        /*if (K_footstepAudio != null)
         {
             K_footstepAudio.loop = false; // ���[�v�͎g��Ȃ�
             K_footstepAudio.playOnAwake = false;
@@ -87,7 +87,7 @@ public class PlayerController : MonoBehaviour
         {
             K_batteryWarningAudio.playOnAwake = false;
             K_batteryWarningAudio.loop = false;
-        }
+        }*/
 
 
         if (K_flashlight != null)
@@ -141,19 +141,19 @@ public class PlayerController : MonoBehaviour
         {
             ShowOwnedItems();
         }
-                /*
-        // �A�C�e���擾����
-        if (K_currentItem != null && Input.GetKeyDown(KeyCode.E))
-        {
-            GetItem(K_currentItem);
-        }
+        /*
+// �A�C�e���擾����
+if (K_currentItem != null && Input.GetKeyDown(KeyCode.E))
+{
+    GetItem(K_currentItem);
+}
 
-        if (currentItem != null && Input.GetKeyDown(KeyCode.E))
-        {
-            currentItem.Obtain();
-            currentItem = null;
-        }*/
-        
+if (currentItem != null && Input.GetKeyDown(KeyCode.E))
+{
+    currentItem.Obtain();
+    currentItem = null;
+}*/
+
     }
 
     void FixedUpdate()
@@ -163,9 +163,8 @@ public class PlayerController : MonoBehaviour
 
     void UpdateFootstep()
     {
-        if (K_footstepAudio == null) return;
+        /*if (K_footstepAudio == null) return;*/
 
-        // ���ۂɓ����Ă��邩�iRigidbody��j
         bool isMoving = rb.linearVelocity.magnitude > 0.1f;
 
         if (isMoving)
@@ -174,40 +173,42 @@ public class PlayerController : MonoBehaviour
 
             if (K_footstepTimer <= 0f)
             {
-                // ���łɍĐ����Ȃ��x�~�߂�
-                if (K_footstepCoroutine != null)
+                // ここで足音SE
+                SEManager.Instance.PlayFootstep();
+                K_footstepTimer = K_footstepInterval;
+
+                /*if (K_footstepCoroutine != null)
                 {
                     StopCoroutine(K_footstepCoroutine);
-                }
+                }*/
 
-                K_footstepCoroutine = StartCoroutine(PlayFootstepShort());
-                K_footstepTimer = K_footstepInterval;
+                //K_footstepCoroutine = StartCoroutine(PlayFootstepShort());
             }
         }
         else
         {
-            // �~�܂�����S�����Z�b�g
             K_footstepTimer = 0f;
-
+            SEManager.Instance.StopFootstep();
+            /*
             if (K_footstepCoroutine != null)
             {
                 StopCoroutine(K_footstepCoroutine);
                 K_footstepCoroutine = null;
-            }
+            }*/
 
-            if (K_footstepAudio.isPlaying)
+            /*if (K_footstepAudio.isPlaying)
             {
                 K_footstepAudio.Stop();
-            }
+            }*/
         }
     }
 
-    IEnumerator PlayFootstepShort()
+    /*IEnumerator PlayFootstepShort()
     {
-        K_footstepAudio.Play();
+        //K_footstepAudio.Play();
         yield return new WaitForSeconds(K_footstepPlayTime);
-        K_footstepAudio.Stop();
-    }
+        //K_footstepAudio.Stop();
+    }*/
 
     void PlayerMove()
     {
@@ -334,12 +335,21 @@ public class PlayerController : MonoBehaviour
                     K_flashlight.enabled = K_isFlashlightOn;
 
                     // �X�C�b�`��
-                    if (K_lightSwitchAudio != null)
+                    /*if (K_lightSwitchAudio != null)
                     {
                         if (K_isFlashlightOn && K_lightOnSE != null)
                             K_lightSwitchAudio.PlayOneShot(K_lightOnSE);
                         else if (!K_isFlashlightOn && K_lightOffSE != null)
                             K_lightSwitchAudio.PlayOneShot(K_lightOffSE);
+                    }*/
+
+                    if (K_isFlashlightOn)
+                    {
+                        SEManager.Instance.Play(SEType.FlashlightOn);
+                    }
+                    else
+                    {
+                        SEManager.Instance.Play(SEType.FlashlightOff);
                     }
 
                     // OFF�ɂȂ����烉�C�g�I�u�W�F�N�g��؂�ւ�
@@ -367,10 +377,12 @@ public class PlayerController : MonoBehaviour
                 // �o�b�e���[0�x�����i1�񂾂��j
                 if (!K_hasPlayedBatteryEmptySE)
                 {
-                    if (K_batteryWarningAudio != null && K_batteryEmptySE != null)
+                    /*if (K_batteryWarningAudio != null && K_batteryEmptySE != null)
                     {
                         K_batteryWarningAudio.PlayOneShot(K_batteryEmptySE);
-                    }
+                    }*/
+                    // ここ
+                    SEManager.Instance.Play(SEType.BatteryEmpty);
                     K_hasPlayedBatteryEmptySE = true;
                 }
 
@@ -378,10 +390,10 @@ public class PlayerController : MonoBehaviour
                 K_flashlight.enabled = false;
 
                 // �o�b�e���[�؂�OFF��
-                if (K_lightSwitchAudio != null && K_lightOffSE != null)
+                /*if (K_lightSwitchAudio != null && K_lightOffSE != null)
                 {
                     K_lightSwitchAudio.PlayOneShot(K_lightOffSE);
-                }
+                }*/
 
                 // �o�b�e���[OFF�ɂ����^�C�~���O�Ń��C�g�I�u�W�F�N�g��؂�ւ�
                 if (K_BatteryLightON != null) K_BatteryLightON.SetActive(false);
@@ -481,7 +493,7 @@ public class PlayerController : MonoBehaviour
         if (K_batteryText != null)
         {
             // ��{�\��
-            K_batteryText.text = $"{K_currentBattery:F0}/{K_maxBattery}��";
+            K_batteryText.text = $"{K_currentBattery:F0}/{K_maxBattery}%";
 
             // �o�b�e���[ 10 �ȉ� �� �� & �x����
             if (K_currentBattery == 0f)
@@ -527,32 +539,6 @@ public class PlayerController : MonoBehaviour
 
         // �����ŏ����F�C���x���g���ɒǉ��Ȃ�
     }
-    /*
-    void OnTriggerEnter2D(Collider2D other)
-    {
-        if (other.CompareTag("Item"))
-        {
-            currentItem = other.GetComponent<ItemHint>();
-            currentItem?.ShowHint();
-        }
-
-        if (other.CompareTag("Enemy"))
-        {
-            Debug.Log("�퓬�J�n�I");
-        }
-    }
-
-    void OnTriggerExit2D(Collider2D other)
-    {
-        if (other.CompareTag("Item"))
-        {
-            if (currentItem != null)
-            {
-                currentItem.HideHint();
-                currentItem = null;
-            }
-        }
-    }*/
 
     void ShowOwnedItems()
     {
@@ -562,11 +548,11 @@ public class PlayerController : MonoBehaviour
             return;
         }
 
-        
+
         foreach (var item in OwnedItemsData.Instance.OwnedItems)
         {
             Debug.Log($"{item.Type}: {item.Number}個");
         }
-      
+
     }
 }

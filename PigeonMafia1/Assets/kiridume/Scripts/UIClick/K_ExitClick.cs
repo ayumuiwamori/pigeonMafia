@@ -41,6 +41,7 @@ public class K_ExitClick : MonoBehaviour,
     {
         nonClick.SetActive(false);
         click.SetActive(true);
+        SEManager.Instance.Play(SEType.MouseOverlap);
     }
 
     // マウスが離れた
@@ -66,6 +67,7 @@ public class K_ExitClick : MonoBehaviour,
         notes.SetActive(true); // Notesを表示
         optionButton.SetActive(true); // Optionボタンを表示
         detection.SetActive(true);//カラスを表示
+        SEManager.Instance.Play(SEType.ButtonClick);
         Time.timeScale = 1f;      // ゲーム再開
     }
 

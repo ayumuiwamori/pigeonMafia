@@ -20,6 +20,7 @@ public class K_LoadClick : MonoBehaviour,
     {
         nonClick.SetActive(false);
         click.SetActive(true);
+        SEManager.Instance.Play(SEType.MouseOverlap);
     }
 
     // マウスが離れた
@@ -41,5 +42,6 @@ public class K_LoadClick : MonoBehaviour,
     void OpenInfo()
     {
         Debug.Log("ロードが押されました");
+        SEManager.Instance.Play(SEType.ButtonClick);
     }
 }

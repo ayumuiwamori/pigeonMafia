@@ -7,9 +7,11 @@ using UnityEngine.UI;
 [RequireComponent(typeof(Collider2D))]
 public class Interect : MonoBehaviour
 {
-     [Header("Detection UI（Canvas内）")]
+    [Header("Detection UI（Canvas内）")]
     public GameObject undiscoveredUI;
     public GameObject discoveryUI;
+    [Header("Player側UI")]
+    public GameObject getTextCanvas; // Playerの頭上UI
 
 
     private GameObject lockonTarget;
@@ -32,11 +34,14 @@ public class Interect : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-         if (undiscoveredUI != null)
+        if (undiscoveredUI != null)
             undiscoveredUI.SetActive(true);
 
         if (discoveryUI != null)
             discoveryUI.SetActive(false);
+
+        if (getTextCanvas != null)
+            getTextCanvas.SetActive(false);
     }
 
     void Update()
@@ -46,7 +51,6 @@ public class Interect : MonoBehaviour
             PickItem();
         }
 
-     
     }
 
     public enum ItemType // アイテムの種類
@@ -93,7 +97,9 @@ public class Interect : MonoBehaviour
         lockonTarget = collision.gameObject;
         isPlayerInRange = true;
 
-     ShowDiscovery();
+        ShowDiscovery();
+        if (getTextCanvas != null)
+            getTextCanvas.SetActive(true);
     }
 
     void PickItem()
@@ -130,7 +136,10 @@ public class Interect : MonoBehaviour
         lockonTarget = null;
         isPlayerInRange = false;
 
-       HideDiscovery();
+        HideDiscovery();
+
+        if (getTextCanvas != null)
+            getTextCanvas.SetActive(false);
     }
     public void ShowDiscovery()
     {

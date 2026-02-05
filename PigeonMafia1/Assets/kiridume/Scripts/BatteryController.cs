@@ -4,6 +4,8 @@ public class BatteryController : MonoBehaviour
 {
     public float K_rechargeAmount = 30f;
 
+    public string BatteryMessage = "バッテリーを拾いました";
+
     private void OnTriggerEnter2D(Collider2D collision)
     {
         // プレイヤータグがついているか確認
@@ -13,6 +15,11 @@ public class BatteryController : MonoBehaviour
             if (player != null)
             {
                 player.RechargeBattery(K_rechargeAmount);
+
+                // GameManager に
+                K_GameManager.Instance
+                    ?.ShowItemMessage(BatteryMessage);
+
                 Destroy(gameObject); // 電池を消す
             }
         }

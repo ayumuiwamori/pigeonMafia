@@ -35,6 +35,7 @@ public class K_OptionClick : MonoBehaviour,
     {
         nonClick.SetActive(false);
         click.SetActive(true);
+        SEManager.Instance.Play(SEType.MouseOverlap);
     }
 
     // マウスが離れた
@@ -59,6 +60,7 @@ public class K_OptionClick : MonoBehaviour,
         gameObject.SetActive(false); // OptionButtonを非表示
         notes.SetActive(false); // Notesを非表示
         detection.SetActive(false);//カラスを非表示
+        SEManager.Instance.Play(SEType.ButtonClick);
         Time.timeScale = 0f;         // ゲーム停止
     }
 

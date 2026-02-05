@@ -20,6 +20,7 @@ public class K_SaveClick : MonoBehaviour,
     {
         nonClick.SetActive(false);
         click.SetActive(true);
+        SEManager.Instance.Play(SEType.MouseOverlap);
     }
 
     // マウスが離れた
@@ -41,5 +42,6 @@ public class K_SaveClick : MonoBehaviour,
     void OpenInfo()
     {
         Debug.Log("セーブが押されました");
+        SEManager.Instance.Play(SEType.ButtonClick);
     }
 }
