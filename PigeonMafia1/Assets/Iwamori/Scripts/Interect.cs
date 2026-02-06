@@ -59,7 +59,7 @@ public class Interect : MonoBehaviour
 
     public enum ItemType // アイテムの種類
     {
-        Item1,
+        Hint1,
         BOSS_Hint1,
         BOSS_Hint2,
         BOSS_Hint3
@@ -102,8 +102,7 @@ public class Interect : MonoBehaviour
         isPlayerInRange = true;
 
         ShowDiscovery();
-        if (getTextCanvas != null)
-            getTextCanvas.SetActive(true);
+       
     }
 
     void PickItem()
@@ -142,8 +141,7 @@ public class Interect : MonoBehaviour
 
         HideDiscovery();
 
-        if (getTextCanvas != null)
-            getTextCanvas.SetActive(false);
+      
     }
     public void ShowDiscovery()
     {
@@ -152,6 +150,8 @@ public class Interect : MonoBehaviour
 
         if (discoveryUI != null)
             discoveryUI.SetActive(true);
+        if (getTextCanvas != null)
+            getTextCanvas.SetActive(true);
     }
 
     // ▶ 離れた
@@ -162,5 +162,7 @@ public class Interect : MonoBehaviour
 
         if (discoveryUI != null)
             discoveryUI.SetActive(false);
+        if (getTextCanvas != null)
+            getTextCanvas.SetActive(false);
     }
 }

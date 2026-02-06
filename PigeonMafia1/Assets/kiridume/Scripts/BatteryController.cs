@@ -3,33 +3,93 @@ using UnityEngine;
 public class BatteryController : MonoBehaviour
 {
     public float K_rechargeAmount = 30f;
+    private bool K_PlayerOnTrigger = false;
+    private PlayerController player;
 
+    [Header("Detection UI（Canvas内）")]
+    public GameObject undiscoveredUI;
+    public GameObject discoveryUI;
+    [Header("Player側UI")]
+    public GameObject getTextCanvas; // Playerの頭上UI
+
+    void Start()
+    {
+        if (undiscoveredUI != null)
+            undiscoveredUI.SetActive(true);
+
+        if (discoveryUI != null)
+            discoveryUI.SetActive(false);
+
+        if (getTextCanvas != null)
+            getTextCanvas.SetActive(false);
+    }
+
+    void Update()
+    {
+        if (K_PlayerOnTrigger && Input.GetKeyDown(KeyCode.E))
+        {
+            Debug.Log("batteryget");
+
+            if (player != null)
+            {
+                player.RechargeBattery(K_rechargeAmount);
+
+                //GameManagerに
+                K_GameManager.Instance
+                    ?.ShowItemMessage("バッテリーを拾いました");
+
+                SEManager.Instance.Play(SEType.BatteryGet, 0.2f);
+
+                Destroy(gameObject);
+            }
+        }
+    }
 
     private void OnTriggerEnter2D(Collider2D collision)
     {
         // プレイヤータグがついているか確認
         if (collision.CompareTag("Player"))
         {
-            PlayerController player = collision.GetComponent<PlayerController>();
-            if (player != null)
-            {
-                player.RechargeBattery(K_rechargeAmount);
-
-                // GameManager に
-                K_GameManager.Instance
-                    ?.ShowItemMessage("バッテリーを拾いました");
-
-                SEManager.Instance.Play(SEType.BatteryGet, 0.2f);
-
-                Destroy(gameObject); // 電池を消す
-            }
+            K_PlayerOnTrigger = true;
+            player = collision.GetComponent<PlayerController>();
         }
 
-        /*PlayerController player = collision.GetComponent<PlayerController>();
-        if (player != null)
+        ShowDiscovery();
+        if (getTextCanvas != null)
+            getTextCanvas.SetActive(true);
+    }
+
+    private void OnTriggerExit2D(Collider2D collision)
+    {
+        if (collision.CompareTag("Player"))
         {
-            player.RechargeBattery(K_rechargeAmount);
-            Destroy(gameObject); // 電池を消す
-        }*/
+            K_PlayerOnTrigger = false;
+            player = null;
+        }
+
+        HideDiscovery();
+
+        if (getTextCanvas != null)
+            getTextCanvas.SetActive(false);
+    }
+
+
+    public void ShowDiscovery()
+    {
+        if (undiscoveredUI != null)
+            undiscoveredUI.SetActive(false);
+
+        if (discoveryUI != null)
+            discoveryUI.SetActive(true);
+    }
+
+    // 離れた
+    public void HideDiscovery()
+    {
+        if (undiscoveredUI != null)
+            undiscoveredUI.SetActive(true);
+
+        if (discoveryUI != null)
+            discoveryUI.SetActive(false);
     }
 }
