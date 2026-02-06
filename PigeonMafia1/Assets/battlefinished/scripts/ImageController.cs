@@ -1,61 +1,105 @@
-﻿using System.Collections;
-using UnityEngine;
+﻿using UnityEngine;
 using UnityEngine.UI;
+using TMPro;
 
-public class ImageController : MonoBehaviour
+public class DialogueController : MonoBehaviour
 {
-    public GameObject image1;
-    public GameObject image2;
-    public GameObject image3;
-    public GameObject image4;
-    public Button button;
+    [Header("UI 物件")]
+    public GameObject image1;          // 圖片一
+    public GameObject image2;          // 圖片二
+    public GameObject image3;          // 圖片三
+    public Button startButton;         // 開始按鈕
 
-    private bool canShowImage4 = false;
+    [Header("對話框")]
+    public GameObject dialogueBox;     // 對話框 Image（整個框）
+    public TMP_Text dialogueText;      // TMP 文字
+
+    [Header("音效")]
+    public AudioSource sePlayer;       // AudioSource
+    public AudioClip clickSE;          // 按鈕 SE
+
+    [Header("對話內容")]
+    [TextArea(2, 4)]
+    public string[] dialogues;         // 多句對話
+
+    private int dialogueIndex = 0;
+    private bool isDialogueActive = false;
 
     void Start()
     {
+        // 初始狀態
         image1.SetActive(true);
         image2.SetActive(false);
         image3.SetActive(false);
-        image4.SetActive(false);
+        dialogueBox.SetActive(false);
 
-        button.gameObject.SetActive(true);
-        button.onClick.AddListener(OnButtonClick);
-    }
-
-    void OnButtonClick()
-    {
-        // 圖片二出現
-        image2.SetActive(true);
-
-        // Button 消失
-        button.gameObject.SetActive(false);
-
-        StartCoroutine(ShowImage3Later());
-    }
-
-    IEnumerator ShowImage3Later()
-    {
-        yield return new WaitForSeconds(3f);
-
-        // 圖片一、二消失
-        image1.SetActive(false);
-        image2.SetActive(false);
-
-        // 圖片三出現
-        image3.SetActive(true);
-
-        // 允許點擊螢幕顯示圖片四
-        canShowImage4 = true;
+        startButton.onClick.AddListener(OnStartButtonClicked);
     }
 
     void Update()
     {
-        // 階段 3：點擊螢幕顯示圖片四
-        if (canShowImage4 && Input.GetMouseButtonDown(0))
+        // 對話進行中，點擊畫面顯示下一句
+        if (isDialogueActive && Input.GetMouseButtonDown(0))
         {
-            image4.SetActive(true);
-            canShowImage4 = false; // 防止重複觸發
+            ShowNextDialogue();
         }
     }
+
+    // 點擊按鈕
+    void OnStartButtonClicked()
+    {
+        // 播放 SE
+        if (clickSE != null && sePlayer != null)
+        {
+            sePlayer.PlayOneShot(clickSE);
+        }
+
+        // 顯示圖片二（覆蓋原本按鈕位置）
+        image2.SetActive(true);
+        startButton.gameObject.SetActive(false);
+
+        // 延遲顯示圖片三並進入對話
+        Invoke(nameof(ShowImage3AndStartDialogue), 2f);
+    }
+
+    void ShowImage3AndStartDialogue()
+    {
+        image1.SetActive(false);
+        image2.SetActive(false);
+        image3.SetActive(true);
+
+        StartDialogue();
+    }
+
+    // 開始對話
+    void StartDialogue()
+    {
+        dialogueIndex = 0;
+        dialogueBox.SetActive(true);
+        isDialogueActive = true;
+        dialogueText.text = dialogues[dialogueIndex];
+    }
+
+    // 顯示下一句
+    void ShowNextDialogue()
+    {
+        dialogueIndex++;
+
+        if (dialogueIndex >= dialogues.Length)
+        {
+            EndDialogue();
+        }
+        else
+        {
+            dialogueText.text = dialogues[dialogueIndex];
+        }
+    }
+
+    // 結束對話
+    void EndDialogue()
+    {
+        dialogueBox.SetActive(false);
+        isDialogueActive = false;
+    }
 }
+
