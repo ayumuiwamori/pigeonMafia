@@ -403,7 +403,7 @@ if (currentItem != null && Input.GetKeyDown(KeyCode.E))
         // �o�b�e���[�c�ʂɉ����Ė��邳��ω�������
         if (K_flashlight != null)
         {
-            float intensity = Mathf.Lerp(0.2f, 5f, K_currentBattery / K_maxBattery);
+            float intensity = Mathf.Lerp(0.2f, 15f, K_currentBattery / K_maxBattery);
             K_flashlight.intensity = intensity;
         }
     }
