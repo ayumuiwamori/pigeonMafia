@@ -5069,7 +5069,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 1762442232}
-        m_TargetAssemblyTypeName: StartButtonn, Assembly-CSharp
+        m_TargetAssemblyTypeName: VariousButton, Assembly-CSharp
         m_MethodName: onClickStartButton
         m_Mode: 1
         m_Arguments:
@@ -5170,6 +5170,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SEPlayer
   audioClips:
+  - {fileID: 8300000, guid: df85a9e1436254a4bb08e4e25a2feb95, type: 3}
   - {fileID: 8300000, guid: df85a9e1436254a4bb08e4e25a2feb95, type: 3}
 --- !u!82 &1762442235
 AudioSource:
