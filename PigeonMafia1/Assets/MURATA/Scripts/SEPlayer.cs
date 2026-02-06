@@ -3,20 +3,30 @@
 [RequireComponent(typeof(AudioSource))]
 public class SEPlayer : MonoBehaviour
 {
-    [SerializeField] AudioClip[] audioClips;
+    [SerializeField] AudioClip seClip;
     AudioSource audioSource;
-    int seNo;
 
-    void Start()
+    void Awake()
     {
         audioSource = GetComponent<AudioSource>();
     }
 
+    void Start()
+    {
+        if (seClip == null)
+        {
+            Debug.LogWarning("SE Clip が設定されてないで！");
+            return;
+        }
+
+        // テスト用（確認終わったら消してOK）
+        // audioSource.PlayOneShot(seClip);
+    }
+
     public void PlaySE()
     {
-        audioSource.PlayOneShot(audioClips[seNo]);
-        seNo = (seNo + 1) % audioClips.Length;
+        if (seClip == null) return;
 
+        audioSource.PlayOneShot(seClip);
     }
 }
-

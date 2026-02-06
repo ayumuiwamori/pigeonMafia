@@ -16,27 +16,25 @@ public class BGMManager : MonoBehaviour
             Destroy(gameObject);
             return;
         }
-
-        Instance = this;
-        DontDestroyOnLoad(gameObject);
+        
     }
 
-    public void PlayTitleBGM()
-    {
-        PlayBGM(titleBGM);
-    }
+    //public void PlayTitleBGM()
+    //{
+    //    PlayBGM(titleBGM);
+    //}
 
-    public void PlayGameBGM()
-    {
-        PlayBGM(gameBGM);
-    }
+    //public void PlayGameBGM()
+    //{
+    //    PlayBGM(gameBGM);
+    //}
 
-    void PlayBGM(AudioClip clip)
-    {
-        if (bgmSource.clip == clip) return;
+    //void PlayBGM(AudioClip clip)
+    //{
+    //    if (bgmSource.clip == clip) return;
 
-        bgmSource.Stop();
-        bgmSource.clip = clip;
-        bgmSource.Play();
-    }
+    //    bgmSource.Stop();
+    //    bgmSource.clip = clip;
+    //    bgmSource.Play();
+    //}
 }

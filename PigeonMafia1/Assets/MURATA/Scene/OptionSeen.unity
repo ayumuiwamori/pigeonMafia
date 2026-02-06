@@ -1302,11 +1302,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b5bce65acd169be47b4bebd4c1326dd1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SEPlayer
-  audioClips:
-  - {fileID: 8300000, guid: efa507276ef0a714c8dea886d8fdf768, type: 3}
-  - {fileID: 8300000, guid: 9f6dee63f8ac53141a8974dced799a5f, type: 3}
-  - {fileID: 8300000, guid: d964ca246c6bfd94b842eef963872db4, type: 3}
-  - {fileID: 8300000, guid: 71bbec1cecbe53c4498e387b3036d09a, type: 3}
+  seClip: {fileID: 0}
 --- !u!82 &956002187
 AudioSource:
   m_ObjectHideFlags: 0
@@ -2379,7 +2375,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &1321120641
 RectTransform:
   m_ObjectHideFlags: 0
@@ -2412,8 +2408,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b5bce65acd169be47b4bebd4c1326dd1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SEPlayer
-  audioClips:
-  - {fileID: 8300000, guid: df85a9e1436254a4bb08e4e25a2feb95, type: 3}
+  seClip: {fileID: 0}
 --- !u!82 &1321120643
 AudioSource:
   m_ObjectHideFlags: 0
@@ -2823,7 +2818,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -439.37003, y: 129}
+  m_AnchoredPosition: {x: -441.14, y: 112}
   m_SizeDelta: {x: 217.2633, y: 37.2881}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1428730711
@@ -4178,7 +4173,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::UIButtonHover
   image: {fileID: 1947522537}
-  normalSprite: {fileID: 7769602734783132099, guid: dad05e2ee7791cd44b241353424b0ce5, type: 3}
+  normalSprite: {fileID: -4781373940957465942, guid: 88dfb7d5a77b7a945943a908552553a4, type: 3}
   hoverSprite: {fileID: 7769602734783132099, guid: dad05e2ee7791cd44b241353424b0ce5, type: 3}
 --- !u!114 &1947522535
 MonoBehaviour:
@@ -4268,7 +4263,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 7769602734783132099, guid: dad05e2ee7791cd44b241353424b0ce5, type: 3}
+  m_Sprite: {fileID: -4781373940957465942, guid: 88dfb7d5a77b7a945943a908552553a4, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1

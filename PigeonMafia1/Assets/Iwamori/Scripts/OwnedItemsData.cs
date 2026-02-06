@@ -11,6 +11,9 @@ public class OwnedItemsData : MonoBehaviour
     // 所持アイテムリスト（public でシリアライズ対象に）
     public List<ItemData> OwnedItems = new List<ItemData>();
 
+    //last saved time
+    public string SavedTime;
+
     void Awake()
     {
         if (Instance == null)
@@ -30,13 +33,14 @@ public class OwnedItemsData : MonoBehaviour
         string json = PlayerPrefs.GetString("OwnedItems", "");
         if (!string.IsNullOrEmpty(json))
         {
-            JsonUtility.FromJsonOverwrite(json, this);  // ✅ これでOK
+            JsonUtility.FromJsonOverwrite(json, this);  // これでOK
         }
     }
 
     // セーブ処理
     public void Save()
     {
+        SavedTime = DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss");
         string json = JsonUtility.ToJson(this);
         PlayerPrefs.SetString("OwnedItems", json);
         PlayerPrefs.Save();

@@ -1,62 +1,41 @@
 using UnityEngine;
 using UnityEngine.SceneManagement;
-using UnityEngine.Video;
-using System.Collections;
 
 public class K_Enemy01 : MonoBehaviour
 {
-    [Header("ムービー")]
-    [SerializeField] VideoPlayer videoPlayer;
+    [Header("遷移シーン")]
     [SerializeField] string nextSceneName = "Level1Scene";
 
-    bool isPlaying = false;
+    bool isTransitioning = false;
 
 
     private void OnTriggerEnter2D(Collider2D collision)
     {
-        if (isPlaying) return;
+        if (isTransitioning) return;
 
         // 衝突したオブジェクトが敵かどうかを判定
         if (collision.gameObject.CompareTag("Player"))
         {
-            StartCoroutine(PlayMovieAndLoadScene());
+            StartBattle();
         }
     }
-    IEnumerator PlayMovieAndLoadScene()
+    void StartBattle()
     {
-        isPlaying = true;
+        isTransitioning = true;
 
-        // ゲーム停止
+        // ゲーム停止（必要なければ消してOK）
         Time.timeScale = 0f;
 
         // BGM停止
         if (K_BGMManager.Instance != null)
             K_BGMManager.Instance.StopBGM();
 
-        // SE停止
+        // 足音などSE停止
         if (SEManager.Instance != null)
             SEManager.Instance.StopFootstep();
 
-        videoPlayer.gameObject.SetActive(true);
-        videoPlayer.Prepare();
-
-        // 動画終了まで待つ
-        while (!videoPlayer.isPrepared)
-        {
-            yield return null;
-        }
-
-        videoPlayer.Play();
-
-        // 再生終了まで待つ
-        while (videoPlayer.isPlaying)
-        {
-            yield return null;
-        }
-
-        // ゲーム再開（念のため）
+        // ゲーム再開してからシーン遷移
         Time.timeScale = 1f;
-
         SceneManager.LoadScene(nextSceneName);
     }
 }

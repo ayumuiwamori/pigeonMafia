@@ -24,10 +24,7 @@ public class PanelController : MonoBehaviour
             {
                 configPanel.SetActive(!configPanel.activeSelf);
             }
-            else
-            {
-                Debug.LogWarning("configPanel ‚ªŠ„‚è“–‚Ä‚ç‚ê‚Ä‚¢‚Ü‚¹‚ñI");
-            }
+           
         }
     }
 }

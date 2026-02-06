@@ -7,9 +7,10 @@ public class VariousButton : MonoBehaviour
     
     public void onClickStartButton()
     {
-        BGMManager.Instance.PlayGameBGM();
-        SceneManager.LoadScene("GameSeen1");
-        
+        //BGMManager.Instance.PlayGameBGM();
+        SceneManager.LoadScene("yuanpeiyu");
+
+
     }
     public void onClickOptionButton()
     {
