@@ -33,7 +33,7 @@ public class BGMManager : MonoBehaviour
 
     void PlayBGM(AudioClip clip)
     {
-        if (bgmSource.clip == clip) return; // “¯‚¶‹È‚È‚ç‰½‚à‚µ‚È‚¢
+        if (bgmSource.clip == clip) return;
 
         bgmSource.Stop();
         bgmSource.clip = clip;
