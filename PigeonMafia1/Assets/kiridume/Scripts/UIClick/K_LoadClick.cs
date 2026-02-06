@@ -43,5 +43,6 @@ public class K_LoadClick : MonoBehaviour,
     {
         Debug.Log("ƒ[ƒh‚ª‰Ÿ‚³‚ê‚Ü‚µ‚½");
         SEManager.Instance.Play(SEType.ButtonClick);
+        OwnedItemsData.Instance.Load();
     }
 }
