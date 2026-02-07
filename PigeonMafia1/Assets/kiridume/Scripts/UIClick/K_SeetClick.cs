@@ -15,9 +15,7 @@ public class K_SeetClick : MonoBehaviour, IPointerClickHandler
     {
         seet1.SetActive(true);
         seet2.SetActive(false);
-
-        if (itemGetUI1 != null)
-            itemGetUI1.gameObject.SetActive(false);
+        SetItemUIActive(false);
     }
 
     public void OnPointerClick(PointerEventData eventData)
@@ -34,11 +32,8 @@ public class K_SeetClick : MonoBehaviour, IPointerClickHandler
 
             PlaySE();
 
-            if (itemGetUI1 != null)
-            {
-                itemGetUI1.gameObject.SetActive(true);
-                itemGetUI1.UpdateUI(); // ItemGetON_UI_Test.cs
-            }
+            SetItemUIActive(true);
+            UpdateAllItemUI();
         }
         else
         {
@@ -47,9 +42,22 @@ public class K_SeetClick : MonoBehaviour, IPointerClickHandler
 
             PlaySE();
 
-            if (itemGetUI1 != null)
-                itemGetUI1.gameObject.SetActive(false);
+            SetItemUIActive(false);
         }
+    }
+
+    void SetItemUIActive(bool isActive)
+    {
+        if (itemGetUI1 != null) itemGetUI1.gameObject.SetActive(isActive);
+        if (itemGetUI2 != null) itemGetUI2.gameObject.SetActive(isActive);
+        if (itemGetUI3 != null) itemGetUI3.gameObject.SetActive(isActive);
+    }
+
+    void UpdateAllItemUI()
+    {
+        if (itemGetUI1 != null) itemGetUI1.UpdateUI();
+        if (itemGetUI2 != null) itemGetUI2.UpdateUI();
+        if (itemGetUI3 != null) itemGetUI3.UpdateUI();
     }
 
     void PlaySE()

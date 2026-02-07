@@ -31,7 +31,7 @@ public class K_GameManager : MonoBehaviour
     {
         if (itemGetMessageUI != null)
         {
-            itemGetMessageUI.ShowMessage(message);
+            itemGetMessageUI.ShowMessage(message, null);
         }
     }
     /*

@@ -1,65 +1,50 @@
 using UnityEngine;
-using UnityEngine.Rendering.Universal; // Light2D���g�����߂ɕK�v
-using UnityEngine.UI;  // UI�R���|�[�l���g���g�p���邽�߂ɒǉ�
+using UnityEngine.Rendering.Universal;
+using UnityEngine.UI;
 using System.Collections;
 
 public class PlayerController : MonoBehaviour
 {
-    public Light2D K_flashlight; // �����d���p��Light�R���|�[�l���g��Inspector�Őݒ�
+    public Light2D K_flashlight;
     private bool K_isFlashlightOn = false;
 
-    public float K_moveSpeed = 2f; // �ړ����x
+    public float K_moveSpeed = 2f;
 
-    public float K_maxBattery = 100f;     // �ő�o�b�e���[��
-    public float K_batteryDrainRate = 5f; // �b������̌�����
-    public float K_batteryRechargeRate = 2f; // �b������̉񕜗�
+    public float K_maxBattery = 100f;
+    public float K_batteryDrainRate = 5f;
+    public float K_batteryRechargeRate = 2f;
     private float K_currentBattery;
 
-    private Vector3 K_moveDir; // �v���C���[�̌��݂̈ړ�����
-    private Vector3 K_lastMoveDir = Vector3.down; // ���������i�������Ȃǁj
+    private Vector3 K_moveDir;
+    private Vector3 K_lastMoveDir = Vector3.down;
 
-    // �����d���̌����ʃ��[�J���ʒu
     public Vector3 K_lightPosRight = new Vector3(0.3f, 0f, 0f);
     public Vector3 K_lightPosLeft = new Vector3(-0.3f, 0f, 0f);
     public Vector3 K_lightPosUp = new Vector3(0f, 0.3f, 0f);
     public Vector3 K_lightPosDown = new Vector3(0f, -0.3f, 0f);
 
-    public GameObject K_BatteryLightON;  // �o�b�e���[������Ƃ�ON�̃I�u�W�F�N�g
-    public GameObject K_BatteryLightOFF; // �o�b�e���[�؂ꎞON�̃I�u�W�F�N�g
+    public GameObject K_BatteryLightON;
+    public GameObject K_BatteryLightOFF;
 
     [Header("�A�C�e������UI")]
-    public GameObject detectionUI;        // Detection�I�u�W�F�N�g
-    private GameObject undiscoveredUI;    // Detection > Undiscovered
-    private GameObject discoveryUI;       // Detection > Discovery
+    public GameObject detectionUI;
+    private GameObject undiscoveredUI;
+    private GameObject discoveryUI;
 
-    // UI��Text�R���|�[�l���g���Q�Ƃ��邽�߂̕ϐ���ǉ�
-    public Text K_batteryText;  // �o�b�e���[�c�ʂ�\�����邽�߂�Text�R���|�[�l���g
-    public Slider K_batterySlider; // �o�b�e���[�pSlider
+    public Text K_batteryText;
+    public Slider K_batterySlider;
 
     private Animator K_Walk;
 
     [Header("����")]
-    //public AudioSource K_footstepAudio;   // �����pAudioSource
-    public float K_footstepInterval = 0.3f; // �炷�Ԋu
-    public float K_footstepPlayTime = 0.1f; // 1��̍Đ�����
+    public float K_footstepInterval = 0.3f;
+    public float K_footstepPlayTime = 0.1f;
     private float K_footstepTimer;
     private Coroutine K_footstepCoroutine;
 
-    [Header("�����d��")]
-    //public AudioSource K_lightSwitchAudio;
-    //public AudioClip K_lightOnSE;
-    //public AudioClip K_lightOffSE;
-
-    [Header("�o�b�e���[�x����")]
-    //public AudioSource K_batteryWarningAudio;
-    //public AudioClip K_batteryEmptySE;
-
     private bool K_hasPlayedBatteryEmptySE = false;
 
-    /*
-    private GameObject K_currentItem; // ���G��Ă���A�C�e��
-
-    private ItemHint currentItem;*/
+    bool isControlLocked = false;
 
     Rigidbody2D rb;
     Vector2 moveInput;
@@ -71,33 +56,14 @@ public class PlayerController : MonoBehaviour
         rb = GetComponent<Rigidbody2D>();
         K_Walk = GetComponent<Animator>();
 
-        /*if (K_footstepAudio != null)
-        {
-            K_footstepAudio.loop = false; // ���[�v�͎g��Ȃ�
-            K_footstepAudio.playOnAwake = false;
-        }
-
-        if (K_lightSwitchAudio != null)
-        {
-            K_lightSwitchAudio.playOnAwake = false;
-            K_lightSwitchAudio.loop = false;
-        }
-
-        if (K_batteryWarningAudio != null)
-        {
-            K_batteryWarningAudio.playOnAwake = false;
-            K_batteryWarningAudio.loop = false;
-        }*/
-
-
         if (K_flashlight != null)
         {
-            K_flashlight.enabled = false; // ������Ԃ�OFF
+            K_flashlight.enabled = false;
         }
 
         if (K_batteryText != null)
         {
-            K_batteryText.text = $"Battery: {K_currentBattery:F0}/{K_maxBattery}"; // �����o�b�e���[�c�ʂ𐮐��݂̂ŕ\��
+            K_batteryText.text = $"Battery: {K_currentBattery:F0}/{K_maxBattery}";
         }
 
         if (K_batterySlider != null)
@@ -106,13 +72,11 @@ public class PlayerController : MonoBehaviour
             K_batterySlider.value = K_currentBattery;
         }
 
-        // Detection�I�u�W�F�N�g�̒��g���擾
         if (detectionUI != null)
         {
             undiscoveredUI = detectionUI.transform.Find("Undiscovered")?.gameObject;
             discoveryUI = detectionUI.transform.Find("Discovery")?.gameObject;
 
-            // �������
             if (undiscoveredUI != null) undiscoveredUI.SetActive(true);
             if (discoveryUI != null) discoveryUI.SetActive(false);
         }
@@ -120,6 +84,14 @@ public class PlayerController : MonoBehaviour
 
     void Update()
     {
+        if (isControlLocked)
+        {
+            // 移動・入力を完全停止
+            moveInput = Vector2.zero;
+            UpdateFootstep(); // 足音止めるため
+            return;
+        }
+
         float h = Input.GetAxisRaw("Horizontal");
         float v = Input.GetAxisRaw("Vertical");
 
@@ -132,39 +104,31 @@ public class PlayerController : MonoBehaviour
 
         PlayerMove();
         LightMove();
-        UpdateBatteryUI();  // �o�b�e���[�c�ʂ�UI�ɕ\��
+        UpdateBatteryUI();
 
-        UpdateLightDirection(K_moveDir);// �ړ�������Ƀ��C�g�������X�V
+        UpdateLightDirection(K_moveDir);
 
-        UpdateFootstep(); // �� �ǉ�        
-        if (Input.GetKeyDown(KeyCode.T)) // Tキーが押されたら所持アイテムを表示
+        UpdateFootstep();
+        if (Input.GetKeyDown(KeyCode.T))
         {
             ShowOwnedItems();
         }
-        /*
-// �A�C�e���擾����
-if (K_currentItem != null && Input.GetKeyDown(KeyCode.E))
-{
-    GetItem(K_currentItem);
-}
-
-if (currentItem != null && Input.GetKeyDown(KeyCode.E))
-{
-    currentItem.Obtain();
-    currentItem = null;
-}*/
 
     }
 
     void FixedUpdate()
     {
+        if (isControlLocked)
+        {
+            rb.linearVelocity = Vector2.zero;
+            return;
+        }
+
         rb.linearVelocity = moveInput * K_moveSpeed;
     }
 
     void UpdateFootstep()
     {
-        /*if (K_footstepAudio == null) return;*/
-
         bool isMoving = rb.linearVelocity.magnitude > 0.1f;
 
         if (isMoving)
@@ -176,67 +140,22 @@ if (currentItem != null && Input.GetKeyDown(KeyCode.E))
                 // ここで足音SE
                 SEManager.Instance.PlayFootstep();
                 K_footstepTimer = K_footstepInterval;
-
-                /*if (K_footstepCoroutine != null)
-                {
-                    StopCoroutine(K_footstepCoroutine);
-                }*/
-
-                //K_footstepCoroutine = StartCoroutine(PlayFootstepShort());
             }
         }
         else
         {
             K_footstepTimer = 0f;
             SEManager.Instance.StopFootstep();
-            /*
-            if (K_footstepCoroutine != null)
-            {
-                StopCoroutine(K_footstepCoroutine);
-                K_footstepCoroutine = null;
-            }*/
-
-            /*if (K_footstepAudio.isPlaying)
-            {
-                K_footstepAudio.Stop();
-            }*/
         }
     }
-
-    /*IEnumerator PlayFootstepShort()
-    {
-        //K_footstepAudio.Play();
-        yield return new WaitForSeconds(K_footstepPlayTime);
-        //K_footstepAudio.Stop();
-    }*/
 
     void PlayerMove()
     {
         K_moveDir = Vector3.zero;
-        /*
-        // ���͕������擾
-        if (Input.GetKey(KeyCode.W))
-        {
-            K_moveDir += Vector3.up;
-        }
-        if (Input.GetKey(KeyCode.S))
-        {
-            K_moveDir += Vector3.down;
-        }
-        if (Input.GetKey(KeyCode.A))
-        {
-            K_moveDir += Vector3.left;
-        }
-        if (Input.GetKey(KeyCode.D))
-        {
-            K_moveDir += Vector3.right;
-        }*/
 
-        // ���͕������擾�i�㉺���E�̂݁j
         float h = Input.GetAxisRaw("Horizontal");
         float v = Input.GetAxisRaw("Vertical");
 
-        // �c���͂�D��iW/S�j
         if (v != 0)
         {
             K_moveDir = new Vector3(0, v, 0);
@@ -251,15 +170,13 @@ if (currentItem != null && Input.GetKeyDown(KeyCode.E))
         }
 
 
-        // ���͂�����ꍇ
         if (K_moveDir != Vector3.zero)
         {
             K_moveDir.Normalize();
-            K_lastMoveDir = K_moveDir; // �� �Ō�̌�����ۑ�
+            K_lastMoveDir = K_moveDir;
 
-            PlayAnimation(); // �� �A�j���ĊJ
+            PlayAnimation();
 
-            // �ړ��A�j���[�V����
             if (Mathf.Abs(K_moveDir.x) > Mathf.Abs(K_moveDir.y))
             {
                 if (K_moveDir.x > 0)
@@ -275,73 +192,37 @@ if (currentItem != null && Input.GetKeyDown(KeyCode.E))
                     K_Walk.Play("WalkDown_Player");
             }
 
-            /*transform.Translate(K_moveDir * K_moveSpeed * Time.deltaTime, Space.World);*/
             UpdateLightDirection(K_moveDir);
         }
         else
         {
-            // �� ���삵�Ă��Ȃ��Ƃ��F�Ō�̕�����Idle
             StopAnimation();
             UpdateLightDirection(K_lastMoveDir);
         }
+    }
 
+    public void SetControlLock(bool lockState)
+    {
+        isControlLocked = lockState;
 
-        /*
-        // �A�j���[�V��������i���@B�j
-        if (K_moveDir == Vector3.zero)
+        if (lockState)
         {
-            K_Walk.Play("Idle_Player");
+            rb.linearVelocity = Vector2.zero;
+            StopAnimation();
+            SEManager.Instance.StopFootstep();
         }
-        else
-        {
-            // �������� �� Animator.Play
-            if (Mathf.Abs(K_moveDir.x) > Mathf.Abs(K_moveDir.y))
-            {
-                // ������
-                if (K_moveDir.x > 0)
-                    K_Walk.Play("WalkRight_Player");
-                else
-                    K_Walk.Play("WalkLeft_Player");
-            }
-            else
-            {
-                // �c����
-                if (K_moveDir.y > 0)
-                    K_Walk.Play("WalkUp_Player");
-                else
-                    K_Walk.Play("WalkDown_Player");
-            }
-
-            // �ړ�����
-            K_moveDir.Normalize();
-            transform.Translate(K_moveDir * K_moveSpeed * Time.deltaTime, Space.World);
-
-            // �������Ń��C�g�������X�V
-            UpdateLightDirection(K_moveDir);
-        }*/
     }
 
     void LightMove()
     {
-        // �����d��ON/OFF�؂�ւ��i�E�N���b�N�j
         if (Input.GetMouseButtonDown(1))
         {
             if (K_flashlight != null)
             {
-                // �o�b�e���[���c���Ă��鎞�̂�ON�\
                 if (K_currentBattery > 0f)
                 {
                     K_isFlashlightOn = !K_isFlashlightOn;
                     K_flashlight.enabled = K_isFlashlightOn;
-
-                    // �X�C�b�`��
-                    /*if (K_lightSwitchAudio != null)
-                    {
-                        if (K_isFlashlightOn && K_lightOnSE != null)
-                            K_lightSwitchAudio.PlayOneShot(K_lightOnSE);
-                        else if (!K_isFlashlightOn && K_lightOffSE != null)
-                            K_lightSwitchAudio.PlayOneShot(K_lightOffSE);
-                    }*/
 
                     if (K_isFlashlightOn)
                     {
@@ -352,7 +233,6 @@ if (currentItem != null && Input.GetKeyDown(KeyCode.E))
                         SEManager.Instance.Play(SEType.FlashlightOff);
                     }
 
-                    // OFF�ɂȂ����烉�C�g�I�u�W�F�N�g��؂�ւ�
                     if (!K_isFlashlightOn)
                     {
                         if (K_BatteryLightON != null) K_BatteryLightON.SetActive(false);
@@ -366,7 +246,6 @@ if (currentItem != null && Input.GetKeyDown(KeyCode.E))
                 }
             }
         }
-        // �o�b�e���[��������
         if (K_isFlashlightOn)
         {
             K_currentBattery -= K_batteryDrainRate * Time.deltaTime;
@@ -374,14 +253,8 @@ if (currentItem != null && Input.GetKeyDown(KeyCode.E))
             {
                 K_currentBattery = 0f;
 
-                // �o�b�e���[0�x�����i1�񂾂��j
                 if (!K_hasPlayedBatteryEmptySE)
                 {
-                    /*if (K_batteryWarningAudio != null && K_batteryEmptySE != null)
-                    {
-                        K_batteryWarningAudio.PlayOneShot(K_batteryEmptySE);
-                    }*/
-                    // ここ
                     SEManager.Instance.Play(SEType.BatteryEmpty, 0.2f);
                     K_hasPlayedBatteryEmptySE = true;
                 }
@@ -389,18 +262,10 @@ if (currentItem != null && Input.GetKeyDown(KeyCode.E))
                 K_isFlashlightOn = false;
                 K_flashlight.enabled = false;
 
-                // �o�b�e���[�؂�OFF��
-                /*if (K_lightSwitchAudio != null && K_lightOffSE != null)
-                {
-                    K_lightSwitchAudio.PlayOneShot(K_lightOffSE);
-                }*/
-
-                // �o�b�e���[OFF�ɂ����^�C�~���O�Ń��C�g�I�u�W�F�N�g��؂�ւ�
                 if (K_BatteryLightON != null) K_BatteryLightON.SetActive(false);
                 if (K_BatteryLightOFF != null) K_BatteryLightOFF.SetActive(true);
             }
         }
-        // �o�b�e���[�c�ʂɉ����Ė��邳��ω�������
         if (K_flashlight != null)
         {
             float intensity = Mathf.Lerp(0.2f, 15f, K_currentBattery / K_maxBattery);
@@ -411,13 +276,11 @@ if (currentItem != null && Input.GetKeyDown(KeyCode.E))
     void UpdateLightDirection(Vector3 moveDir)
     {
         if (K_flashlight == null) return;
-        if (moveDir == Vector3.zero) return; // �ړ����Ă��Ȃ��Ƃ��͉�]�����Ȃ�
+        if (moveDir == Vector3.zero) return;
 
         float angle = 0f;
         Vector3 pos = Vector3.zero;
 
-        // ��������
-        // ������
         if (Mathf.Abs(moveDir.x) > Mathf.Abs(moveDir.y))
         {
             if (moveDir.x > 0)
@@ -431,7 +294,6 @@ if (currentItem != null && Input.GetKeyDown(KeyCode.E))
                 pos = K_lightPosLeft;
             }
         }
-        // �c����
         else
         {
             if (moveDir.y > 0)
@@ -446,9 +308,7 @@ if (currentItem != null && Input.GetKeyDown(KeyCode.E))
             }
         }
 
-        // ��]
         K_flashlight.transform.localEulerAngles = new Vector3(0, 0, angle - 90f);
-        // �ʒu�ύX
         K_flashlight.transform.localPosition = pos;
     }
 
@@ -473,48 +333,39 @@ if (currentItem != null && Input.GetKeyDown(KeyCode.E))
 
     void StopAnimation()
     {
-        K_Walk.speed = 0f;   // �A�j����~
+        K_Walk.speed = 0f;
     }
 
     void PlayAnimation()
     {
-        K_Walk.speed = 1f;   // �A�j���ĊJ
+        K_Walk.speed = 1f;
     }
 
     public void RechargeBattery(float K_amount)
     {
         K_currentBattery = Mathf.Min(K_currentBattery + K_amount, K_maxBattery);
-        Debug.Log($"�d�r���E�����I �c�ʁF {K_currentBattery:F0}/{K_maxBattery}");
     }
 
-    // �o�b�e���[�c�ʂ�UI�ɍX�V���郁�\�b�h
     void UpdateBatteryUI()
     {
         if (K_batteryText != null)
         {
-            // ��{�\��
             K_batteryText.text = $"{K_currentBattery:F0}/{K_maxBattery}%";
 
-            // �o�b�e���[ 10 �ȉ� �� �� & �x����
             if (K_currentBattery == 0f)
             {
                 K_batteryText.color = new Color(1f, 0.4f, 0.4f, 1f);
-                /*K_batteryText.text += "  <�o�b�e���[�؂�>";*/
             }
-            // �o�b�e���[ 20 �ȉ� �� �� & �x����
             else if (K_currentBattery <= 40f)
             {
                 K_batteryText.color = new Color(0.9f, 0.9f, 0.4f, 1f);
-                /*K_batteryText.text += "  <����>";*/
             }
-            // �ʏ�
             else
             {
                 K_batteryText.color = new Color(0.6f, 0.9f, 0.5f, 1f);
             }
         }
 
-        // Slider�X�V
         if (K_batterySlider != null)
         {
             K_batterySlider.value = K_currentBattery;
@@ -523,21 +374,10 @@ if (currentItem != null && Input.GetKeyDown(KeyCode.E))
 
     void GetItem(GameObject item)
     {
-        Debug.Log("�A�C�e��A�����I");
-
-        // �q���g��\��
-        //item.GetComponent<ItemHint>()?.HideHint();
-
-        // �A�C�e��������
         Destroy(item);
 
-        // UI�߂�
         if (undiscoveredUI != null) undiscoveredUI.SetActive(true);
         if (discoveryUI != null) discoveryUI.SetActive(false);
-        /*
-        K_currentItem = null;*/
-
-        // �����ŏ����F�C���x���g���ɒǉ��Ȃ�
     }
 
     void ShowOwnedItems()
