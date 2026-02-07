@@ -1,4 +1,5 @@
 using UnityEngine;
+//using System.Linq;
 
 public class K_GameManager : MonoBehaviour
 {
@@ -33,4 +34,17 @@ public class K_GameManager : MonoBehaviour
             itemGetMessageUI.ShowMessage(message);
         }
     }
+    /*
+    public void RefreshAllItemUI()
+    {
+        var uis = Object.FindObjectsByType<ItemGetON_UI_Test>(
+        FindObjectsInactive.Include,
+        FindObjectsSortMode.None
+    );
+
+        foreach (var ui in uis)
+        {
+            ui.UpdateUI();
+        }
+    }*/
 }

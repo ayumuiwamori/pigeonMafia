@@ -102,7 +102,7 @@ public class Interect : MonoBehaviour
         isPlayerInRange = true;
 
         ShowDiscovery();
-       
+
     }
 
     void PickItem()
@@ -114,6 +114,11 @@ public class Interect : MonoBehaviour
         {
             Debug.Log($"{item.Type}を{item.Number}個所持");
         }
+
+
+        // ★ ここを追加
+        //K_GameManager.Instance?.RefreshAllItemUI();
+
 
         Destroy(gameObject);
         Debug.Log("なんかアイテム拾った！！");
@@ -141,7 +146,7 @@ public class Interect : MonoBehaviour
 
         HideDiscovery();
 
-      
+
     }
     public void ShowDiscovery()
     {

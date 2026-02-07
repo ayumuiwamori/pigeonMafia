@@ -7,15 +7,17 @@ public class K_SeetClick : MonoBehaviour, IPointerClickHandler
     [SerializeField] GameObject seet2;
 
     [Header("Sheet2‚Ì‚Æ‚«‚É•\Ž¦‚µ‚½‚¢UI")]
-    [SerializeField] ItemGetON_UI_Test itemGetUI;
+    [SerializeField] ItemGetON_UI_Test itemGetUI1;
+    [SerializeField] ItemGetON_UI_Test itemGetUI2;
+    [SerializeField] ItemGetON_UI_Test itemGetUI3;
 
     void Start()
     {
         seet1.SetActive(true);
         seet2.SetActive(false);
 
-        if (itemGetUI != null)
-            itemGetUI.gameObject.SetActive(false);
+        if (itemGetUI1 != null)
+            itemGetUI1.gameObject.SetActive(false);
     }
 
     public void OnPointerClick(PointerEventData eventData)
@@ -32,10 +34,10 @@ public class K_SeetClick : MonoBehaviour, IPointerClickHandler
 
             PlaySE();
 
-            if (itemGetUI != null)
+            if (itemGetUI1 != null)
             {
-                itemGetUI.gameObject.SetActive(true);
-                itemGetUI.UpdateUI(); // ItemGetON_UI_Test.cs
+                itemGetUI1.gameObject.SetActive(true);
+                itemGetUI1.UpdateUI(); // ItemGetON_UI_Test.cs
             }
         }
         else
@@ -45,8 +47,8 @@ public class K_SeetClick : MonoBehaviour, IPointerClickHandler
 
             PlaySE();
 
-            if (itemGetUI != null)
-                itemGetUI.gameObject.SetActive(false);
+            if (itemGetUI1 != null)
+                itemGetUI1.gameObject.SetActive(false);
         }
     }
 

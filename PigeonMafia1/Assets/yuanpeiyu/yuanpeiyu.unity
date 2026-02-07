@@ -1031,6 +1031,17 @@ Transform:
   m_Children: []
   m_Father: {fileID: 1209735167}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &198647156 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 975624150115276190, guid: 0ce4357f64d9f72488f9c22889282ba3, type: 3}
+  m_PrefabInstance: {fileID: 1189882679}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 51f1c504e09af544eaf6c8dbe9001b10, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ItemGetON_UI_Test
 --- !u!1 &209054701
 GameObject:
   m_ObjectHideFlags: 0
@@ -4772,6 +4783,10 @@ PrefabInstance:
       propertyPath: itemGetONImage
       value: 
       objectReference: {fileID: 1324412050}
+    - target: {fileID: 1008514644657726969, guid: 0ce4357f64d9f72488f9c22889282ba3, type: 3}
+      propertyPath: m_Name
+      value: Hint1-Image
+      objectReference: {fileID: 0}
     - target: {fileID: 1616519612020360907, guid: 0ce4357f64d9f72488f9c22889282ba3, type: 3}
       propertyPath: itemGetONImage
       value: 
@@ -4860,6 +4875,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Canvas
       objectReference: {fileID: 0}
+    - target: {fileID: 4847329680915613098, guid: 0ce4357f64d9f72488f9c22889282ba3, type: 3}
+      propertyPath: m_Name
+      value: Hint3Image
+      objectReference: {fileID: 0}
     - target: {fileID: 5177600019793709895, guid: 0ce4357f64d9f72488f9c22889282ba3, type: 3}
       propertyPath: K_player
       value: 
@@ -4871,6 +4890,26 @@ PrefabInstance:
     - target: {fileID: 5339822364038826597, guid: 0ce4357f64d9f72488f9c22889282ba3, type: 3}
       propertyPath: m_AnchorMax.y
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5481854459250535885, guid: 0ce4357f64d9f72488f9c22889282ba3, type: 3}
+      propertyPath: m_Name
+      value: Text2
+      objectReference: {fileID: 0}
+    - target: {fileID: 6991698098987616875, guid: 0ce4357f64d9f72488f9c22889282ba3, type: 3}
+      propertyPath: m_Name
+      value: Text3
+      objectReference: {fileID: 0}
+    - target: {fileID: 7465724374696719124, guid: 0ce4357f64d9f72488f9c22889282ba3, type: 3}
+      propertyPath: itemGetUI1
+      value: 
+      objectReference: {fileID: 198647156}
+    - target: {fileID: 8271285531985843952, guid: 0ce4357f64d9f72488f9c22889282ba3, type: 3}
+      propertyPath: m_Name
+      value: Text1
+      objectReference: {fileID: 0}
+    - target: {fileID: 9034462222616262015, guid: 0ce4357f64d9f72488f9c22889282ba3, type: 3}
+      propertyPath: m_Name
+      value: Hint2Image
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
