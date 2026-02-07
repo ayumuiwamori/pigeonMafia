@@ -10,6 +10,7 @@ public class PlayerMove : MonoBehaviour
     public bool isGame;
     private Rigidbody2D rb;
     public GameObject reObj;
+    public GameObject bustedObj;
     private Text reTxt;
     private SpriteRenderer PlayerSp;
     [SerializeField]
@@ -35,13 +36,14 @@ public class PlayerMove : MonoBehaviour
         spd = 0.005f;
         isGame = true;
         rb = GetComponent<Rigidbody2D>();
-        reTxt = reObj.GetComponent<Text>();
         PlayerSp = GetComponent<SpriteRenderer>();
         lightRot = searchLight.transform.localEulerAngles;
         lightPos = searchLight.transform.localPosition;
         lightImg = myLight.GetComponent<Light2D>();
         walk = 0;
         spIndex = 0;
+        reObj.SetActive(false);
+        bustedObj.SetActive(false);
     }
 
     // Update is called once per frame
@@ -73,7 +75,8 @@ public class PlayerMove : MonoBehaviour
         }
         else
         {
-            reTxt.text = "É{ÉXÇÇ¬Ç©Ç‹Ç¶ÇΩÅB";
+            reObj.SetActive(true);
+            bustedObj.SetActive(true);
         }
     }
 
