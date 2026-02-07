@@ -27,9 +27,6 @@ public class Typing : MonoBehaviour
         typeId = new int[] {
             0, 1, 2, 3
         };
-        typeList = new char[] {
-            'Å™', 'Å´', 'Å©', 'Å®'
-        };
         typeIdArr = new int[6];
         wordTxt = wordObj.GetComponent<Text>();
         timeTxt = timeObj.GetComponent<Text>();
@@ -92,7 +89,7 @@ public class Typing : MonoBehaviour
                     scoreTime = 0f;
                 }
                 time += Time.deltaTime;
-                timeTxt.text = "écÇËéûä‘ÅF" + (timeLimit - time).ToString("f1") + "ïb";
+                timeTxt.text = "ÔøΩcÔøΩËéûÔøΩ‘ÅF" + (timeLimit - time).ToString("f1") + "ÔøΩb";
                 if (time >= timeLimit)
                 {
                     gameState = 3;
@@ -127,7 +124,6 @@ public class Typing : MonoBehaviour
         gameIndex++;
         score += 1f;
         currentWord = currentWord.Remove(0, 2);
-        Debug.Log("ÉXÉRÉAÇÕ" + score);
         if (gameIndex >= typeIdArr.Length)
         {
             CreateWord();
@@ -140,9 +136,7 @@ public class Typing : MonoBehaviour
         for (int i = 0; i < typeIdArr.Length; i++)
         {
             Idindex = Random.Range(0, typeId.Length);
-            currentWord += typeList[Idindex] + "Å@";
             typeIdArr[i] = typeId[Idindex];
-            Debug.Log(i + "ÇÃtypeIdArrÇÕ" + typeIdArr[i]);
         }
 
     }
