@@ -1,6 +1,8 @@
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using System.Collections;
+using DG.Tweening;
+using UnityEngine.UI;
 
 enum BattleState
 {
@@ -14,25 +16,42 @@ enum BattleState
 [RequireComponent(typeof(Collider2D))]
 public class K_Enemy01 : MonoBehaviour
 {
-    [Header("遷移シーン")]
-    [SerializeField] string nextSceneName = "Level1Scene";
+    [Header("敵データ")]
+    [SerializeField] EnemyBattleData enemyData;
 
-    [Header("演出UI")]
+    /*[Header("遷移シーン")]
+    [SerializeField] string nextSceneName = "Level1Scene";*/
+
+    /*[Header("演出UI")]
     [SerializeField] GameObject battleCutInUI; // 敵画像など
     [SerializeField] K_BattleCutInAnimation cutInAnim;
 
     [SerializeField] K_BattleRedFlash redFlash;
 
+    [SerializeField] UIVisibliController uiController;*/
+
+    [Header("演出UI")]
+    [SerializeField] GameObject battleCutInUI;
+    [SerializeField] K_BattleCutInAnimation cutInAnim;
+    [SerializeField] K_BattleRedFlash redFlash;
+    [SerializeField] UIVisibliController uiController;
+    [SerializeField] ItemGetMessageUI messageUI;
+
+
     bool isPlayerInRange = false;
     //bool isTransitioning = false;
 
-    [SerializeField] ItemGetMessageUI messageUI;
-    [SerializeField, TextArea]
-    string enemyMessage = "くそったれの侵入者、戦う覚悟はできているのか！！";
+    /*[SerializeField] ItemGetMessageUI messageUI;
+    [SerializeField] GameObject enemyImageUI;*/
+
+    /*[SerializeField, TextArea]
+    string enemyMessage = "くそったれの侵入者、戦う覚悟はできているのか！！";*/
 
     BattleState state = BattleState.None;
 
     PlayerController player;
+
+    GameObject spawnedEnemyImage;
 
     void Awake()
     {
@@ -112,8 +131,40 @@ public class K_Enemy01 : MonoBehaviour
         // セリフ表示
         state = BattleState.Talking;
 
-        messageUI.ShowMessage(enemyMessage, () =>
+        uiController.HideGameplayUI(); // UIを隠す
+
+        // 敵画像を表示
+        /*if (enemyImageUI != null)
+            enemyImageUI.SetActive(true);*/
+
+        // 敵画像生成
+        if (enemyData.enemyImagePrefab != null)
         {
+            spawnedEnemyImage = Instantiate(
+            enemyData.enemyImagePrefab,
+            messageUI.transform.parent,
+            false
+            );
+
+            var rect = spawnedEnemyImage.GetComponent<RectTransform>();
+            rect.anchoredPosition = Vector2.zero;
+            rect.localScale = Vector3.one;
+        }
+
+        /*messageUI.ShowMessage(enemyMessage, () =>
+        {
+            // メッセージ終了 → 敵画像を消す
+            if (enemyImageUI != null)
+                enemyImageUI.SetActive(false);
+
+            StartCoroutine(LoadBattleScene());
+        });*/
+
+        messageUI.ShowMessage(enemyData.battleMessage, () =>
+        {
+            if (spawnedEnemyImage != null)
+                Destroy(spawnedEnemyImage);
+
             StartCoroutine(LoadBattleScene());
         });
 
@@ -135,7 +186,8 @@ public class K_Enemy01 : MonoBehaviour
             player.SetControlLock(true);
 
         Time.timeScale = 1f;
-        SceneManager.LoadScene(nextSceneName);
+        //SceneManager.LoadScene(nextSceneName);
+        SceneManager.LoadScene(enemyData.battleSceneName);
         yield break;
     }
 }

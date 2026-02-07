@@ -83,7 +83,7 @@ public class ItemGetMessageUI : MonoBehaviour
 
         for (int i = 0; i < message.Length; i++)
         {
-            // ★ 表示中に E → 全文表示
+            // 表示中に E → 全文表示
             if (Input.GetKeyDown(KeyCode.E))
             {
                 messageText.text = message;
