@@ -9,8 +9,8 @@ public class Theme : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        themes = new string[4] { "‹_,‰€,¸,É,‚Ì,à,‚Ì,º", "”,s,–³,í,‚Ì,‹¿,‚«,‚ ,‚è", "›O,—…,‘o,÷,‚Ì,‰Ô,‚Ì,F", "·,Ò,•K,Š,‚Ì,—,‚ğ,‚ ,‚ç,‚Í,‚·" };
-        nameStr = "•½‰Æ•¨Œê";
+        themes = new string[4] { "", "", "", "" };
+        nameStr = "";
         index = 0;
 
     }
