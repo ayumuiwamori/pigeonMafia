@@ -10,8 +10,8 @@ public class TypingL1 : MonoBehaviour
     private float enemyVal;
     public GameObject TimerObj;
     private Text timerTxt;
-    public GameObject JudgeObj;
-    private SpriteRenderer judgeTxt;
+    public GameObject VicObj;
+    public GameObject LoseObj;
     public GameObject ScoreObj;
     private Text scoreTxt;
     public GameObject PlayerObj;
@@ -31,7 +31,6 @@ public class TypingL1 : MonoBehaviour
         judgeTxt = JudgeObj.GetComponent<SpriteRenderer>();
         scoreTxt = ScoreObj.GetComponent<Text>();
         gameState = 0;
-
     }
 
     // Update is called once per frame
@@ -42,7 +41,7 @@ public class TypingL1 : MonoBehaviour
             case 0:
                 Init();
                 break;
-            case 1:
+            case 2:
                 if (Input.GetKeyDown(KeyCode.Space) && timer > 0)
                 {
                     mp += 1;
@@ -73,14 +72,14 @@ public class TypingL1 : MonoBehaviour
                 }
                 break;
             case 2:
-                judgeTxt.sprite = Victory;
+                VicObj.SetActive(true);
                 if (Input.GetKeyDown(KeyCode.E))
                 {
                     //ScreenManager.LoadScene("");
                 }
                 break;
             case 3:
-                judgeTxt.sprite = TayAgain;
+                LoseObj.SetActive(true);
                 if (Input.GetKeyDown(KeyCode.E))
                 {
                     gameState = 0;
@@ -98,5 +97,7 @@ public class TypingL1 : MonoBehaviour
         timer = 10.0f;
         gameState = 1;
         mp = 0;
+        VicObj.SetActive(false);
+        LoseObj.SetActive(false);
     }
 }

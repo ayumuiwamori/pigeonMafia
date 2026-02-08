@@ -20,6 +20,8 @@ public class TypingL2 : MonoBehaviour
     public GameObject timeObj;
     private Text timeTxt;
     public GameObject resultObj;
+    public GameObject vicObj;
+    public GameObject loseObj;
     private SpriteRenderer resultSp;
 
     [SerializeField]
@@ -144,10 +146,10 @@ public class TypingL2 : MonoBehaviour
                 }
                 break;
             case 2:
-                resultSp.sprite = Great;
+                vicObj.SetActive(true);
                 break;
             case 3:
-                resultSp.sprite = Miss;
+                loseObj.SetActive(true);
                 if (Input.GetKeyDown(KeyCode.Space))
                 {
                     gameState = 0;
@@ -172,6 +174,8 @@ public class TypingL2 : MonoBehaviour
         score = 0f;
         scoreTime = 0f;
         time = 0f;
+        vicObj.SetActive(false);
+        loseObj.SetActive(false);
     }
 
     private void ScoreUpdate()
