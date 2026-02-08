@@ -9,8 +9,8 @@ public class L1Theme : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        themes = new string[4] { "", "", "", "" };
-        nameStr = new string[2] { ""};
+        themes = new string[3] { "く,そ,っ,た,れ,の,侵,入,者,、,戦,う,覚,悟,は,で,き,て,い,る,の,か,！,！" };
+        nameStr = new string[2] { "",""};
         index = 0;
 
     }
@@ -20,7 +20,7 @@ public class L1Theme : MonoBehaviour
     {
         if (Input.GetKeyDown(KeyCode.E))
         {
-            GetComponent<Talking>().Talk(themes[index], nameStr);
+            GetComponent<Talking>().Talk(themes[index], nameStr[]);
             index++;
             if (index >= themes.Length)
             {
