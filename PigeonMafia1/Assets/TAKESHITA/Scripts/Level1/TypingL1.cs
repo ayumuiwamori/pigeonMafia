@@ -40,7 +40,7 @@ public class TypingL1 : MonoBehaviour
             case 0:
                 Init();
                 break;
-            case 2:
+            case 1:
                 if (Input.GetKeyDown(KeyCode.Space) && timer > 0)
                 {
                     mp += 1;
