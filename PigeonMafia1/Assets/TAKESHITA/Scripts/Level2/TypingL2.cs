@@ -9,8 +9,6 @@ public class TypingL2 : MonoBehaviour
     private int[] typeIdArr;
     public GameObject wordObj;
     private SpriteRenderer wordSp;
-    //private Text wordTxt;
-    private string currentWord;
     private int Idindex;
     private int gameState;
     private int gameIndex;
@@ -42,9 +40,6 @@ public class TypingL2 : MonoBehaviour
     {
         typeId = new int[] {
             0, 1, 2, 3
-        };
-        typeList = new char[] {
-            '↑', '↓', '←', '→'
         };
         typeIdArr = new int[6];
         wordSp = wordObj.GetComponent<SpriteRenderer>();
@@ -184,7 +179,6 @@ public class TypingL2 : MonoBehaviour
         gameIndex++;
         score += 1f;
         currentWord = currentWord.Remove(0, 2);
-        Debug.Log("スコアは" + score);
         if (gameIndex >= typeIdArr.Length)
         {
             CreateWord();
@@ -197,9 +191,7 @@ public class TypingL2 : MonoBehaviour
         for (int i = 0; i < typeIdArr.Length; i++)
         {
             Idindex = Random.Range(0, typeId.Length);
-            currentWord += typeList[Idindex] + "　";
             typeIdArr[i] = typeId[Idindex];
-            Debug.Log(i + "のtypeIdArrは" + typeIdArr[i]);
         }
 
     }
