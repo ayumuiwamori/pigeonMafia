@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.UI;
+using UnityEngine.SceneManagement;
 
 public class Shotting : MonoBehaviour
 {
@@ -43,6 +44,8 @@ public class Shotting : MonoBehaviour
         CHSp.sprite = nSp;
         spVal = 0;
         Init();
+        InObj.SetActive(false);
+        OutObj.SetActive(false);
     }
 
     // Update is called once per frame
@@ -121,7 +124,7 @@ public class Shotting : MonoBehaviour
                     RerultTxt.text = "You Lose";
                     break;
                 case 2:
-                    RerultTxt.text = "You Win!";
+                    SceneManager.LoadScene("BossBusted");
                     break;
                 default:
                     break;

@@ -1,16 +1,16 @@
 using UnityEngine;
 
-public class Theme : MonoBehaviour
+public class L1BeforTheme : MonoBehaviour
 {
     private string[] themes;
-    private string nameStr;
+    private string[] nameStr;
     private int index;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         themes = new string[4] { "", "", "", "" };
-        nameStr = "";
+        nameStr = new string[2] { ""};
         index = 0;
 
     }
