@@ -182,7 +182,6 @@ public class TypingL2 : MonoBehaviour
     {
         gameIndex++;
         score += 1f;
-        currentWord = currentWord.Remove(0, 2);
         if (gameIndex >= typeIdArr.Length)
         {
             CreateWord();

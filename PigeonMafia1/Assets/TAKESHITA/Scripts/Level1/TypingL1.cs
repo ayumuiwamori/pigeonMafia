@@ -28,7 +28,6 @@ public class TypingL1 : MonoBehaviour
     {
         enemyVal = 0.15f;
         timerTxt = TimerObj.GetComponent<Text>();
-        judgeTxt = JudgeObj.GetComponent<SpriteRenderer>();
         scoreTxt = ScoreObj.GetComponent<Text>();
         gameState = 0;
     }
@@ -73,10 +72,6 @@ public class TypingL1 : MonoBehaviour
                 break;
             case 2:
                 VicObj.SetActive(true);
-                if (Input.GetKeyDown(KeyCode.E))
-                {
-                    //ScreenManager.LoadScene("");
-                }
                 break;
             case 3:
                 LoseObj.SetActive(true);
