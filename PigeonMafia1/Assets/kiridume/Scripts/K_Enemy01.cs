@@ -37,6 +37,10 @@ public class K_Enemy01 : MonoBehaviour
     [SerializeField] UIVisibliController uiController;
     [SerializeField] ItemGetMessageUI messageUI;
 
+    [Header("接触時UI")]
+    [SerializeField] GameObject undiscoveredUI;
+    [SerializeField] GameObject discoveryUI;
+    [SerializeField] GameObject getTextCanvas;
 
     bool isPlayerInRange = false;
     //bool isTransitioning = false;
@@ -52,6 +56,18 @@ public class K_Enemy01 : MonoBehaviour
     PlayerController player;
 
     GameObject spawnedEnemyImage;
+
+    void Start()
+    {
+        if (undiscoveredUI != null)
+            undiscoveredUI.SetActive(true);
+
+        if (discoveryUI != null)
+            discoveryUI.SetActive(false);
+
+        if (getTextCanvas != null)
+            getTextCanvas.SetActive(false);
+    }
 
     void Awake()
     {
@@ -76,6 +92,8 @@ public class K_Enemy01 : MonoBehaviour
 
         isPlayerInRange = true;
         player = collision.GetComponent<PlayerController>();
+
+        ShowDiscovery();
     }
 
     private void OnTriggerExit2D(Collider2D collision)
@@ -83,6 +101,8 @@ public class K_Enemy01 : MonoBehaviour
         if (!collision.CompareTag("Player")) return;
 
         isPlayerInRange = false;
+
+        HideDiscovery();
     }
 
     IEnumerator StartBattleCoroutine()
@@ -142,13 +162,17 @@ public class K_Enemy01 : MonoBehaviour
         {
             spawnedEnemyImage = Instantiate(
             enemyData.enemyImagePrefab,
-            messageUI.transform.parent,
-            false
+            messageUI.transform
             );
 
-            var rect = spawnedEnemyImage.GetComponent<RectTransform>();
-            rect.anchoredPosition = Vector2.zero;
-            rect.localScale = Vector3.one;
+            // TextBackGroundより後ろにする
+            spawnedEnemyImage.transform.SetAsFirstSibling();
+
+            RectTransform rect = spawnedEnemyImage.GetComponent<RectTransform>();
+            // 位置（X, Y）
+            rect.anchoredPosition = new Vector2(900f, -570f); // ← 好きな値に
+            // スケール
+            rect.localScale = new Vector3(5.5f, 9f, 1f);
         }
 
         /*messageUI.ShowMessage(enemyMessage, () =>
@@ -189,5 +213,29 @@ public class K_Enemy01 : MonoBehaviour
         //SceneManager.LoadScene(nextSceneName);
         SceneManager.LoadScene(enemyData.battleSceneName);
         yield break;
+    }
+
+    void ShowDiscovery()
+    {
+        if (undiscoveredUI != null)
+            undiscoveredUI.SetActive(false);
+
+        if (discoveryUI != null)
+            discoveryUI.SetActive(true);
+
+        if (getTextCanvas != null)
+            getTextCanvas.SetActive(true);
+    }
+
+    void HideDiscovery()
+    {
+        if (undiscoveredUI != null)
+            undiscoveredUI.SetActive(true);
+
+        if (discoveryUI != null)
+            discoveryUI.SetActive(false);
+
+        if (getTextCanvas != null)
+            getTextCanvas.SetActive(false);
     }
 }
