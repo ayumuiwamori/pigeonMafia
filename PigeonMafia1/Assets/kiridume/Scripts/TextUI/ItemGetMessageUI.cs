@@ -21,12 +21,25 @@ public class ItemGetMessageUI : MonoBehaviour
     bool waitForKeyRelease = false;
 
     System.Action onFinishCallback;
+    CanvasGroup nextIconCanvas;
+
+    [Header("サウンド")]
+    public AudioClip typeSE;   // 文字送りSE
+    AudioSource audioSource;
 
     void Start()
     {
         background.SetActive(false);
+
+        audioSource = GetComponent<AudioSource>();
+
         if (nextIcon != null)
+        {
             nextIcon.SetActive(false);
+            nextIconCanvas = nextIcon.GetComponent<CanvasGroup>();
+            if (nextIconCanvas == null)
+                nextIconCanvas = nextIcon.AddComponent<CanvasGroup>();
+        }
     }
 
     public void ShowMessage(string message, System.Action onFinished)
@@ -56,22 +69,6 @@ public class ItemGetMessageUI : MonoBehaviour
 
     IEnumerator TypeMessage(string message)
     {
-        /*// 1文字ずつ表示
-        foreach (char c in message)
-        {
-            messageText.text += c;
-            yield return new WaitForSeconds(charInterval);
-        }
-
-        // 全表示後、入力待ち
-        isWaitingInput = true;
-
-        // Eキーが押されるまで待つ
-        yield return new WaitUntil(() => Input.GetKeyDown(KeyCode.E));
-
-        background.SetActive(false);
-        isWaitingInput = false;*/
-
         // Eキーを一度離すまで待つ
         while (waitForKeyRelease)
         {
@@ -81,19 +78,38 @@ public class ItemGetMessageUI : MonoBehaviour
             yield return null;
         }
 
+        messageText.text = "";
+        isTyping = true;
+
+        bool skip = false;
+
         for (int i = 0; i < message.Length; i++)
         {
             // 表示中に E → 全文表示
-            if (Input.GetKeyDown(KeyCode.E))
+            if (Input.GetKey(KeyCode.E))
             {
-                messageText.text = message;
+                skip = true;
                 break;
             }
 
             messageText.text += message[i];
+
+            // 文字送りSE
+            if (typeSE != null && audioSource != null)
+            {
+                audioSource.PlayOneShot(typeSE);
+            }
+
             yield return new WaitForSecondsRealtime(charInterval);
         }
 
+        // スキップされた場合は全文をセット
+        if (skip)
+        {
+            messageText.text = message;
+        }
+
+        // 表示完了
         isTyping = false;
         isWaitingInput = true;
 
@@ -102,7 +118,10 @@ public class ItemGetMessageUI : MonoBehaviour
             blinkCoroutine = StartCoroutine(BlinkNextIcon());
 
         // 入力待ち
-        yield return new WaitUntil(() => Input.GetKeyDown(KeyCode.E));
+        while (!Input.GetKeyDown(KeyCode.E))
+        {
+            yield return null;
+        }
 
         Close();
     }
@@ -115,10 +134,28 @@ public class ItemGetMessageUI : MonoBehaviour
 
     IEnumerator BlinkNextIcon()
     {
+        nextIcon.SetActive(true);
+        nextIconCanvas.alpha = 0f;
+
+        float t = 0f;
+        bool fadeIn = true;
+
         while (true)
         {
-            nextIcon.SetActive(!nextIcon.activeSelf);
-            yield return new WaitForSecondsRealtime(blinkInterval);
+            t += Time.unscaledDeltaTime / blinkInterval;
+
+            if (fadeIn)
+                nextIconCanvas.alpha = Mathf.Lerp(0f, 1f, t);
+            else
+                nextIconCanvas.alpha = Mathf.Lerp(1f, 0f, t);
+
+            if (t >= 1f)
+            {
+                t = 0f;
+                fadeIn = !fadeIn; // フェード方向切り替え
+            }
+
+            yield return null;
         }
     }
 
@@ -128,7 +165,12 @@ public class ItemGetMessageUI : MonoBehaviour
             StopCoroutine(blinkCoroutine);
 
         background.SetActive(false);
-        nextIcon.SetActive(false);
+
+        if (nextIcon != null)
+        {
+            nextIconCanvas.alpha = 0f;
+            nextIcon.SetActive(false);
+        }
 
         isWaitingInput = false;
 

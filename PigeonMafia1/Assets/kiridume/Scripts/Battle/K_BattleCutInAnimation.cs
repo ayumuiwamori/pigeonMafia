@@ -21,12 +21,14 @@ public class TapeSetting
 
 public class K_BattleCutInAnimation : MonoBehaviour
 {
+    public GameObject PlayerText;
     [Header("テープ設定")]
     [SerializeField] TapeSetting[] tapes;
 
     public void Play(Action onComplete)
     {
         gameObject.SetActive(true); // 念のため表示
+        PlayerText.SetActive(false);
 
         Sequence seq = DOTween.Sequence();
 

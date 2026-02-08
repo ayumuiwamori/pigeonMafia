@@ -6,27 +6,48 @@ public class CompassController : MonoBehaviour
 {
     void Start()
     {
-        
+
     }
 
     public Transform K_player;   // プレイヤー
-    public Transform K_target;   // 目的地（ターゲット）
+    public Transform[] K_targets;             // 複数の目的地
     public RectTransform K_arrow;
     public Text K_distanceText;
 
     void Update()
     {
-        // プレイヤー → ターゲット へのベクトル
-        Vector2 direction = K_target.position - K_player.position;
+        if (K_targets == null || K_targets.Length == 0) return;
 
-        // 回転角を求める（Z軸回り）
+        // 一番近いターゲットを探す
+        Transform nearestTarget = null;
+        float nearestDistance = float.MaxValue;
+
+        foreach (Transform target in K_targets)
+        {
+            if (target == null) continue; // ← 超重要
+
+            float distance = Vector2.Distance(K_player.position, target.position);
+
+            if (distance < nearestDistance)
+            {
+                nearestDistance = distance;
+                nearestTarget = target;
+            }
+        }
+
+        if (nearestTarget == null) return;
+
+        // プレイヤー → 最寄りターゲット
+        Vector2 direction = nearestTarget.position - K_player.position;
+
+        // 回転角
         float angle = Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg;
 
-        // コンパス（矢印）の回転を更新
-        K_arrow.localRotation = Quaternion.Euler(0, 0, angle + -90f);
-        // ┗ Spriteによっては -90f を 0f や +90f に調整
+        // 矢印を回転
+        K_arrow.localRotation = Quaternion.Euler(0, 0, angle - 90f);
 
-        float distance = Vector2.Distance(K_player.position, K_target.position);
-        K_distanceText.text = distance.ToString("F1") + " m";
+        // 距離表示
+        K_distanceText.text = nearestDistance.ToString("F1") + " m";
+
     }
 }
