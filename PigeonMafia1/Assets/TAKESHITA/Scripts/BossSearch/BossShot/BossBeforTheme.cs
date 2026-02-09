@@ -27,7 +27,7 @@ public class BossBeforTheme : MonoBehaviour
             }
             else
             {
-                SceneManager.LoadScene("Level1Scene");
+                SceneManager.LoadScene("BossShotScene");
             }
         }
     }

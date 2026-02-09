@@ -27,7 +27,7 @@ public class L2BeforTheme : MonoBehaviour
             }
             else
             {
-                SceneManager.LoadScene("Level1Scene");
+                SceneManager.LoadScene("Level2Scene");
             }
         }
     }
