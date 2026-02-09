@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class L1BeforTheme : MonoBehaviour
 {
@@ -20,11 +21,14 @@ public class L1BeforTheme : MonoBehaviour
     {
         if (Input.GetKeyDown(KeyCode.E))
         {
-            GetComponent<Talking>().Talk(themes, nameStr);
             index++;
-            if (index >= themes.Length)
+            if (index < 1)
             {
-                index = 0;
+                GetComponent<Talking>().Talk(themes, nameStr);
+            }
+            else
+            {
+                SceneManager.LoadScene("Level1Scene");
             }
         }
     }

@@ -20,11 +20,14 @@ public class BossBeforTheme : MonoBehaviour
     {
         if (Input.GetKeyDown(KeyCode.E))
         {
-            GetComponent<Talking>().Talk(themes[index], nameStr);
             index++;
-            if (index >= themes.Length)
+            if (index < themes.Length)
             {
-                index = 0;
+                GetComponent<Talking>().Talk(themes[index], nameStr);
+            }
+            else
+            {
+                SceneManager.LoadScene("Level1Scene");
             }
         }
     }
