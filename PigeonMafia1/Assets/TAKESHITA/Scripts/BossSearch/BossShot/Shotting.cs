@@ -85,8 +85,8 @@ public class Shotting : MonoBehaviour
             }
             Debug.Log(isHit);
 
-            HitTxt.text = "����������" + hitCou.ToString();
-            BulletTxt.text = "�c��e��" + bulletCou.ToString();
+            HitTxt.text = hitCou.ToString();
+            BulletTxt.text = bulletCou - hitCou.ToString();
             if (bulletCou <= 0)
             {
                 isWin = 1;

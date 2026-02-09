@@ -1,0 +1,9 @@
+BossShotScene
+当たった数(Canvas/hitオブジェクト)をhit_0オブジェクトの左隣に
+ミス数(Canvas/bulletオブジェクト)をmiss_0オブジェクトの左隣に
+
+BossSearchScene
+LV3_0オブジェクトを学校のPC基準で右上に起き、適当なサイズにしておく
+
+Talk
+セリフ表示スクリプトは完成しているので、画面のレイアウトをお願いします。
