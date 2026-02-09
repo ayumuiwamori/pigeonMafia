@@ -65,7 +65,7 @@ public class Shotting : MonoBehaviour
             }
             if (sp)
             {
-                if(isMiss)
+                if (isMiss)
                 {
                     CHSp.sprite = mSp;
                 }
@@ -86,7 +86,7 @@ public class Shotting : MonoBehaviour
             Debug.Log(isHit);
 
             HitTxt.text = hitCou.ToString();
-            BulletTxt.text = bulletCou - hitCou.ToString();
+            //BulletTxt.text = bulletCou - hitCou.ToString();
             if (bulletCou <= 0)
             {
                 isWin = 1;

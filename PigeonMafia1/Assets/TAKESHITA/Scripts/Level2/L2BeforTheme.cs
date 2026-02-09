@@ -10,7 +10,7 @@ public class L2BeforTheme : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        themes = new string[2] {"F,i,-,o,は,本,当,に,役,立,た,ず,だ,な,。,僕,が,試,し,て,や,ろ,う,。", "言,葉,で,解,決,で,き,る,こ,と,を,、,ど,う,し,て,わ,ざ,わ,ざ,手,を,出,す,必,要,が,あ,る,？"};
+        themes = new string[2] { "F,i,-,o,は,本,当,に,役,立,た,ず,だ,な,。,僕,が,試,し,て,や,ろ,う,。", "言,葉,で,解,決,で,き,る,こ,と,を,、,ど,う,し,て,わ,ざ,わ,ざ,手,を,出,す,必,要,が,あ,る,？" };
         nameStr = "Tamako";
         index = 0;
     }
@@ -27,7 +27,7 @@ public class L2BeforTheme : MonoBehaviour
             }
             else
             {
-                SceneManager.LoadScene("Level2Scene");
+                //SceneManager.LoadScene("Level2Scene");
             }
         }
     }

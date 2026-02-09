@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.UI;
 
 public class BatteryController : MonoBehaviour
 {
@@ -11,6 +12,8 @@ public class BatteryController : MonoBehaviour
     public GameObject discoveryUI;
     [Header("Playerë§UI")]
     public GameObject getTextCanvas; // PlayerÇÃì™è„UI
+    [SerializeField] Text getText;   // Canvasì‡ÇÃText
+    [SerializeField] private string TextString = "Ç»Ç…Ç©óéÇøÇƒÇ¢ÇÈ";
 
     void Start()
     {
@@ -52,6 +55,9 @@ public class BatteryController : MonoBehaviour
         {
             K_PlayerOnTrigger = true;
             player = collision.GetComponent<PlayerController>();
+
+            if (getText != null)
+                getText.text = TextString;
         }
 
         ShowDiscovery();

@@ -25,6 +25,9 @@ public class K_BattleCutInAnimation : MonoBehaviour
     [Header("テープ設定")]
     [SerializeField] TapeSetting[] tapes;
 
+    [Header("敵画像（子オブジェクト）")]
+    [SerializeField] K_BattleCutInEnemyImage[] enemyImages;
+
     public void Play(Action onComplete)
     {
         gameObject.SetActive(true); // 念のため表示
@@ -65,5 +68,16 @@ public class K_BattleCutInAnimation : MonoBehaviour
 
             onComplete?.Invoke();
         });
+    }
+
+    public void SetEnemyImage(string enemyId)
+    {
+        foreach (var img in enemyImages)
+        {
+            if (img == null) continue;
+
+            bool isTarget = img.enemyId == enemyId;
+            img.gameObject.SetActive(isTarget);
+        }
     }
 }

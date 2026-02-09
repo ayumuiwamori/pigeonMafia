@@ -12,7 +12,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 25d5db405e774ab4b8700fcfeb16316e, type: 3}
   m_Name: Enemy2
   m_EditorClassIdentifier: Assembly-CSharp::EnemyBattleData
-  enemyName: 
-  battleMessage: 
-  enemyImagePrefab: {fileID: 0}
-  battleSceneName: Level2Scene
+  enemyName: Enemy2
+  battleMessage: "\u8A00\u8449\u3067\u89E3\u6C7A\u3067\u304D\u308B\u3053\u3068\u3092\u3001\u3069\u3046\u3057\u3066\u308F\u3056\u308F\u3056\u624B\u3092\u51FA\u3059\u5FC5\u8981\u304C\u3042\u308B\uFF1F"
+  enemyImagePrefab: {fileID: 5677355692195537508, guid: 1af4914209f24d440a00609a5452afbf, type: 3}
+  imageAnchoredPosition: {x: 900, y: -500}
+  imageScale: {x: 7.5, y: 10, z: 1}
+  cutInEnemyId: Enemy2
+  battleSceneName: K_Sanple

@@ -135,6 +135,11 @@ public class K_Enemy01 : MonoBehaviour
 
         bool animationFinished = false;
 
+        if (cutInAnim != null)
+        {
+            cutInAnim.SetEnemyImage(enemyData.cutInEnemyId);
+        }
+
         // カットイン再生
         cutInAnim.Play(() =>
         {
@@ -169,10 +174,8 @@ public class K_Enemy01 : MonoBehaviour
             spawnedEnemyImage.transform.SetAsFirstSibling();
 
             RectTransform rect = spawnedEnemyImage.GetComponent<RectTransform>();
-            // 位置（X, Y）
-            rect.anchoredPosition = new Vector2(900f, -570f); // ← 好きな値に
-            // スケール
-            rect.localScale = new Vector3(5.5f, 9f, 1f);
+            rect.anchoredPosition = enemyData.imageAnchoredPosition;
+            rect.localScale = enemyData.imageScale;
         }
 
         /*messageUI.ShowMessage(enemyMessage, () =>

@@ -31,7 +31,7 @@ public class K_BattleRedFlash : MonoBehaviour
         flashTween = redImage
             .DOFade(maxAlpha, flashDuration)
             .SetLoops(-1, LoopType.Yoyo)
-            .SetUpdate(true); // Åö Time.timeScale = 0 Ç≈Ç‡ìÆÇ≠
+            .SetUpdate(true); // Time.timeScale = 0 Ç≈Ç‡ìÆÇ≠
     }
 
     public void Stop()
