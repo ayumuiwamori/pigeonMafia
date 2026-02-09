@@ -44,8 +44,6 @@ public class Shotting : MonoBehaviour
         CHSp.sprite = nSp;
         spVal = 0;
         Init();
-        InObj.SetActive(false);
-        OutObj.SetActive(false);
     }
 
     // Update is called once per frame
@@ -87,8 +85,8 @@ public class Shotting : MonoBehaviour
             }
             Debug.Log(isHit);
 
-            HitTxt.text = "“–‚½‚Á‚½”" + hitCou.ToString();
-            BulletTxt.text = "c‚è’e”" + bulletCou.ToString();
+            HitTxt.text = "ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½" + hitCou.ToString();
+            BulletTxt.text = "ï¿½cï¿½ï¿½eï¿½ï¿½" + bulletCou.ToString();
             if (bulletCou <= 0)
             {
                 isWin = 1;
