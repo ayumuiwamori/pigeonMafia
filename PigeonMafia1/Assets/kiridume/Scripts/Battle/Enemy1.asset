@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Enemy1
   m_EditorClassIdentifier: Assembly-CSharp::EnemyBattleData
   enemyName: Enemy1
-  battleMessage: "\u304F\u305D\u3063\u305F\u308C\u306E\u4FB5\u5165\u8005\u3001\u6226\u3046\u899A\u609F\u306F\u3067\u304D\u3066\u3044\u308B\u306E\u304B\uFF01\uFF01"
+  battleMessage: "\u304F\u305D\u3063\u305F\u308C\u306E\u4FB5\u5165\u8005\u3081\u3001\u6226\u3046\u899A\u609F\u306F\u3067\u304D\u3066\u3044\u308B\u306E\u304B\uFF01\uFF01"
   enemyImagePrefab: {fileID: 6347994069157223597, guid: 8034d8ec26db0244eb97d5d6269d3e90, type: 3}
   imageAnchoredPosition: {x: 900, y: -570}
   imageScale: {x: 5.5, y: 9, z: 1}
