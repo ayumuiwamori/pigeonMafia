@@ -147,7 +147,7 @@ AudioSource:
   serializedVersion: 4
   OutputAudioMixerGroup: {fileID: 0}
   m_audioClip: {fileID: 0}
-  m_Resource: {fileID: 0}
+  m_Resource: {fileID: 8300000, guid: 355e2f5a4d4b90043a78dd25c8506add, type: 3}
   m_PlayOnAwake: 1
   m_Volume: 1
   m_Pitch: 1
@@ -818,8 +818,8 @@ Transform:
   m_GameObject: {fileID: 588680285}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -960, y: -540, z: 0}
-  m_LocalScale: {x: 0.5, y: 0.5, z: 0.5}
+  m_LocalPosition: {x: -960, y: -543, z: 0}
+  m_LocalScale: {x: 0.65, y: 0.7, z: 0.7}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 40182461}
@@ -950,7 +950,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: -290}
+  m_AnchoredPosition: {x: 0, y: -320}
   m_SizeDelta: {x: 160, y: 30}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &920977090
@@ -1433,14 +1433,20 @@ MonoBehaviour:
   characterImage: {fileID: 182227537}
   characterSprites:
   - {fileID: 5611326559276110462, guid: 778b0ea7b33f16a4d805eb678ffdb808, type: 3}
+  - {fileID: -7820006729645664261, guid: 6bf72fd03cf86a546aac92cea9953ddb, type: 3}
   - {fileID: 5611326559276110462, guid: 778b0ea7b33f16a4d805eb678ffdb808, type: 3}
+  - {fileID: 5611326559276110462, guid: 778b0ea7b33f16a4d805eb678ffdb808, type: 3}
+  - {fileID: 7199705072138568028, guid: e6fd9bc9f828ebe448f2f23f98b8a2b9, type: 3}
   dialogueBox: {fileID: 33858743}
   dialogueText: {fileID: 1012709203}
   sePlayer: {fileID: 25183657}
   clickSE: {fileID: 8300000, guid: 050c5e4916286124282d43ac24fdcdcd, type: 3}
   dialogues:
-  - 11111111111111111111111111111111111111111111111111
-  - 2222222222222222222222222222222222222222222222222222
+  - "\u304F\u305D\u2026\u8CA0\u3051\u305F\u306E\u304B\u2026\u304A\u524D\u3001\u9CE9\u3058\u3083\u306A\u3044\u306A\uFF1F\u4F55\u3092\u3057\u306B\u6765\u305F\uFF01"
+  - "\u3082\u3046\u62B5\u6297\u3059\u308B\u306A...\u77E5\u3063\u3066\u3044\u308B\u3053\u3068\u3092\u3059\u3079\u3066\u8A71\u305B\u3002"
+  - "Tamako\u306E\u5144\u8CB4\u306F\u304A\u524D\u3092\u8A31\u3055\u306A\u3044\u305E\u3002"
+  - "\u96FB\u6C17\u3067\u6BBA\u3055\u308C\u308B\u306E\u3092\u5F85\u3064\u3093\u3060\u306A...o#xx"
+  - "\u7372\u5F97\u30A2\u30A4\u30C6\u30E01"
 --- !u!4 &2089736077
 Transform:
   m_ObjectHideFlags: 0
