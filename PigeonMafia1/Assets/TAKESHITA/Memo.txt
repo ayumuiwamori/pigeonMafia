@@ -6,4 +6,23 @@ BossSearchScene
 LV3_0オブジェクトを学校のPC基準で右上に起き、適当なサイズにしておく
 
 Talk
-セリフ表示スクリプトは完成しているので、画面のレイアウトをお願いします。
+セリフ表示スクリプトは完成しているので、画面のレイアウトを
+なお戦闘シーンと会話シーンは別シーンにするつもりです
+
+Level1Scene
+TypingL1にTypingL1とSceneMen(画面アニメーション)がアタッチされています。
+
+Level2Scene
+TypingL2にTypingL2がアタッチされています。
+
+BossSearchScene
+PlayerにPlayerMove、BossにBossTransがアタッチされています。
+PlayerMoveはプレイヤー操作、BossTransは敵の動き
+
+BossShotScene
+normal_0にBossShot、PlayerにShottingがアタッチされています。
+BossShotはプレイヤーのマウス操作設定、Shottingはその他のプレイヤー関係と勝敗判定も
+
+Bossが動くスクリプトを作成し忘れました。ただBossSearchのBossTransの動きが速いだけなのでそのスクリプトをコピーして、float valの値(BossTransでは0.75f)をいじくればすぐできます。
+
+あとは俺のPCがバグってからのシーンなのでアタッチはできてません。
