@@ -30,6 +30,10 @@ public class K_Enemy01 : MonoBehaviour
     [SerializeField] GameObject undiscoveredUI;
     [SerializeField] GameObject discoveryUI;
     [SerializeField] GameObject getTextCanvas;
+    [SerializeField] Text text;
+    [Header("ï\é¶Ç∑ÇÈï∂èÕ")]
+    [TextArea]
+    [SerializeField] string displayMessage;
 
     bool isPlayerInRange = false;
 
@@ -81,6 +85,9 @@ public class K_Enemy01 : MonoBehaviour
     private void OnTriggerEnter2D(Collider2D collision)
     {
         if (!collision.CompareTag("Player")) return;
+
+        if (text != null)
+            text.text = displayMessage;
 
         isPlayerInRange = true;
         player = collision.GetComponent<PlayerController>();
@@ -185,7 +192,7 @@ public class K_Enemy01 : MonoBehaviour
                 Destroy(spawnedEnemyImage);
 
             StartCoroutine(LoadBattleScene());
-        });
+        }, true);
 
         // éûä‘çƒäJ
         Time.timeScale = 1f;

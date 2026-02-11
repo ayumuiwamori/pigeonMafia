@@ -12,6 +12,10 @@ public class Interect : MonoBehaviour
     public GameObject discoveryUI;
     [Header("Player側UI")]
     public GameObject getTextCanvas; // Playerの頭上UI
+    [SerializeField] Text text;
+    [Header("表示する文章")]
+    [TextArea]
+    [SerializeField] string displayMessage;
 
     [Header("ItemID（一意）")]
     [SerializeField] private string itemId;
@@ -109,6 +113,8 @@ public class Interect : MonoBehaviour
         {
             return;
         }
+        if (text != null)
+            text.text = displayMessage;
 
         lockonTarget = collision.gameObject;
         isPlayerInRange = true;

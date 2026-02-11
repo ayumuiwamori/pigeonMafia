@@ -46,7 +46,7 @@ public class ItemGetMessageUI : MonoBehaviour
         }
     }
 
-    public void ShowMessage(string message, System.Action onFinished)
+    public void ShowMessage(string message, System.Action onFinished, bool isEnemyMessage = false)
     {
         if (currentCoroutine != null)
         {
@@ -64,12 +64,11 @@ public class ItemGetMessageUI : MonoBehaviour
         messageText.text = "";
         nextIcon.SetActive(false);
 
-        // 敵メッセージ用BGM再生
-        if (bgmAudioSource != null && enemyMessageBGM != null)
+        // 敵メッセージのときだけBGM再生
+        if (isEnemyMessage && bgmAudioSource != null && enemyMessageBGM != null)
         {
-            bgmAudioSource.clip = enemyMessageBGM;
-            bgmAudioSource.loop = true;
-            bgmAudioSource.Play();
+            bgmAudioSource.loop = false;
+            bgmAudioSource.PlayOneShot(enemyMessageBGM);
         }
 
         isTyping = true;

@@ -46,6 +46,18 @@ public class PlayerController : MonoBehaviour
 
     bool isControlLocked = false;
 
+    [Header("バッテリー警告UI")]
+    [SerializeField] GameObject lowBatteryCanvas;
+    [SerializeField] Text lowBatteryText;
+    [SerializeField] float lowBatteryThreshold = 20f; // 何％以下で出すか
+    [SerializeField] float lowBatteryDisplayTime = 3f;
+    [SerializeField] string EmptyText = "バッテリーが切れた…";
+    [SerializeField] string LowText = "バッテリーが少なくなってきた";
+
+    private bool hasShownLowBatteryWarning = false;
+    private bool hasShownBatteryEmptyWarning = false;
+    private Coroutine lowBatteryCoroutine;
+
     Rigidbody2D rb;
     Vector2 moveInput;
 
@@ -64,6 +76,9 @@ public class PlayerController : MonoBehaviour
         {
             K_currentBattery = K_maxBattery;
         }
+
+        if (lowBatteryCanvas != null)
+            lowBatteryCanvas.SetActive(false);
 
         rb = GetComponent<Rigidbody2D>();
         K_Walk = GetComponent<Animator>();
@@ -126,6 +141,7 @@ public class PlayerController : MonoBehaviour
             ShowOwnedItems();
         }
 
+        CheckBatteryWarnings();
     }
 
     void FixedUpdate()
@@ -329,6 +345,40 @@ public class PlayerController : MonoBehaviour
         return K_currentBattery;
     }
 
+    void CheckBatteryWarnings()
+    {
+        // まず0％を優先
+        if (K_currentBattery <= 0f && !hasShownBatteryEmptyWarning)
+        {
+            hasShownBatteryEmptyWarning = true;
+            hasShownLowBatteryWarning = true; // 低下警告も止める
+
+            ShowBatteryMessage(EmptyText);
+            return;
+        }
+
+        // 次に低下警告
+        if (K_currentBattery <= lowBatteryThreshold && !hasShownLowBatteryWarning)
+        {
+            hasShownLowBatteryWarning = true;
+            ShowBatteryMessage(LowText);
+        }
+    }
+
+    void ShowBatteryMessage(string message)
+    {
+        if (lowBatteryText != null)
+            lowBatteryText.text = message;
+
+        if (lowBatteryCanvas != null)
+            lowBatteryCanvas.SetActive(true);
+
+        if (lowBatteryCoroutine != null)
+            StopCoroutine(lowBatteryCoroutine);
+
+        lowBatteryCoroutine = StartCoroutine(HideLowBatteryAfterTime());
+    }
+
     void PlayIdleAnimation(Vector3 dir)
     {
         if (Mathf.Abs(dir.x) > Mathf.Abs(dir.y))
@@ -360,6 +410,12 @@ public class PlayerController : MonoBehaviour
     public void RechargeBattery(float K_amount)
     {
         K_currentBattery = Mathf.Min(K_currentBattery + K_amount, K_maxBattery);
+
+        if (K_currentBattery > lowBatteryThreshold)
+        {
+            hasShownLowBatteryWarning = false;
+            hasShownBatteryEmptyWarning = false;
+        }
     }
 
     void UpdateBatteryUI()
@@ -372,7 +428,7 @@ public class PlayerController : MonoBehaviour
             {
                 K_batteryText.color = new Color(1f, 0.4f, 0.4f, 1f);
             }
-            else if (K_currentBattery <= 40f)
+            else if (K_currentBattery <= 30f)
             {
                 K_batteryText.color = new Color(0.9f, 0.9f, 0.4f, 1f);
             }
@@ -410,5 +466,15 @@ public class PlayerController : MonoBehaviour
             Debug.Log($"{item.Type}: {item.Number}個");
         }
 
+    }
+
+    IEnumerator HideLowBatteryAfterTime()
+    {
+        yield return new WaitForSeconds(lowBatteryDisplayTime);
+
+        if (lowBatteryCanvas != null)
+            lowBatteryCanvas.SetActive(false);
+
+        lowBatteryCoroutine = null;
     }
 }

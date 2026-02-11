@@ -12,6 +12,7 @@ public enum SEType
     ButtonClick,
     MouseOverlap,
     BatteryGet,
+    Discovery,
 }
 
 public class SEManager : MonoBehaviour
