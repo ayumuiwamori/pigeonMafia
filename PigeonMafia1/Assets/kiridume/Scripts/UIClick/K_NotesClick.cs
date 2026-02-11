@@ -14,6 +14,8 @@ public class K_NotesClick : MonoBehaviour,
 
     public static bool isOpened = false;
 
+    [SerializeField] PlayerController player;
+
     void Start()
     {
         nonClick.SetActive(true);
@@ -64,6 +66,9 @@ public class K_NotesClick : MonoBehaviour,
         detection.SetActive(false);//カラスを非表示
         SEManager.Instance.Play(SEType.SheetOpen);
         Time.timeScale = 0f;         // ゲーム停止
+
+        if (player != null)
+            player.ForceUpdateInteractionUI();
     }
 
     void OnEnable()

@@ -274,7 +274,6 @@ public class K_Enemy01 : MonoBehaviour
         }*/
         if (player != null)
         {
-            Debug.Log("Enemy AddInteraction");
             player.RemoveInteraction();
         }
 

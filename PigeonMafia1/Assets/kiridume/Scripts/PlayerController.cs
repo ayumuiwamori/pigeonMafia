@@ -468,16 +468,17 @@ public class PlayerController : MonoBehaviour
 
     void UpdateInteractionUI()
     {
+        Debug.Log("IsOpen: " + K_NotesClick.isOpened);
         // ノートが開いているなら常に非表示
         if (K_NotesClick.isOpened)
         {
-            if (interactionUI != null)
-                interactionUI.SetActive(false);
+            //if (interactionUI != null)
+            interactionUI.SetActive(false);
             return;
         }
-
-        if (interactionUI != null)
-            interactionUI.SetActive(interactionCount > 0);
+        interactionUI.SetActive(interactionCount > 0);
+        /*if (interactionUI != null)
+            interactionUI.SetActive(interactionCount > 0);*/
     }
 
     void GetItem(GameObject item)

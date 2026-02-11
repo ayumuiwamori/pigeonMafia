@@ -4,12 +4,16 @@ using UnityEngine.UI;
 public class BatteryController : MonoBehaviour
 {
     public float K_rechargeAmount = 30f;
+
+    private bool isPlayerInRange = false;
+
     private bool K_PlayerOnTrigger = false;
     private PlayerController player;
 
     [Header("Detection UIÅiCanvasì‡Åj")]
     public GameObject undiscoveredUI;
     public GameObject discoveryUI;
+
     [Header("Playerë§UI")]
     public GameObject getTextCanvas; // PlayerÇÃì™è„UI
     [SerializeField] Text getText;   // Canvasì‡ÇÃText
@@ -37,7 +41,15 @@ public class BatteryController : MonoBehaviour
     }
 
     void Update()
-    {
+    {/*
+        if (getTextCanvas != null)
+        {
+            if (isPlayerInRange && !K_NotesClick.isOpened)
+                getTextCanvas.SetActive(true);
+            else
+                getTextCanvas.SetActive(false);
+        }*/
+
         if (K_PlayerOnTrigger && Input.GetKeyDown(KeyCode.E))
         {
             if (player != null)
@@ -72,6 +84,15 @@ public class BatteryController : MonoBehaviour
         ShowDiscovery();
         if (getTextCanvas != null)
             getTextCanvas.SetActive(true);
+        if (!collision.CompareTag("Player")) return;
+
+        //isPlayerInRange = true;
+        player = collision.GetComponent<PlayerController>();
+
+        if (getText != null)
+            getText.text = TextString;
+
+        ShowDiscovery();
     }
 
     private void OnTriggerExit2D(Collider2D collision)
@@ -86,6 +107,13 @@ public class BatteryController : MonoBehaviour
 
         if (getTextCanvas != null)
             getTextCanvas.SetActive(false);
+        if (!collision.CompareTag("Player")) return;
+
+        isPlayerInRange = false;
+        player = null;
+        //isPlayerInRange = false;
+
+        HideDiscovery();
     }
 
 

@@ -14,6 +14,8 @@ public class K_ExitClick : MonoBehaviour,
     [SerializeField, Header("クリックしたときに表示するもの(オプション)")] GameObject optionButton;
     [SerializeField, Header("クリックしたときに表示するもの(カラス)")] GameObject detection;
 
+    [SerializeField] PlayerController player;
+
     void Start()
     {
         nonClick.SetActive(true);
@@ -62,16 +64,18 @@ public class K_ExitClick : MonoBehaviour,
 
     void CloseInfo()
     {
+        K_NotesClick.isOpened = false;
+
         info.SetActive(false);    // Info非表示
         option.SetActive(false);    // Info非表示
         notes.SetActive(true); // Notesを表示
         optionButton.SetActive(true); // Optionボタンを表示
         detection.SetActive(true);//カラスを表示
         SEManager.Instance.Play(SEType.ButtonClick);
-
-        K_NotesClick.isOpened = false;
-
         Time.timeScale = 1f;      // ゲーム再開
+
+        if (player != null)
+            player.ForceUpdateInteractionUI();
     }
 
     void OnEnable()

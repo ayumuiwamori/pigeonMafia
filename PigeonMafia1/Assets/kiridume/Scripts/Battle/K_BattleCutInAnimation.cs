@@ -33,8 +33,12 @@ public class K_BattleCutInAnimation : MonoBehaviour
     [Header("敵画像（子オブジェクト）")]
     [SerializeField] K_BattleCutInEnemyImage[] enemyImages;
 
+    [SerializeField] GameObject getTextCanvas;
+
     public void Play(Action onComplete)
     {
+        getTextCanvas.SetActive(false);
+
         gameObject.SetActive(true); // 念のため表示
         PlayerText.SetActive(false);
 

@@ -14,6 +14,8 @@ public class K_OptionClick : MonoBehaviour,
 
     private bool isOpened = false;
 
+    [SerializeField] PlayerController player;
+
     void Start()
     {
         nonClick.SetActive(true);
@@ -56,12 +58,17 @@ public class K_OptionClick : MonoBehaviour,
 
     void OpenInfo()
     {
+        K_NotesClick.isOpened = true;
+
         option.SetActive(true);        // Optionを表示
         gameObject.SetActive(false); // OptionButtonを非表示
         notes.SetActive(false); // Notesを非表示
         detection.SetActive(false);//カラスを非表示
         SEManager.Instance.Play(SEType.ButtonClick);
         Time.timeScale = 0f;         // ゲーム停止
+
+        if (player != null)
+            player.ForceUpdateInteractionUI();
     }
 
     void OnEnable()

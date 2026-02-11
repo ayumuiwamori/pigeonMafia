@@ -6355,6 +6355,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 923258466}
     - target: {fileID: 1612941176408577082, guid: 0ce4357f64d9f72488f9c22889282ba3, type: 3}
+      propertyPath: getTextCanvas
+      value: 
+      objectReference: {fileID: 1401989834}
+    - target: {fileID: 1612941176408577082, guid: 0ce4357f64d9f72488f9c22889282ba3, type: 3}
       propertyPath: warningAudioSource
       value: 
       objectReference: {fileID: 1653593349}
@@ -6566,6 +6570,10 @@ PrefabInstance:
       propertyPath: m_AnchoredPosition.x
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 6187510744516525200, guid: 0ce4357f64d9f72488f9c22889282ba3, type: 3}
+      propertyPath: player
+      value: 
+      objectReference: {fileID: 1876987424}
     - target: {fileID: 6950019460146279573, guid: 0ce4357f64d9f72488f9c22889282ba3, type: 3}
       propertyPath: m_Text
       value: "\u53D6\u5F97\uFF1A"
@@ -6582,6 +6590,18 @@ PrefabInstance:
       propertyPath: m_AnchoredPosition.y
       value: -570
       objectReference: {fileID: 0}
+    - target: {fileID: 8119401076634840345, guid: 0ce4357f64d9f72488f9c22889282ba3, type: 3}
+      propertyPath: player
+      value: 
+      objectReference: {fileID: 1876987424}
+    - target: {fileID: 8210048810675630537, guid: 0ce4357f64d9f72488f9c22889282ba3, type: 3}
+      propertyPath: player
+      value: 
+      objectReference: {fileID: 1876987424}
+    - target: {fileID: 8281222284249675440, guid: 0ce4357f64d9f72488f9c22889282ba3, type: 3}
+      propertyPath: player
+      value: 
+      objectReference: {fileID: 1876987424}
     - target: {fileID: 8996142684890711839, guid: 0ce4357f64d9f72488f9c22889282ba3, type: 3}
       propertyPath: m_IsActive
       value: 1
