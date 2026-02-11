@@ -96,6 +96,11 @@ public class BatteryController : MonoBehaviour
 
         if (discoveryUI != null)
             discoveryUI.SetActive(true);
+        // SEçƒê∂
+        if (SEManager.Instance != null)
+        {
+            SEManager.Instance.Play(SEType.Discovery, 0.4f);
+        }
     }
 
     // ó£ÇÍÇΩ

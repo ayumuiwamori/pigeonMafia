@@ -68,6 +68,9 @@ public class K_ExitClick : MonoBehaviour,
         optionButton.SetActive(true); // Optionボタンを表示
         detection.SetActive(true);//カラスを表示
         SEManager.Instance.Play(SEType.ButtonClick);
+
+        K_NotesClick.isOpened = false;
+
         Time.timeScale = 1f;      // ゲーム再開
     }
 

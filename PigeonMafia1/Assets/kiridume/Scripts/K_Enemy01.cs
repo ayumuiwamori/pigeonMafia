@@ -35,6 +35,9 @@ public class K_Enemy01 : MonoBehaviour
     [TextArea]
     [SerializeField] string displayMessage;
 
+    [Header("îÒï\é¶Ç…ÇµÇΩÇ¢")]
+    [SerializeField] GameObject notesInfo;
+
     bool isPlayerInRange = false;
 
     BattleState state = BattleState.None;
@@ -56,9 +59,9 @@ public class K_Enemy01 : MonoBehaviour
 
         if (discoveryUI != null)
             discoveryUI.SetActive(false);
-
+        /*
         if (getTextCanvas != null)
-            getTextCanvas.SetActive(false);
+            getTextCanvas.SetActive(false);*/
     }
 
     void Awake()
@@ -70,6 +73,24 @@ public class K_Enemy01 : MonoBehaviour
 
     void Update()
     {
+        /*if (K_NotesClick.isOpened)
+        {
+            getTextCanvas.SetActive(false);
+            return;
+        }
+
+        if (isPlayerInRange)
+            getTextCanvas.SetActive(true);
+        else
+            getTextCanvas.SetActive(false);
+
+        if (isPlayerInRange && state == BattleState.None && Input.GetKeyDown(KeyCode.E))
+        {
+            K_GameManager.Instance.SavePlayerPosition(transform);
+            K_GameManager.Instance.currentEnemyId = enemyData.enemyId;
+            StartCoroutine(StartBattleCoroutine());
+        }*/
+
         if (!isPlayerInRange) return;
 
         if (state == BattleState.None && Input.GetKeyDown(KeyCode.E))
@@ -224,9 +245,19 @@ public class K_Enemy01 : MonoBehaviour
 
         if (discoveryUI != null)
             discoveryUI.SetActive(true);
-
+        /*
         if (getTextCanvas != null)
+        {
             getTextCanvas.SetActive(true);
+        }*/
+        if (player != null)
+            player.AddInteraction();
+
+        // SEçƒê∂
+        if (SEManager.Instance != null)
+        {
+            SEManager.Instance.Play(SEType.Discovery, 0.4f);
+        }
     }
 
     void HideDiscovery()
@@ -236,8 +267,17 @@ public class K_Enemy01 : MonoBehaviour
 
         if (discoveryUI != null)
             discoveryUI.SetActive(false);
-
+        /*
         if (getTextCanvas != null)
+        {
             getTextCanvas.SetActive(false);
+        }*/
+        if (player != null)
+        {
+            Debug.Log("Enemy AddInteraction");
+            player.RemoveInteraction();
+        }
+
+
     }
 }

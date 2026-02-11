@@ -12,7 +12,7 @@ public class K_NotesClick : MonoBehaviour,
     [SerializeField, Header("クリックしたときに表示消すもの(オプションボタン)")] GameObject option;
     [SerializeField, Header("クリックしたときに表示消すもの(カラス)")] GameObject detection;
 
-    private bool isOpened = false;
+    public static bool isOpened = false;
 
     void Start()
     {
@@ -56,6 +56,8 @@ public class K_NotesClick : MonoBehaviour,
 
     void OpenInfo()
     {
+        isOpened = true;
+
         info.SetActive(true);        // Infoを表示
         gameObject.SetActive(false); // Notesを非表示
         option.SetActive(false); // Optionを非表示

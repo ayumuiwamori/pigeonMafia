@@ -185,9 +185,14 @@ public class Interect : MonoBehaviour
             discoveryUI.SetActive(true);
         if (getTextCanvas != null)
             getTextCanvas.SetActive(true);
+        // SE再生
+        if (SEManager.Instance != null)
+        {
+            SEManager.Instance.Play(SEType.Discovery, 0.4f);
+        }
     }
 
-    // ▶ 離れた
+    // 離れた
     public void HideDiscovery()
     {
         if (undiscoveredUI != null)

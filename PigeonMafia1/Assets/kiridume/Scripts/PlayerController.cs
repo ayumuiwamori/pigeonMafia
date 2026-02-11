@@ -58,6 +58,11 @@ public class PlayerController : MonoBehaviour
     private bool hasShownBatteryEmptyWarning = false;
     private Coroutine lowBatteryCoroutine;
 
+    [Header("インタラクションUI")]
+    [SerializeField] GameObject interactionUI; // 頭上テキストCanvas
+
+    private int interactionCount = 0;
+
     Rigidbody2D rb;
     Vector2 moveInput;
 
@@ -442,6 +447,37 @@ public class PlayerController : MonoBehaviour
         {
             K_batterySlider.value = K_currentBattery;
         }
+    }
+
+    public void AddInteraction()
+    {
+        interactionCount++;
+        UpdateInteractionUI();
+    }
+
+    public void RemoveInteraction()
+    {
+        interactionCount = Mathf.Max(0, interactionCount - 1);
+        UpdateInteractionUI();
+    }
+
+    public void ForceUpdateInteractionUI()
+    {
+        UpdateInteractionUI();
+    }
+
+    void UpdateInteractionUI()
+    {
+        // ノートが開いているなら常に非表示
+        if (K_NotesClick.isOpened)
+        {
+            if (interactionUI != null)
+                interactionUI.SetActive(false);
+            return;
+        }
+
+        if (interactionUI != null)
+            interactionUI.SetActive(interactionCount > 0);
     }
 
     void GetItem(GameObject item)

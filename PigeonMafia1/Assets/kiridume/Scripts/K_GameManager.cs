@@ -18,8 +18,6 @@ public class K_GameManager : MonoBehaviour
 {
     public static K_GameManager Instance;
 
-    public AudioClip stageBGM;
-
     [Header("UI")]
     public ItemGetMessageUI itemGetMessageUI;
 
@@ -57,7 +55,7 @@ public class K_GameManager : MonoBehaviour
 
     void Start()
     {
-        K_BGMManager.Instance.PlayBGM(stageBGM, 0.4f);
+
     }
 
     // ‚Ç‚±‚©‚ç‚Å‚àŒÄ‚×‚é

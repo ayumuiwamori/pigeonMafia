@@ -32,12 +32,16 @@ public class K_BGMManager : MonoBehaviour
 
     public void PlayBGM(AudioClip clip, float volume = 0f)
     {
-        if (bgmSource.clip == clip) return;
+        if (bgmSource.clip != clip)
+        {
+            bgmSource.clip = clip;
+        }
 
-        bgmSource.clip = clip;
-        bgmSource.volume = volume;
         bgmSource.loop = true;
-        bgmSource.Play();
+        ApplyVolume();
+
+        if (!bgmSource.isPlaying)
+            bgmSource.Play();
     }
 
     public void SetVolume(float volume)
