@@ -44,7 +44,11 @@ public class K_SaveClick : MonoBehaviour,
         Debug.Log("セーブが押されました");
         SEManager.Instance.Play(SEType.ButtonClick);
 
+        // ★ これを追加
+        K_GameManager.Instance.Save();
+
         OwnedItemsData.Instance.Save();
+
         string last = OwnedItemsData.Instance?.SavedTime ?? "保存日時なし";
         Debug.Log($"保存を実行しました: {last}");
 

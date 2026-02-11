@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.EventSystems;
+using UnityEngine.SceneManagement;
 
 public class K_QuitClick : MonoBehaviour,
      IPointerEnterHandler,
@@ -43,5 +44,7 @@ public class K_QuitClick : MonoBehaviour,
     {
         Debug.Log("クイットが押されました");
         SEManager.Instance.Play(SEType.ButtonClick);
+
+        SceneManager.LoadScene("Title");
     }
 }

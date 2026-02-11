@@ -1,5 +1,18 @@
 using UnityEngine;
-//using System.Linq;
+using System.Collections.Generic;
+
+[System.Serializable]
+class GameSaveData
+{
+    public List<string> obtainedItemIds;
+
+    // プレイヤー位置を追加
+    public float playerPosX;
+    public float playerPosY;
+    public float playerPosZ;
+
+    public float battery;   // battery
+}
 
 public class K_GameManager : MonoBehaviour
 {
@@ -9,6 +22,27 @@ public class K_GameManager : MonoBehaviour
 
     [Header("UI")]
     public ItemGetMessageUI itemGetMessageUI;
+
+    [Header("Player State")]
+    public Vector3 savedPlayerPosition;
+    public bool hasSavedPlayerPosition = false;
+
+    [Header("Destroyed Objects")]
+    public HashSet<string> destroyedObjectIds = new HashSet<string>();
+
+    public string currentEnemyId;
+    public HashSet<string> defeatedEnemyIds = new HashSet<string>();
+
+    public HashSet<string> obtainedItemIds = new HashSet<string>();
+
+    public float savedBattery;
+    public bool hasSavedBattery = false;
+
+    public void SavePlayerPosition(Transform player)
+    {
+        savedPlayerPosition = player.position;
+        hasSavedPlayerPosition = true;
+    }
 
     void Awake()
     {
@@ -34,17 +68,77 @@ public class K_GameManager : MonoBehaviour
             itemGetMessageUI.ShowMessage(message, null);
         }
     }
-    /*
-    public void RefreshAllItemUI()
-    {
-        var uis = Object.FindObjectsByType<ItemGetON_UI_Test>(
-        FindObjectsInactive.Include,
-        FindObjectsSortMode.None
-    );
 
-        foreach (var ui in uis)
+    public void Load()
+    {
+        if (!PlayerPrefs.HasKey("GameSave"))
         {
-            ui.UpdateUI();
+            Debug.Log("セーブデータなし");
+            return;
         }
-    }*/
+
+        string json = PlayerPrefs.GetString("GameSave");
+        GameSaveData data = JsonUtility.FromJson<GameSaveData>(json);
+
+        obtainedItemIds = new HashSet<string>(data.obtainedItemIds);
+
+        // ★ 位置は「保存しておくだけ」
+        savedPlayerPosition = new Vector3(
+            data.playerPosX,
+            data.playerPosY,
+            data.playerPosZ
+        );
+
+        hasSavedPlayerPosition = true;
+
+        savedBattery = data.battery;
+        hasSavedBattery = true;
+
+        // ★ これ追加
+        RefreshItemObjects();
+    }
+
+    public void Save()
+    {
+        GameSaveData data = new GameSaveData();
+
+        data.obtainedItemIds = new List<string>(obtainedItemIds);
+
+        // ★ プレイヤー位置保存
+        GameObject player = GameObject.FindWithTag("Player");
+        if (player != null)
+        {
+            Vector3 pos = player.transform.position;
+            data.playerPosX = pos.x;
+            data.playerPosY = pos.y;
+            data.playerPosZ = pos.z;
+        }
+
+        // 追加（PlayerControllerを取得）
+        PlayerController pc = player.GetComponent<PlayerController>();
+        data.battery = pc.GetCurrentBattery();
+
+        string json = JsonUtility.ToJson(data);
+        PlayerPrefs.SetString("GameSave", json);
+        PlayerPrefs.Save();
+
+        Debug.Log("GameManagerセーブ完了");
+    }
+
+    public void RefreshItemObjects()
+    {
+        var items = FindObjectsByType<Interect>(FindObjectsSortMode.None);
+
+        foreach (var item in items)
+        {
+            if (!string.IsNullOrEmpty(item.name))
+            {
+                string id = item.GetItemId(); // ← 後で作る
+                if (obtainedItemIds.Contains(id))
+                {
+                    Destroy(item.gameObject);
+                }
+            }
+        }
+    }
 }

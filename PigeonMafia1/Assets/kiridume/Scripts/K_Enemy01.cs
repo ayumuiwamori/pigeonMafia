@@ -19,17 +19,6 @@ public class K_Enemy01 : MonoBehaviour
     [Header("敵データ")]
     [SerializeField] EnemyBattleData enemyData;
 
-    /*[Header("遷移シーン")]
-    [SerializeField] string nextSceneName = "Level1Scene";*/
-
-    /*[Header("演出UI")]
-    [SerializeField] GameObject battleCutInUI; // 敵画像など
-    [SerializeField] K_BattleCutInAnimation cutInAnim;
-
-    [SerializeField] K_BattleRedFlash redFlash;
-
-    [SerializeField] UIVisibliController uiController;*/
-
     [Header("演出UI")]
     [SerializeField] GameObject battleCutInUI;
     [SerializeField] K_BattleCutInAnimation cutInAnim;
@@ -43,13 +32,6 @@ public class K_Enemy01 : MonoBehaviour
     [SerializeField] GameObject getTextCanvas;
 
     bool isPlayerInRange = false;
-    //bool isTransitioning = false;
-
-    /*[SerializeField] ItemGetMessageUI messageUI;
-    [SerializeField] GameObject enemyImageUI;*/
-
-    /*[SerializeField, TextArea]
-    string enemyMessage = "くそったれの侵入者、戦う覚悟はできているのか！！";*/
 
     BattleState state = BattleState.None;
 
@@ -59,6 +41,12 @@ public class K_Enemy01 : MonoBehaviour
 
     void Start()
     {
+        if (K_GameManager.Instance.defeatedEnemyIds.Contains(enemyData.enemyId))
+        {
+            Destroy(gameObject);
+            return;
+        }
+
         if (undiscoveredUI != null)
             undiscoveredUI.SetActive(true);
 
@@ -82,6 +70,10 @@ public class K_Enemy01 : MonoBehaviour
 
         if (state == BattleState.None && Input.GetKeyDown(KeyCode.E))
         {
+            K_GameManager.Instance.SavePlayerPosition(transform);
+            //ID
+            K_GameManager.Instance.currentEnemyId = enemyData.enemyId;
+
             StartCoroutine(StartBattleCoroutine());
         }
     }

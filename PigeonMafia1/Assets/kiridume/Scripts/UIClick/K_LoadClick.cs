@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.EventSystems;
+using UnityEngine.SceneManagement;
 
 public class K_LoadClick : MonoBehaviour,
      IPointerEnterHandler,
@@ -43,6 +44,13 @@ public class K_LoadClick : MonoBehaviour,
     {
         Debug.Log("ロードが押されました");
         SEManager.Instance.Play(SEType.ButtonClick);
+
+        Time.timeScale = 1f;   // これを追加
+
+        // ① データ読み込み
+        K_GameManager.Instance.Load();
         OwnedItemsData.Instance.Load();
+        // ② シーン再読み込み
+        SceneManager.LoadScene(SceneManager.GetActiveScene().name);
     }
 }

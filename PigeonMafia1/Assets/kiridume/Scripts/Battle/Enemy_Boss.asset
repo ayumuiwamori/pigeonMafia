@@ -15,4 +15,8 @@ MonoBehaviour:
   enemyName: 
   battleMessage: 
   enemyImagePrefab: {fileID: 0}
+  imageAnchoredPosition: {x: 900, y: -570}
+  imageScale: {x: 5.5, y: 9, z: 1}
+  cutInEnemyId: 
   battleSceneName: 
+  enemyId: EnemyStageBoss

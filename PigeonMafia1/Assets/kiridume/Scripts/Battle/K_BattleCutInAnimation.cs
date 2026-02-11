@@ -22,6 +22,11 @@ public class TapeSetting
 public class K_BattleCutInAnimation : MonoBehaviour
 {
     public GameObject PlayerText;
+
+    [Header("警告音")]
+    [SerializeField] AudioSource warningAudioSource;
+    [SerializeField] AudioClip warningSE;
+
     [Header("テープ設定")]
     [SerializeField] TapeSetting[] tapes;
 
@@ -32,6 +37,12 @@ public class K_BattleCutInAnimation : MonoBehaviour
     {
         gameObject.SetActive(true); // 念のため表示
         PlayerText.SetActive(false);
+
+        // カットイン開始時に警告音
+        if (warningAudioSource != null && warningSE != null)
+        {
+            warningAudioSource.PlayOneShot(warningSE);
+        }
 
         Sequence seq = DOTween.Sequence();
 

@@ -26,4 +26,7 @@ public class EnemyBattleData : ScriptableObject
 
     [Header("遷移先シーン")]
     public string battleSceneName;
+
+    [Header("敵ID（一意）")]
+    public string enemyId;
 }

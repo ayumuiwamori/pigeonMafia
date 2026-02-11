@@ -19,3 +19,4 @@ MonoBehaviour:
   imageScale: {x: 5.5, y: 9, z: 1}
   cutInEnemyId: Enemy1
   battleSceneName: K_Sanple
+  enemyId: EnemyStage1

@@ -27,6 +27,10 @@ public class ItemGetMessageUI : MonoBehaviour
     public AudioClip typeSE;   // 文字送りSE
     AudioSource audioSource;
 
+    [Header("敵メッセージBGM")]
+    public AudioClip enemyMessageBGM;
+    public AudioSource bgmAudioSource;
+
     void Start()
     {
         background.SetActive(false);
@@ -59,6 +63,14 @@ public class ItemGetMessageUI : MonoBehaviour
         background.SetActive(true);
         messageText.text = "";
         nextIcon.SetActive(false);
+
+        // 敵メッセージ用BGM再生
+        if (bgmAudioSource != null && enemyMessageBGM != null)
+        {
+            bgmAudioSource.clip = enemyMessageBGM;
+            bgmAudioSource.loop = true;
+            bgmAudioSource.Play();
+        }
 
         isTyping = true;
         isWaitingInput = false;
@@ -170,6 +182,12 @@ public class ItemGetMessageUI : MonoBehaviour
         {
             nextIconCanvas.alpha = 0f;
             nextIcon.SetActive(false);
+        }
+
+        // 敵メッセージBGM停止
+        if (bgmAudioSource != null && bgmAudioSource.isPlaying)
+        {
+            bgmAudioSource.Stop();
         }
 
         isWaitingInput = false;

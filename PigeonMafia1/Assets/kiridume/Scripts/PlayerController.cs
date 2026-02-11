@@ -51,7 +51,19 @@ public class PlayerController : MonoBehaviour
 
     void Start()
     {
-        K_currentBattery = K_maxBattery;
+        if (K_GameManager.Instance != null && K_GameManager.Instance.hasSavedPlayerPosition)
+        {
+            transform.position = K_GameManager.Instance.savedPlayerPosition;
+        }
+
+        if (K_GameManager.Instance != null && K_GameManager.Instance.hasSavedBattery)
+        {
+            K_currentBattery = K_GameManager.Instance.savedBattery;
+        }
+        else
+        {
+            K_currentBattery = K_maxBattery;
+        }
 
         rb = GetComponent<Rigidbody2D>();
         K_Walk = GetComponent<Animator>();
@@ -312,6 +324,10 @@ public class PlayerController : MonoBehaviour
         K_flashlight.transform.localPosition = pos;
     }
 
+    public float GetCurrentBattery()
+    {
+        return K_currentBattery;
+    }
 
     void PlayIdleAnimation(Vector3 dir)
     {

@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.EventSystems;
+using UnityEngine.SceneManagement;
 
 public class K_RestartClick : MonoBehaviour,
      IPointerEnterHandler,
@@ -43,5 +44,13 @@ public class K_RestartClick : MonoBehaviour,
     {
         Debug.Log("リスタートが押されました");
         SEManager.Instance.Play(SEType.ButtonClick);
+
+        Time.timeScale = 1f;   // これを追加
+
+        //PlayerPrefs.DeleteKey("OwnedItems");
+        //OwnedItemsData.Instance.OwnedItems.Clear();
+        //OwnedItemsData.Instance.Save();
+
+        SceneManager.LoadScene("yuanpeiyu");
     }
 }

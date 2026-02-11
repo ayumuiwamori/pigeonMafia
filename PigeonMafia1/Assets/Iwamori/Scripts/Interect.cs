@@ -13,6 +13,9 @@ public class Interect : MonoBehaviour
     [Header("Player側UI")]
     public GameObject getTextCanvas; // Playerの頭上UI
 
+    [Header("ItemID（一意）")]
+    [SerializeField] private string itemId;
+
 
     private GameObject lockonTarget;
     private Collider2D colliderCache;
@@ -34,6 +37,15 @@ public class Interect : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
+        // すでに取得済みなら消す
+        if (!string.IsNullOrEmpty(itemId)
+            && K_GameManager.Instance != null
+            && K_GameManager.Instance.obtainedItemIds.Contains(itemId))
+        {
+            Destroy(gameObject);
+            return;
+        }
+
         if (undiscoveredUI != null)
             undiscoveredUI.SetActive(true);
 
@@ -107,8 +119,18 @@ public class Interect : MonoBehaviour
 
     void PickItem()
     {
+        Debug.Log("itemIdの中身: [" + itemId + "]");
+        // 取得済みとして記録
+        if (!string.IsNullOrEmpty(itemId))
+        {
+            K_GameManager.Instance?.obtainedItemIds.Add(itemId);
+        }
+        else
+        {
+            Debug.Log("itemIdが空なので追加されていません！");
+        }
         OwnedItemsData.Instance.Add(type);
-        OwnedItemsData.Instance.Save();
+        //OwnedItemsData.Instance.Save();
 
         foreach (var item in OwnedItemsData.Instance.OwnedItems)
         {
@@ -169,5 +191,10 @@ public class Interect : MonoBehaviour
             discoveryUI.SetActive(false);
         if (getTextCanvas != null)
             getTextCanvas.SetActive(false);
+    }
+
+    public string GetItemId()
+    {
+        return itemId;
     }
 }
