@@ -6,9 +6,8 @@ using UnityEngine.SceneManagement;
 public class Level2Controller : MonoBehaviour
 {
     [Header("UI")]
-    public Image directionImage;         
+    public Image directionImage;          // 箭头
     public TextMeshProUGUI timeText;
-    public TextMeshProUGUI resultText;
     public GameObject restartButton;
 
     [Header("Arrow Sprites")]
@@ -17,14 +16,20 @@ public class Level2Controller : MonoBehaviour
     public Sprite leftArrow;
     public Sprite rightArrow;
 
+    [Header("Result Images")]
+    public Image winImage;                // 胜利图片
+    public Image loseImage;               // 失败图片
+    public Image greatImage;              // 玩家按对提示图片
+
     [Header("Game Settings")]
     public float gameTime = 10f;
-    public float arrowChangeInterval = 2f;
+    public float arrowChangeInterval = 2f;    // 每几秒切换箭头
+    public float greatDisplayTime = 0.5f;     // great图片显示时间
 
     [Header("Audio")]
-    public AudioSource bgmSource;        // 背景音乐
-    public AudioSource seSource;         // 播放短音效
-    public AudioClip correctSE;          // 正确按键音效
+    public AudioSource bgmSource;         // 背景音乐
+    public AudioSource seSource;          // 音效播放
+    public AudioClip correctSE;           // 正确按键音效
 
     private float timer;
     private float arrowTimer;
@@ -34,8 +39,10 @@ public class Level2Controller : MonoBehaviour
     void Start()
     {
         timer = gameTime;
-        resultText.text = "";
         restartButton.SetActive(false);
+        winImage.gameObject.SetActive(false);
+        loseImage.gameObject.SetActive(false);
+        greatImage.gameObject.SetActive(false);
 
         if (bgmSource != null)
             bgmSource.Play();
@@ -49,7 +56,8 @@ public class Level2Controller : MonoBehaviour
 
         // 游戏倒计时
         timer -= Time.deltaTime;
-        timeText.text = "Time: " + Mathf.Ceil(timer);
+        if (timeText != null)
+            timeText.text = "" + Mathf.Ceil(timer);
 
         if (timer <= 0)
         {
@@ -61,7 +69,7 @@ public class Level2Controller : MonoBehaviour
         arrowTimer -= Time.deltaTime;
         if (arrowTimer <= 0)
         {
-            Lose(); // 玩家没按对，超时失败
+            Lose(); // 超时未按
         }
 
         CheckInput();
@@ -99,27 +107,40 @@ public class Level2Controller : MonoBehaviour
         {
             if (Input.GetKeyDown(correctKey))
             {
-                // 播放正确按键音效
+                // 播放正确音效
                 if (seSource != null && correctSE != null)
                     seSource.PlayOneShot(correctSE);
 
-                NextArrow(); // 切换下一个箭头
+                // 显示 Great 图片
+                if (greatImage != null)
+                    StartCoroutine(ShowGreat());
+
+                NextArrow();
             }
             else if (Input.GetKeyDown(KeyCode.W) ||
                      Input.GetKeyDown(KeyCode.A) ||
                      Input.GetKeyDown(KeyCode.S) ||
                      Input.GetKeyDown(KeyCode.D))
             {
-                Lose(); // 按错键
+                Lose();
             }
         }
+    }
+
+    System.Collections.IEnumerator ShowGreat()
+    {
+        greatImage.gameObject.SetActive(true);
+        yield return new WaitForSeconds(greatDisplayTime);
+        greatImage.gameObject.SetActive(false);
     }
 
     void Win()
     {
         isGameOver = true;
-        resultText.text = "<color=green>YOU WIN!</color>";
+        winImage.gameObject.SetActive(true);
+        loseImage.gameObject.SetActive(false);
         restartButton.SetActive(false);
+
         if (bgmSource != null)
             bgmSource.Stop();
     }
@@ -127,8 +148,10 @@ public class Level2Controller : MonoBehaviour
     void Lose()
     {
         isGameOver = true;
-        resultText.text = "<color=red>YOU LOSE!</color>";
+        winImage.gameObject.SetActive(false);
+        loseImage.gameObject.SetActive(true);
         restartButton.SetActive(true);
+
         if (bgmSource != null)
             bgmSource.Stop();
     }
