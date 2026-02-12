@@ -6896,7 +6896,9 @@ MonoBehaviour:
   hintMessage: "\u8AB0\u304B\u3044\u308B\uFF1F"
   undiscoveredUI: {fileID: 1189882683}
   discoveryUI: {fileID: 1189882682}
-  message: "\u306A\u306B\u3092\u3057\u306B\u6765\u305F\u306E"
+  message:
+  - "\u306A\u306B\u3092\u3057\u306B\u6765\u305F\u306E\uFF1F"
+  - "\u3042\u3042\u3042\u3042\u3042\u3042\u3042\u3042\u3042\u3042\u3042\u3042\u3042\u3042\u3042\u3042"
   messageUI: {fileID: 1189882680}
   player: {fileID: 1876987424}
 --- !u!61 &1211642886

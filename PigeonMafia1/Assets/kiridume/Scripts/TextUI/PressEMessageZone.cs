@@ -14,7 +14,7 @@ public class PressEMessageZone : MonoBehaviour
 
     [Header("表示するメッセージ")]
     [TextArea]
-    [SerializeField] string message;
+    [SerializeField] string[] message;
 
     [Header("参照")]
     [SerializeField] ItemGetMessageUI messageUI;

@@ -18,7 +18,7 @@ public class ItemGetMessageUI : MonoBehaviour
 
     bool isTyping = false;
     bool isWaitingInput = false;
-    bool waitForKeyRelease = false;
+    //bool waitForKeyRelease = false;
 
     System.Action onFinishCallback;
     CanvasGroup nextIconCanvas;
@@ -30,6 +30,9 @@ public class ItemGetMessageUI : MonoBehaviour
     [Header("敵メッセージBGM")]
     public AudioClip enemyMessageBGM;
     public AudioSource bgmAudioSource;
+
+    string[] messages;
+    int currentIndex = 0;
 
     void Start()
     {
@@ -46,7 +49,7 @@ public class ItemGetMessageUI : MonoBehaviour
         }
     }
 
-    public void ShowMessage(string message, System.Action onFinished, bool isEnemyMessage = false)
+    public void ShowMessage(string[] messageArray, System.Action onFinished, bool isEnemyMessage = false)
     {
         if (currentCoroutine != null)
         {
@@ -58,6 +61,8 @@ public class ItemGetMessageUI : MonoBehaviour
             StopCoroutine(blinkCoroutine);
         }
 
+        messages = messageArray;
+        currentIndex = 0;
         onFinishCallback = onFinished;
 
         background.SetActive(true);
@@ -73,13 +78,13 @@ public class ItemGetMessageUI : MonoBehaviour
 
         isTyping = true;
         isWaitingInput = false;
-        waitForKeyRelease = true;
+        //waitForKeyRelease = true;
 
-        currentCoroutine = StartCoroutine(TypeMessage(message));
+        currentCoroutine = StartCoroutine(TypeMessage(messages[currentIndex]));
     }
 
     IEnumerator TypeMessage(string message)
-    {
+    {/*
         // Eキーを一度離すまで待つ
         while (waitForKeyRelease)
         {
@@ -134,7 +139,26 @@ public class ItemGetMessageUI : MonoBehaviour
             yield return null;
         }
 
-        Close();
+        Close();*/
+
+        while (!Input.GetKeyDown(KeyCode.E))
+        {
+            yield return null;
+        }
+
+        // 次の文章があるかチェック
+        currentIndex++;
+
+        if (currentIndex < messages.Length)
+        {
+            // 次の文章を表示
+            currentCoroutine = StartCoroutine(TypeMessage(messages[currentIndex]));
+        }
+        else
+        {
+            // すべて表示し終わったら閉じる
+            Close();
+        }
     }
 
     // 外から今入力待ちかを見れるように
