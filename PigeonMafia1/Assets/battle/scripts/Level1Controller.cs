@@ -47,7 +47,7 @@ public class Level1Controller : MonoBehaviour
 
         // 倒计时
         timer -= Time.deltaTime;
-        timeText.text = "Time: " + Mathf.Ceil(timer);
+        timeText.text = "" + Mathf.Ceil(timer);
 
         if (timer <= 0)
         {
