@@ -6681,7 +6681,7 @@ PrefabInstance:
       objectReference: {fileID: 1653593349}
     - target: {fileID: 1612941176408577082, guid: 0ce4357f64d9f72488f9c22889282ba3, type: 3}
       propertyPath: enemyImages.Array.size
-      value: 3
+      value: 4
       objectReference: {fileID: 0}
     - target: {fileID: 1612941176408577082, guid: 0ce4357f64d9f72488f9c22889282ba3, type: 3}
       propertyPath: 'enemyImages.Array.data[0]'
@@ -6695,6 +6695,10 @@ PrefabInstance:
       propertyPath: 'enemyImages.Array.data[2]'
       value: 
       objectReference: {fileID: 1508312028}
+    - target: {fileID: 1612941176408577082, guid: 0ce4357f64d9f72488f9c22889282ba3, type: 3}
+      propertyPath: 'enemyImages.Array.data[3]'
+      value: 
+      objectReference: {fileID: 782918422}
     - target: {fileID: 1674444370039475749, guid: 0ce4357f64d9f72488f9c22889282ba3, type: 3}
       propertyPath: m_IsActive
       value: 1
