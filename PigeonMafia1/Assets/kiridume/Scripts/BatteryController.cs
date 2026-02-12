@@ -5,7 +5,7 @@ public class BatteryController : MonoBehaviour
 {
     public float K_rechargeAmount = 30f;
 
-    private bool isPlayerInRange = false;
+    //private bool isPlayerInRange = false;
 
     private bool K_PlayerOnTrigger = false;
     private PlayerController player;
@@ -109,7 +109,7 @@ public class BatteryController : MonoBehaviour
             getTextCanvas.SetActive(false);
         if (!collision.CompareTag("Player")) return;
 
-        isPlayerInRange = false;
+        //isPlayerInRange = false;
         player = null;
         //isPlayerInRange = false;
 
@@ -127,7 +127,7 @@ public class BatteryController : MonoBehaviour
         // SEçƒê∂
         if (SEManager.Instance != null)
         {
-            SEManager.Instance.Play(SEType.Discovery, 0.4f);
+            SEManager.Instance.Play(SEType.Discovery, 0.3f);
         }
     }
 

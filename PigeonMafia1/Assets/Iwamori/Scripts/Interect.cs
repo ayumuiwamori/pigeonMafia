@@ -188,7 +188,7 @@ public class Interect : MonoBehaviour
         // SE再生
         if (SEManager.Instance != null)
         {
-            SEManager.Instance.Play(SEType.Discovery, 0.4f);
+            SEManager.Instance.Play(SEType.Discovery, 0.3f);
         }
     }
 

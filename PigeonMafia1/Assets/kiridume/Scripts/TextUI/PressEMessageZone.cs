@@ -109,7 +109,7 @@ public class PressEMessageZone : MonoBehaviour
         // SEçƒê∂
         if (SEManager.Instance != null)
         {
-            SEManager.Instance.Play(SEType.Discovery, 0.4f);
+            SEManager.Instance.Play(SEType.Discovery, 0.3f);
         }
     }
 
