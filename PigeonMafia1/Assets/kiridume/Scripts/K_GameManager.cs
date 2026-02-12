@@ -1,5 +1,8 @@
 using UnityEngine;
 using System.Collections.Generic;
+using UnityEngine.UI;
+using System.Collections;
+using UnityEngine.SceneManagement;
 
 [System.Serializable]
 class GameSaveData
@@ -40,6 +43,12 @@ public class K_GameManager : MonoBehaviour
     public float savedBattery;
     public bool hasSavedBattery = false;
 
+    [Header("Fade")]
+    [SerializeField] float fadeDuration = 1.5f;
+    [SerializeField] GameObject fadePrefab;
+
+    private Image fadeImage;
+
     public void SavePlayerPosition(Transform player)
     {
         savedPlayerPosition = player.position;
@@ -53,8 +62,20 @@ public class K_GameManager : MonoBehaviour
             Destroy(gameObject);
             return;
         }
+
         Instance = this;
         DontDestroyOnLoad(gameObject);
+
+        // ★ フェードUI生成
+        if (fadePrefab != null)
+        {
+            GameObject fadeObj = Instantiate(fadePrefab);
+            DontDestroyOnLoad(fadeObj);
+
+            fadeImage = fadeObj.GetComponentInChildren<Image>();
+        }
+
+        SceneManager.sceneLoaded += OnSceneLoaded; // ★追加
     }
 
     void Start()
@@ -148,5 +169,36 @@ public class K_GameManager : MonoBehaviour
                 }
             }
         }
+    }
+
+    void OnSceneLoaded(Scene scene, LoadSceneMode mode)
+    {
+        StartCoroutine(FadeIn());
+    }
+
+    IEnumerator FadeIn()
+    {
+        if (fadeImage == null) yield break;
+
+        float timer = 0f;
+        Color color = fadeImage.color;
+
+        // 最初は真っ黒にする
+        color.a = 1f;
+        fadeImage.color = color;
+
+        while (timer < fadeDuration)
+        {
+            timer += Time.deltaTime;
+            float alpha = Mathf.Lerp(1f, 0f, timer / fadeDuration);
+
+            color.a = alpha;
+            fadeImage.color = color;
+
+            yield return null;
+        }
+
+        color.a = 0f;
+        fadeImage.color = color;
     }
 }

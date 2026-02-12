@@ -2,6 +2,7 @@ using UnityEngine;
 using UnityEngine.SceneManagement;
 using TMPro;
 using UnityEngine.UI;
+using System.Collections;
 
 public class Level1Controller : MonoBehaviour
 {
@@ -29,10 +30,17 @@ public class Level1Controller : MonoBehaviour
     [SerializeField] AudioClip winSE;        // 勝利SE
     [SerializeField] AudioClip loseSE;
 
+    [Header("Fade")]
+    [SerializeField] Image fadeImage;
+    [SerializeField] float fadeDuration = 1.5f;
+
     private int playerScore = 0;
     private int enemyScore = 0;
     private float timer;
     private bool isGameOver = false;
+
+    private bool isWaitingForInput = false;
+    private bool finalIsWin = false;
 
     void Start()
     {
@@ -56,6 +64,16 @@ public class Level1Controller : MonoBehaviour
 
     void Update()
     {
+        // ★ リザルト後の入力待ち
+        if (isWaitingForInput)
+        {
+            if (Input.GetKeyDown(KeyCode.E) || Input.GetMouseButtonDown(0))
+            {
+                ReturnToMap();
+            }
+            return;
+        }
+
         if (isGameOver) return;
 
         // 游戏倒计时
@@ -91,6 +109,36 @@ public class Level1Controller : MonoBehaviour
         isGameOver = true;
         CancelInvoke();
 
+        //bool isWin = playerScore > enemyScore;
+
+        finalIsWin = playerScore > enemyScore;
+
+        if (finalIsWin)
+        {
+            winImage.gameObject.SetActive(true);
+            loseImage.gameObject.SetActive(false);
+            restartButton.SetActive(false);
+
+            if (seSource != null && winSE != null)
+                seSource.PlayOneShot(winSE);
+        }
+        else
+        {
+            winImage.gameObject.SetActive(false);
+            loseImage.gameObject.SetActive(true);
+            restartButton.SetActive(true);
+
+            if (seSource != null && loseSE != null)
+                seSource.PlayOneShot(loseSE);
+        }
+
+        if (bgmSource != null)
+            bgmSource.Stop();
+
+        // ★ 入力待ち開始
+        isWaitingForInput = true;
+
+        /*
         if (playerScore > enemyScore)
         {
             // 玩家胜利
@@ -112,7 +160,7 @@ public class Level1Controller : MonoBehaviour
 
         // 停止 BGM
         if (bgmSource != null)
-            bgmSource.Stop();
+            bgmSource.Stop();*/
     }
 
     void UpdateUI()
@@ -126,5 +174,60 @@ public class Level1Controller : MonoBehaviour
     public void Restart()
     {
         SceneManager.LoadScene(SceneManager.GetActiveScene().name);
+    }
+
+    void ReturnToMap()
+    {/*
+        if (finalIsWin)
+        {
+            string enemyId = K_GameManager.Instance.currentEnemyId;
+
+            if (!string.IsNullOrEmpty(enemyId))
+            {
+                if (!K_GameManager.Instance.defeatedEnemyIds.Contains(enemyId))
+                    K_GameManager.Instance.defeatedEnemyIds.Add(enemyId);
+
+                if (!K_GameManager.Instance.unlockedItemIds.Contains(enemyId))
+                    K_GameManager.Instance.unlockedItemIds.Add(enemyId);
+            }
+        }
+
+        SceneManager.LoadScene("yuanpeiyu");*/
+
+        StartCoroutine(FadeAndLoad());
+    }
+
+    IEnumerator FadeAndLoad()
+    {
+        float timer = 0f;
+        Color color = fadeImage.color;
+
+        while (timer < fadeDuration)
+        {
+            timer += Time.deltaTime;
+            float alpha = Mathf.Lerp(0f, 1f, timer / fadeDuration);
+
+            color.a = alpha;
+            fadeImage.color = color;
+
+            yield return null;
+        }
+
+        // ▼ 勝利時の登録処理
+        if (finalIsWin && K_GameManager.Instance != null)
+        {
+            string enemyId = K_GameManager.Instance.currentEnemyId;
+
+            if (!string.IsNullOrEmpty(enemyId))
+            {
+                if (!K_GameManager.Instance.defeatedEnemyIds.Contains(enemyId))
+                    K_GameManager.Instance.defeatedEnemyIds.Add(enemyId);
+
+                if (!K_GameManager.Instance.unlockedItemIds.Contains(enemyId))
+                    K_GameManager.Instance.unlockedItemIds.Add(enemyId);
+            }
+        }
+
+        SceneManager.LoadScene("yuanpeiyu");
     }
 }

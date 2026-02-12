@@ -10143,6 +10143,18 @@ PrefabInstance:
       value: GameManager
       objectReference: {fileID: 0}
     - target: {fileID: 2408731306815467070, guid: 8ebb6ea1abefae943bfb0e49431035be, type: 3}
+      propertyPath: fadeImage
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 2408731306815467070, guid: 8ebb6ea1abefae943bfb0e49431035be, type: 3}
+      propertyPath: fadePrefab
+      value: 
+      objectReference: {fileID: 7587769923446820634, guid: d924b84bcc52783489f62c47a63706a2, type: 3}
+    - target: {fileID: 2408731306815467070, guid: 8ebb6ea1abefae943bfb0e49431035be, type: 3}
+      propertyPath: fadeDuration
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 2408731306815467070, guid: 8ebb6ea1abefae943bfb0e49431035be, type: 3}
       propertyPath: itemGetMessageUI
       value: 
       objectReference: {fileID: 1189882680}
