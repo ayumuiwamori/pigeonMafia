@@ -24,6 +24,11 @@ public class Level1Controller : MonoBehaviour
     [Header("Audio")]
     public AudioSource bgmSource;        // 背景音乐
 
+    [Header("SE")]
+    [SerializeField] AudioSource seSource;   // 効果音用
+    [SerializeField] AudioClip winSE;        // 勝利SE
+    [SerializeField] AudioClip loseSE;
+
     private int playerScore = 0;
     private int enemyScore = 0;
     private float timer;
@@ -92,6 +97,10 @@ public class Level1Controller : MonoBehaviour
             winImage.gameObject.SetActive(true);
             loseImage.gameObject.SetActive(false);
             restartButton.SetActive(false); // 胜利不显示Restart
+
+            // ★ 勝利SE再生
+            if (seSource != null && winSE != null)
+                seSource.PlayOneShot(winSE);
         }
         else
         {
