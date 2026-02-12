@@ -7024,6 +7024,9 @@ PrefabInstance:
     - {fileID: 9001042761576616273, guid: 0ce4357f64d9f72488f9c22889282ba3, type: 3}
     - {fileID: 5791224175708218450, guid: 0ce4357f64d9f72488f9c22889282ba3, type: 3}
     m_AddedGameObjects:
+    - targetCorrespondingSourceObject: {fileID: 2298275385788569601, guid: 0ce4357f64d9f72488f9c22889282ba3, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1431291044}
     - targetCorrespondingSourceObject: {fileID: 743302764353427492, guid: 0ce4357f64d9f72488f9c22889282ba3, type: 3}
       insertIndex: 1
       addedObject: {fileID: 42929984}
@@ -8290,6 +8293,81 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: a1c5c962bd171db408b6e97e9c376cd5, type: 3}
+--- !u!1 &1431291043
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1431291044}
+  - component: {fileID: 1431291046}
+  - component: {fileID: 1431291045}
+  m_Layer: 5
+  m_Name: Fade
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 0
+--- !u!224 &1431291044
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1431291043}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1572903709}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 1, y: 1}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 0, y: 0}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &1431291045
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1431291043}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
+  m_Material: {fileID: 0}
+  m_Color: {r: 0, g: 0, b: 0, a: 1}
+  m_RaycastTarget: 1
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_Sprite: {fileID: 0}
+  m_Type: 0
+  m_PreserveAspect: 0
+  m_FillCenter: 1
+  m_FillMethod: 4
+  m_FillAmount: 1
+  m_FillClockwise: 1
+  m_FillOrigin: 0
+  m_UseSpriteMesh: 0
+  m_PixelsPerUnitMultiplier: 1
+--- !u!222 &1431291046
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1431291043}
+  m_CullTransparentMesh: 1
 --- !u!1 &1438630316
 GameObject:
   m_ObjectHideFlags: 0
@@ -9371,6 +9449,11 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 1, y: 1}
   m_EdgeRadius: 0
+--- !u!224 &1572903709 stripped
+RectTransform:
+  m_CorrespondingSourceObject: {fileID: 2298275385788569601, guid: 0ce4357f64d9f72488f9c22889282ba3, type: 3}
+  m_PrefabInstance: {fileID: 1189882679}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1573532513
 GameObject:
   m_ObjectHideFlags: 0
@@ -10145,14 +10228,14 @@ PrefabInstance:
     - target: {fileID: 2408731306815467070, guid: 8ebb6ea1abefae943bfb0e49431035be, type: 3}
       propertyPath: fadeImage
       value: 
-      objectReference: {fileID: 0}
+      objectReference: {fileID: 1431291045}
     - target: {fileID: 2408731306815467070, guid: 8ebb6ea1abefae943bfb0e49431035be, type: 3}
       propertyPath: fadePrefab
       value: 
-      objectReference: {fileID: 7587769923446820634, guid: d924b84bcc52783489f62c47a63706a2, type: 3}
+      objectReference: {fileID: 0}
     - target: {fileID: 2408731306815467070, guid: 8ebb6ea1abefae943bfb0e49431035be, type: 3}
       propertyPath: fadeDuration
-      value: 3
+      value: 1.5
       objectReference: {fileID: 0}
     - target: {fileID: 2408731306815467070, guid: 8ebb6ea1abefae943bfb0e49431035be, type: 3}
       propertyPath: itemGetMessageUI

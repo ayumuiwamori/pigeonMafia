@@ -44,10 +44,8 @@ public class K_GameManager : MonoBehaviour
     public bool hasSavedBattery = false;
 
     [Header("Fade")]
+    [SerializeField] Image fadeImage;
     [SerializeField] float fadeDuration = 1.5f;
-    [SerializeField] GameObject fadePrefab;
-
-    private Image fadeImage;
 
     public void SavePlayerPosition(Transform player)
     {
@@ -65,15 +63,6 @@ public class K_GameManager : MonoBehaviour
 
         Instance = this;
         DontDestroyOnLoad(gameObject);
-
-        // ★ フェードUI生成
-        if (fadePrefab != null)
-        {
-            GameObject fadeObj = Instantiate(fadePrefab);
-            DontDestroyOnLoad(fadeObj);
-
-            fadeImage = fadeObj.GetComponentInChildren<Image>();
-        }
 
         SceneManager.sceneLoaded += OnSceneLoaded; // ★追加
     }
