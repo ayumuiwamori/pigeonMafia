@@ -19,5 +19,5 @@ MonoBehaviour:
   imageAnchoredPosition: {x: 800, y: -570}
   imageScale: {x: 17, y: 9, z: 1}
   cutInEnemyId: Enemy3
-  battleSceneName: K_Sanple
+  battleSceneName: 3
   enemyId: EnemyStage3

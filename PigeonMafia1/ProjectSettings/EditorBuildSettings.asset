@@ -50,6 +50,18 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/kiridume/Scenes/K_Sanple.unity
     guid: f66e26c57e1dc8946956068d29a4edb8
+  - enabled: 1
+    path: Assets/battle/scenes/1.unity
+    guid: 73b40f8dfa263b54bb50324d339bdec2
+  - enabled: 1
+    path: Assets/battle/scenes/2.unity
+    guid: 2e39bd1adc6ca014e8af6f10625d86fa
+  - enabled: 1
+    path: Assets/battle/scenes/3.unity
+    guid: ac776229e07b45f43aa3163372f2c15f
+  - enabled: 1
+    path: Assets/battle/scenes/4.unity
+    guid: 67a5a8da8035c634e9d7033a2648e277
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
   m_UseUCBPForAssetBundles: 0
