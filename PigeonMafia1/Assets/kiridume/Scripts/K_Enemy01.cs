@@ -40,11 +40,14 @@ public class K_Enemy01 : MonoBehaviour
 
     [Header("出現条件")]
     [SerializeField] Interect.ItemType requiredItem;
-    [SerializeField] bool requireItem = false;
+    //[SerializeField] bool requireItem = false;
+
+    [Header("表示制御用")]
+    [SerializeField] GameObject enemyVisualRoot; // 見た目や当たり判定をまとめた親
 
     bool isPlayerInRange = false;
 
-    bool isUnlocked = false;
+    //bool isUnlocked = false;
 
     BattleState state = BattleState.None;
 
@@ -55,14 +58,10 @@ public class K_Enemy01 : MonoBehaviour
     void Start()
     {
         // アイテム所持チェック
-        if (requireItem)
+        /*if (requireItem)
         {
-            /*if (!OwnedItemsData.Instance.HasItem(requiredItem))
-            {
-                Destroy(gameObject);
-                return;
-            }*/
-        }
+            CheckSpawnCondition();
+        }*/
 
         // すでに倒されているなら削除
         if (K_GameManager.Instance.defeatedEnemyIds.Contains(enemyData.enemyId))
@@ -71,7 +70,7 @@ public class K_Enemy01 : MonoBehaviour
             return;
         }
 
-        CheckSpawnCondition();
+        //CheckSpawnCondition();
 
         if (undiscoveredUI != null)
             undiscoveredUI.SetActive(true);
@@ -110,7 +109,7 @@ public class K_Enemy01 : MonoBehaviour
             StartCoroutine(StartBattleCoroutine());
         }*/
 
-        CheckSpawnCondition();
+        //CheckSpawnCondition();
 
         if (!isPlayerInRange) return;
 
@@ -123,30 +122,20 @@ public class K_Enemy01 : MonoBehaviour
             StartCoroutine(StartBattleCoroutine());
         }
     }
-
+    /*
     void CheckSpawnCondition()
     {
-        if (!requireItem)
+        if (!requireItem) return;
+        if (OwnedItemsData.Instance == null)
         {
-            gameObject.SetActive(true);
+            gameObject.SetActive(false);
             return;
         }
 
         bool hasItem = OwnedItemsData.Instance.HasItem(requiredItem);
 
-        if (hasItem)
-        {
-            if (!isUnlocked)
-            {
-                gameObject.SetActive(true);
-                isUnlocked = true;
-            }
-        }
-        else
-        {
-            gameObject.SetActive(false);
-        }
-    }
+        gameObject.SetActive(hasItem);
+    }*/
 
     private void OnTriggerEnter2D(Collider2D collision)
     {
