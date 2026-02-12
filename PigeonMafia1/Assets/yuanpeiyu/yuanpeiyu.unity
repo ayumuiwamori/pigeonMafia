@@ -2831,6 +2831,10 @@ PrefabInstance:
       propertyPath: undiscoveredUI
       value: 
       objectReference: {fileID: 1189882683}
+    - target: {fileID: 657437778767295838, guid: 54ee1aed1f1a160479684390c3c906a0, type: 3}
+      propertyPath: requiredEnemyId
+      value: EnemyStage2
+      objectReference: {fileID: 0}
     - target: {fileID: 1051828029135135531, guid: 54ee1aed1f1a160479684390c3c906a0, type: 3}
       propertyPath: m_Color.b
       value: 0.980212
@@ -2849,11 +2853,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5883528493948681079, guid: 54ee1aed1f1a160479684390c3c906a0, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 0
+      value: 18.34
       objectReference: {fileID: 0}
     - target: {fileID: 5883528493948681079, guid: 54ee1aed1f1a160479684390c3c906a0, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 4
+      value: 14.33
       objectReference: {fileID: 0}
     - target: {fileID: 5883528493948681079, guid: 54ee1aed1f1a160479684390c3c906a0, type: 3}
       propertyPath: m_LocalPosition.z
@@ -6416,6 +6420,10 @@ PrefabInstance:
       propertyPath: undiscoveredUI
       value: 
       objectReference: {fileID: 1189882683}
+    - target: {fileID: 657437778767295838, guid: 54ee1aed1f1a160479684390c3c906a0, type: 3}
+      propertyPath: requiredEnemyId
+      value: EnemyStage3
+      objectReference: {fileID: 0}
     - target: {fileID: 1051828029135135531, guid: 54ee1aed1f1a160479684390c3c906a0, type: 3}
       propertyPath: m_Color.b
       value: 1
@@ -6434,11 +6442,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5883528493948681079, guid: 54ee1aed1f1a160479684390c3c906a0, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 10
+      value: -3.69
       objectReference: {fileID: 0}
     - target: {fileID: 5883528493948681079, guid: 54ee1aed1f1a160479684390c3c906a0, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 5
+      value: 19.72
       objectReference: {fileID: 0}
     - target: {fileID: 5883528493948681079, guid: 54ee1aed1f1a160479684390c3c906a0, type: 3}
       propertyPath: m_LocalPosition.z
@@ -13003,17 +13011,21 @@ PrefabInstance:
       propertyPath: undiscoveredUI
       value: 
       objectReference: {fileID: 1189882683}
+    - target: {fileID: 657437778767295838, guid: 54ee1aed1f1a160479684390c3c906a0, type: 3}
+      propertyPath: requiredEnemyId
+      value: EnemyStage1
+      objectReference: {fileID: 0}
     - target: {fileID: 1051828029135135531, guid: 54ee1aed1f1a160479684390c3c906a0, type: 3}
       propertyPath: m_Enabled
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 5883528493948681079, guid: 54ee1aed1f1a160479684390c3c906a0, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 15
+      value: 5.7
       objectReference: {fileID: 0}
     - target: {fileID: 5883528493948681079, guid: 54ee1aed1f1a160479684390c3c906a0, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -3
+      value: 3.46
       objectReference: {fileID: 0}
     - target: {fileID: 5883528493948681079, guid: 54ee1aed1f1a160479684390c3c906a0, type: 3}
       propertyPath: m_LocalPosition.z
