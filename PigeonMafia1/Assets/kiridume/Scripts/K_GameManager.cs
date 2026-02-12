@@ -5,6 +5,7 @@ using System.Collections.Generic;
 class GameSaveData
 {
     public List<string> obtainedItemIds;
+    public List<string> unlockedItemIds;
 
     // プレイヤー位置を追加
     public float playerPosX;
@@ -30,6 +31,9 @@ public class K_GameManager : MonoBehaviour
 
     public string currentEnemyId;
     public HashSet<string> defeatedEnemyIds = new HashSet<string>();
+
+    // ↓ ここに追加
+    public HashSet<string> unlockedItemIds = new HashSet<string>();
 
     public HashSet<string> obtainedItemIds = new HashSet<string>();
 
@@ -80,6 +84,9 @@ public class K_GameManager : MonoBehaviour
 
         obtainedItemIds = new HashSet<string>(data.obtainedItemIds);
 
+        // ★追加
+        unlockedItemIds = new HashSet<string>(data.unlockedItemIds);
+
         // ★ 位置は「保存しておくだけ」
         savedPlayerPosition = new Vector3(
             data.playerPosX,
@@ -101,6 +108,9 @@ public class K_GameManager : MonoBehaviour
         GameSaveData data = new GameSaveData();
 
         data.obtainedItemIds = new List<string>(obtainedItemIds);
+
+        // ★追加
+        data.unlockedItemIds = new List<string>(unlockedItemIds);
 
         // ★ プレイヤー位置保存
         GameObject player = GameObject.FindWithTag("Player");

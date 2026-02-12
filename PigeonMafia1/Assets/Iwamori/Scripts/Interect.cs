@@ -20,6 +20,8 @@ public class Interect : MonoBehaviour
     [Header("ItemID（一意）")]
     [SerializeField] private string itemId;
 
+    [SerializeField] private string requiredEnemyId;
+
 
     private GameObject lockonTarget;
     private Collider2D colliderCache;
@@ -41,6 +43,17 @@ public class Interect : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
+        // ★ 敵撃破後でなければ出さない
+        if (!string.IsNullOrEmpty(requiredEnemyId))
+        {
+            if (K_GameManager.Instance == null ||
+                !K_GameManager.Instance.unlockedItemIds.Contains(requiredEnemyId))
+            {
+                gameObject.SetActive(false);
+                return;
+            }
+        }
+
         // すでに取得済みなら消す
         if (!string.IsNullOrEmpty(itemId)
             && K_GameManager.Instance != null

@@ -21,6 +21,12 @@ public class a : MonoBehaviour
     {
         string enemyId = K_GameManager.Instance.currentEnemyId;
 
+        // Œ‚”j“o˜^
+        K_GameManager.Instance.defeatedEnemyIds.Add(enemyId);
+
+        // š ƒAƒCƒeƒ€‰ğ•ú“o˜^
+        K_GameManager.Instance.unlockedItemIds.Add(enemyId);
+
         if (!string.IsNullOrEmpty(enemyId))
         {
             K_GameManager.Instance.defeatedEnemyIds.Add(enemyId);
