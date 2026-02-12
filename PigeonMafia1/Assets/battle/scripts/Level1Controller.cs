@@ -9,7 +9,10 @@ public class Level1Controller : MonoBehaviour
     public TextMeshProUGUI playerScoreText;
     public TextMeshProUGUI enemyScoreText;
     public TextMeshProUGUI timeText;
-    public TextMeshProUGUI resultText;
+
+    [Header("UI Images")]
+    public Image winImage;          // 胜利图片
+    public Image loseImage;         // 失败图片
 
     [Header("UI Buttons")]
     public GameObject restartButton;
@@ -29,15 +32,20 @@ public class Level1Controller : MonoBehaviour
     void Start()
     {
         timer = gameTime;
-        restartButton.SetActive(false);
-        resultText.text = "";
-        UpdateUI();
 
-        // 播放背景音乐
+        // 初始化 UI
+        playerScoreText.text = "Player: 0";
+        enemyScoreText.text = "Enemy: 0";
+        timeText.text = "Time: " + Mathf.Ceil(timer);
+        restartButton.SetActive(false);
+        winImage.gameObject.SetActive(false);
+        loseImage.gameObject.SetActive(false);
+
+        // 播放 BGM
         if (bgmSource != null)
             bgmSource.Play();
 
-        // 每秒敌人自动加分
+        // 每秒敌人加分
         InvokeRepeating(nameof(EnemyAddScore), 1f, 1f);
     }
 
@@ -45,7 +53,7 @@ public class Level1Controller : MonoBehaviour
     {
         if (isGameOver) return;
 
-        // 倒计时
+        // 游戏倒计时
         timer -= Time.deltaTime;
         timeText.text = "" + Mathf.Ceil(timer);
 
@@ -59,7 +67,6 @@ public class Level1Controller : MonoBehaviour
             PlayerAddScore();
     }
 
-    // 敌人自动加分
     void EnemyAddScore()
     {
         if (isGameOver) return;
@@ -67,7 +74,6 @@ public class Level1Controller : MonoBehaviour
         UpdateUI();
     }
 
-    // 玩家加分（按钮绑定）
     public void PlayerAddScore()
     {
         if (isGameOver) return;
@@ -75,7 +81,6 @@ public class Level1Controller : MonoBehaviour
         UpdateUI();
     }
 
-    // 游戏结束逻辑
     void EndGame()
     {
         isGameOver = true;
@@ -83,40 +88,32 @@ public class Level1Controller : MonoBehaviour
 
         if (playerScore > enemyScore)
         {
-            // 玩家赢
-            resultText.text = "<color=green>YOU WIN!</color>";
-
-            // 胜利后不显示 Restart 按钮
-            restartButton.SetActive(false);
-
-            // 停止 BGM
-            if (bgmSource != null)
-                bgmSource.Stop();
+            // 玩家胜利
+            winImage.gameObject.SetActive(true);
+            loseImage.gameObject.SetActive(false);
+            restartButton.SetActive(false); // 胜利不显示Restart
         }
         else
         {
-            // 玩家输
-            resultText.text = "<color=red>YOU LOSE!</color>";
-
-            // 失败时显示 Restart 按钮
-            restartButton.SetActive(true);
-
-            if (bgmSource != null)
-                bgmSource.Stop();
+            // 玩家失败
+            winImage.gameObject.SetActive(false);
+            loseImage.gameObject.SetActive(true);
+            restartButton.SetActive(true); // 失败可以重开
         }
+
+        // 停止 BGM
+        if (bgmSource != null)
+            bgmSource.Stop();
     }
 
-    // 更新 UI
     void UpdateUI()
     {
         if (playerScoreText != null)
             playerScoreText.text = "" + playerScore;
-
         if (enemyScoreText != null)
             enemyScoreText.text = "" + enemyScore;
     }
 
-    // Restart 按钮绑定方法
     public void Restart()
     {
         SceneManager.LoadScene(SceneManager.GetActiveScene().name);
