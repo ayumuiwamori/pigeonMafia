@@ -38,6 +38,10 @@ public class K_Enemy01 : MonoBehaviour
     [Header("非表示にしたい")]
     [SerializeField] GameObject notesInfo;
 
+    [Header("出現条件")]
+    [SerializeField] Interect.ItemType requiredItem;
+    [SerializeField] bool requireItem = false;
+
     bool isPlayerInRange = false;
 
     BattleState state = BattleState.None;
@@ -48,6 +52,17 @@ public class K_Enemy01 : MonoBehaviour
 
     void Start()
     {
+        // アイテム所持チェック
+        if (requireItem)
+        {
+            if (!OwnedItemsData.Instance.HasItem(requiredItem))
+            {
+                Destroy(gameObject);
+                return;
+            }
+        }
+
+        // すでに倒されているなら削除
         if (K_GameManager.Instance.defeatedEnemyIds.Contains(enemyData.enemyId))
         {
             Destroy(gameObject);
