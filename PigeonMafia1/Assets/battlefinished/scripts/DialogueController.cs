@@ -1,6 +1,5 @@
 using UnityEngine;
-using UnityEngine.UI;
-using TMPro;
+using UnityEngine.UI;  // ⭐ 改用普通 UI Text 需要的命名空间
 
 public class DialogueController : MonoBehaviour
 {
@@ -15,7 +14,7 @@ public class DialogueController : MonoBehaviour
 
     [Header("对话框")]
     public GameObject dialogueBox;     // 对话框父物体
-    public TMP_Text dialogueText;      // 对话文字
+    public Text dialogueText;         // ⭐ 改为普通 UI Text（Legacy）
 
     [Header("音效")]
     public AudioSource sePlayer;
