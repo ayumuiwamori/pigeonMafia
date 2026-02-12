@@ -44,6 +44,8 @@ public class K_Enemy01 : MonoBehaviour
 
     bool isPlayerInRange = false;
 
+    bool isUnlocked = false;
+
     BattleState state = BattleState.None;
 
     PlayerController player;
@@ -55,11 +57,11 @@ public class K_Enemy01 : MonoBehaviour
         // アイテム所持チェック
         if (requireItem)
         {
-            if (!OwnedItemsData.Instance.HasItem(requiredItem))
+            /*if (!OwnedItemsData.Instance.HasItem(requiredItem))
             {
                 Destroy(gameObject);
                 return;
-            }
+            }*/
         }
 
         // すでに倒されているなら削除
@@ -68,6 +70,8 @@ public class K_Enemy01 : MonoBehaviour
             Destroy(gameObject);
             return;
         }
+
+        CheckSpawnCondition();
 
         if (undiscoveredUI != null)
             undiscoveredUI.SetActive(true);
@@ -106,6 +110,8 @@ public class K_Enemy01 : MonoBehaviour
             StartCoroutine(StartBattleCoroutine());
         }*/
 
+        CheckSpawnCondition();
+
         if (!isPlayerInRange) return;
 
         if (state == BattleState.None && Input.GetKeyDown(KeyCode.E))
@@ -115,6 +121,30 @@ public class K_Enemy01 : MonoBehaviour
             K_GameManager.Instance.currentEnemyId = enemyData.enemyId;
 
             StartCoroutine(StartBattleCoroutine());
+        }
+    }
+
+    void CheckSpawnCondition()
+    {
+        if (!requireItem)
+        {
+            gameObject.SetActive(true);
+            return;
+        }
+
+        bool hasItem = OwnedItemsData.Instance.HasItem(requiredItem);
+
+        if (hasItem)
+        {
+            if (!isUnlocked)
+            {
+                gameObject.SetActive(true);
+                isUnlocked = true;
+            }
+        }
+        else
+        {
+            gameObject.SetActive(false);
         }
     }
 

@@ -31,10 +31,21 @@ public class Level2Controller : MonoBehaviour
     public AudioSource seSource;          // 音效播放
     public AudioClip correctSE;           // 正确按键音效
 
+    [Header("Fade")]
+    [SerializeField] Image fadeImage;
+    [SerializeField] float fadeDuration = 1.5f;
+
+    [SerializeField] AudioClip winSE;
+    [SerializeField] AudioClip loseSE;
+
+    private bool isWaitingForInput = false;
+    private bool finalIsWin = false;
+
     private float timer;
     private float arrowTimer;
     private bool isGameOver = false;
-    private KeyCode correctKey;
+    private KeyCode correctKey1;
+    private KeyCode correctKey2;
 
     void Start()
     {
@@ -52,6 +63,16 @@ public class Level2Controller : MonoBehaviour
 
     void Update()
     {
+        // ★ リザルト後の入力待ち
+        if (isWaitingForInput)
+        {
+            if (Input.GetKeyDown(KeyCode.E) || Input.GetMouseButtonDown(0))
+            {
+                ReturnToMap();
+            }
+            return;
+        }
+
         if (isGameOver) return;
 
         // 游戏倒计时
@@ -82,19 +103,23 @@ public class Level2Controller : MonoBehaviour
         {
             case 0:
                 directionImage.sprite = upArrow;
-                correctKey = KeyCode.W;
+                correctKey1 = KeyCode.W;
+                correctKey2 = KeyCode.UpArrow;
                 break;
             case 1:
                 directionImage.sprite = downArrow;
-                correctKey = KeyCode.S;
+                correctKey1 = KeyCode.S;
+                correctKey2 = KeyCode.DownArrow;
                 break;
             case 2:
                 directionImage.sprite = leftArrow;
-                correctKey = KeyCode.A;
+                correctKey1 = KeyCode.A;
+                correctKey2 = KeyCode.LeftArrow;
                 break;
             case 3:
                 directionImage.sprite = rightArrow;
-                correctKey = KeyCode.D;
+                correctKey1 = KeyCode.D;
+                correctKey2 = KeyCode.RightArrow;
                 break;
         }
 
@@ -105,7 +130,7 @@ public class Level2Controller : MonoBehaviour
     {
         if (Input.anyKeyDown)
         {
-            if (Input.GetKeyDown(correctKey))
+            if (Input.GetKeyDown(correctKey1) || Input.GetKeyDown(correctKey2))
             {
                 // 播放正确音效
                 if (seSource != null && correctSE != null)
@@ -120,7 +145,11 @@ public class Level2Controller : MonoBehaviour
             else if (Input.GetKeyDown(KeyCode.W) ||
                      Input.GetKeyDown(KeyCode.A) ||
                      Input.GetKeyDown(KeyCode.S) ||
-                     Input.GetKeyDown(KeyCode.D))
+                     Input.GetKeyDown(KeyCode.D) ||
+                     Input.GetKeyDown(KeyCode.UpArrow) ||
+                     Input.GetKeyDown(KeyCode.DownArrow) ||
+                     Input.GetKeyDown(KeyCode.LeftArrow) ||
+                     Input.GetKeyDown(KeyCode.RightArrow))
             {
                 Lose();
             }
@@ -137,27 +166,82 @@ public class Level2Controller : MonoBehaviour
     void Win()
     {
         isGameOver = true;
+        finalIsWin = true;
+
         winImage.gameObject.SetActive(true);
         loseImage.gameObject.SetActive(false);
         restartButton.SetActive(false);
 
         if (bgmSource != null)
             bgmSource.Stop();
+
+        if (seSource != null && winSE != null)
+            seSource.PlayOneShot(winSE, 1.5f);
+
+        isWaitingForInput = true;
+
     }
 
     void Lose()
     {
         isGameOver = true;
+        finalIsWin = false;
+
         winImage.gameObject.SetActive(false);
         loseImage.gameObject.SetActive(true);
         restartButton.SetActive(true);
 
         if (bgmSource != null)
             bgmSource.Stop();
+
+        if (seSource != null && loseSE != null)
+            seSource.PlayOneShot(loseSE, 1.5f);
+
+        isWaitingForInput = true;
     }
 
     public void Restart()
     {
         SceneManager.LoadScene(SceneManager.GetActiveScene().name);
     }
+
+    void ReturnToMap()
+    {
+        StartCoroutine(FadeAndLoad());
+    }
+
+    System.Collections.IEnumerator FadeAndLoad()
+    {
+        float timer = 0f;
+        Color color = fadeImage.color;
+
+        while (timer < fadeDuration)
+        {
+            timer += Time.deltaTime;
+            float alpha = Mathf.Lerp(0f, 1f, timer / fadeDuration);
+
+            color.a = alpha;
+            fadeImage.color = color;
+
+            yield return null;
+        }
+
+        // ▼ 勝利時の登録処理
+        if (finalIsWin && K_GameManager.Instance != null)
+        {
+            string enemyId = K_GameManager.Instance.currentEnemyId;
+
+            if (!string.IsNullOrEmpty(enemyId))
+            {
+                if (!K_GameManager.Instance.defeatedEnemyIds.Contains(enemyId))
+                    K_GameManager.Instance.defeatedEnemyIds.Add(enemyId);
+
+                if (!K_GameManager.Instance.unlockedItemIds.Contains(enemyId))
+                    K_GameManager.Instance.unlockedItemIds.Add(enemyId);
+            }
+        }
+
+        SceneManager.LoadScene("yuanpeiyu");
+    }
+
 }

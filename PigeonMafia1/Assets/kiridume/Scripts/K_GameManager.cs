@@ -162,7 +162,18 @@ public class K_GameManager : MonoBehaviour
 
     void OnSceneLoaded(Scene scene, LoadSceneMode mode)
     {
-        StartCoroutine(FadeIn());
+        // š ƒV[ƒ““à‚Ì fadeImage ‚ğ’T‚·
+        fadeImage = GameObject.Find("Fade")?.GetComponent<Image>();
+
+        if (fadeImage != null)
+            StartCoroutine(FadeIn());
+
+        //StartCoroutine(FadeIn());
+    }
+
+    public void SetFadeImage(Image img)
+    {
+        fadeImage = img;
     }
 
     IEnumerator FadeIn()
@@ -189,5 +200,9 @@ public class K_GameManager : MonoBehaviour
 
         color.a = 0f;
         fadeImage.color = color;
+
+        // š ’Ç‰Á‚±‚±
+        fadeImage.raycastTarget = false;
+
     }
 }

@@ -137,7 +137,7 @@ public class BatteryController : MonoBehaviour
         // SEçƒê∂
         if (SEManager.Instance != null)
         {
-            SEManager.Instance.Play(SEType.Discovery, 0.3f);
+            SEManager.Instance.Play(SEType.Discovery, 0.2f);
         }
     }
 

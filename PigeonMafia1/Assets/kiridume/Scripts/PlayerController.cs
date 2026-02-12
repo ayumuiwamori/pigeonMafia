@@ -301,7 +301,7 @@ public class PlayerController : MonoBehaviour
         }
         if (K_flashlight != null)
         {
-            float intensity = Mathf.Lerp(0.2f, 15f, K_currentBattery / K_maxBattery);
+            float intensity = Mathf.Lerp(0.2f, 30f, K_currentBattery / K_maxBattery);
             K_flashlight.intensity = intensity;
         }
     }
