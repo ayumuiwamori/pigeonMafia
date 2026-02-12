@@ -12,7 +12,7 @@ public class EnemyBattleData : ScriptableObject
 
     [Header("セリフ")]
     [TextArea]
-    public string battleMessage;
+    public string[] battleMessages;
 
     [Header("表示用画像")]
     public GameObject enemyImagePrefab;

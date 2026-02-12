@@ -23,6 +23,8 @@ public class PressEMessageZone : MonoBehaviour
     bool isPlayerInside = false;
     bool isMessageShowing = false;
 
+    float inputBlockTimer = 0f;
+
     void Awake()
     {
         GetComponent<Collider2D>().isTrigger = true;
@@ -38,6 +40,13 @@ public class PressEMessageZone : MonoBehaviour
 
     void Update()
     {
+        //追加
+        if (inputBlockTimer > 0f)
+        {
+            inputBlockTimer -= Time.deltaTime;
+            return;
+        }
+
         if (!isPlayerInside) return;
 
         // メッセージ表示中は受付しない
@@ -67,6 +76,8 @@ public class PressEMessageZone : MonoBehaviour
                 player.SetControlLock(false);
 
             isMessageShowing = false;
+
+            inputBlockTimer = 0.2f;   // ← 追加（0.2秒だけ受付しない）
 
             if (isPlayerInside && textCanvas != null)
                 textCanvas.SetActive(true);

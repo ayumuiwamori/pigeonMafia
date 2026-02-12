@@ -207,7 +207,7 @@ public class K_Enemy01 : MonoBehaviour
             StartCoroutine(LoadBattleScene());
         });*/
 
-        messageUI.ShowMessage(new string[] { enemyData.battleMessage }, () =>
+        messageUI.ShowMessage(enemyData.battleMessages, () =>
         {
             if (spawnedEnemyImage != null)
                 Destroy(spawnedEnemyImage);
