@@ -13,7 +13,7 @@ public class ItemGetMessageUI : MonoBehaviour
     public float charInterval = 0.05f;   // 1文字ごとの表示間隔
     public float blinkInterval = 0.5f;
 
-    Coroutine currentCoroutine;
+    Coroutine typingCoroutine;
     Coroutine blinkCoroutine;
 
     bool isTyping = false;
@@ -51,15 +51,12 @@ public class ItemGetMessageUI : MonoBehaviour
 
     public void ShowMessage(string[] messageArray, System.Action onFinished, bool isEnemyMessage = false)
     {
-        if (currentCoroutine != null)
-        {
-            StopCoroutine(currentCoroutine);
-        }
+        //追加
+        if (typingCoroutine != null)
+            StopCoroutine(typingCoroutine);
 
         if (blinkCoroutine != null)
-        {
             StopCoroutine(blinkCoroutine);
-        }
 
         messages = messageArray;
         currentIndex = 0;
@@ -76,11 +73,42 @@ public class ItemGetMessageUI : MonoBehaviour
             bgmAudioSource.PlayOneShot(enemyMessageBGM);
         }
 
-        isTyping = true;
+        StartTyping();
+        /*isTyping = true;
         isWaitingInput = false;
         //waitForKeyRelease = true;
 
-        currentCoroutine = StartCoroutine(TypeMessage(messages[currentIndex]));
+        currentCoroutine = StartCoroutine(TypeMessage(messages[currentIndex]));*/
+    }
+
+    void Update()
+    {
+        if (!background.activeSelf) return;
+
+        if (Input.GetKeyDown(KeyCode.E))
+        {
+            if (isTyping)
+            {
+                // 文章を即全文表示
+                CompleteTyping();
+            }
+            else if (isWaitingInput)
+            {
+                NextMessage();
+            }
+        }
+    }
+
+    void StartTyping()
+    {
+        messageText.text = "";
+        isTyping = true;
+        isWaitingInput = false;
+
+        if (nextIcon != null)
+            nextIcon.SetActive(false);
+
+        typingCoroutine = StartCoroutine(TypeMessage(messages[currentIndex]));
     }
 
     IEnumerator TypeMessage(string message)
@@ -141,31 +169,62 @@ public class ItemGetMessageUI : MonoBehaviour
 
         Close();*/
 
-        while (!Input.GetKeyDown(KeyCode.E))
+        for (int i = 0; i < message.Length; i++)
         {
-            yield return null;
+            messageText.text += message[i];
+
+            if (typeSE != null && audioSource != null)
+                audioSource.PlayOneShot(typeSE);
+
+            yield return new WaitForSecondsRealtime(charInterval);
         }
 
-        // 次の文章があるかチェック
+        isTyping = false;
+        isWaitingInput = true;
+
+        if (nextIcon != null)
+            blinkCoroutine = StartCoroutine(BlinkNextIcon());
+    }
+
+    void CompleteTyping()
+    {
+        if (typingCoroutine != null)
+            StopCoroutine(typingCoroutine);
+
+        // すでに点滅中なら止める
+        if (blinkCoroutine != null)
+            StopCoroutine(blinkCoroutine);
+
+        messageText.text = messages[currentIndex];
+        isTyping = false;
+        isWaitingInput = true;
+
+        if (nextIcon != null)
+            blinkCoroutine = StartCoroutine(BlinkNextIcon());
+    }
+
+    void NextMessage()
+    {
+        if (blinkCoroutine != null)
+            StopCoroutine(blinkCoroutine);
+
         currentIndex++;
 
         if (currentIndex < messages.Length)
         {
-            // 次の文章を表示
-            currentCoroutine = StartCoroutine(TypeMessage(messages[currentIndex]));
+            StartTyping();
         }
         else
         {
-            // すべて表示し終わったら閉じる
             Close();
         }
     }
-
+    /*
     // 外から今入力待ちかを見れるように
     public bool IsWaitingInput()
     {
         return isWaitingInput || isTyping;
-    }
+    }*/
 
     IEnumerator BlinkNextIcon()
     {
@@ -217,5 +276,10 @@ public class ItemGetMessageUI : MonoBehaviour
 
         onFinishCallback?.Invoke();
         onFinishCallback = null;
+    }
+
+    public bool IsShowing()
+    {
+        return background.activeSelf;
     }
 }

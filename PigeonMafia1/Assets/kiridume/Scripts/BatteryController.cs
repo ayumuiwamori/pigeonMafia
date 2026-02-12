@@ -22,6 +22,9 @@ public class BatteryController : MonoBehaviour
     [Header("ユニークID")]
     public string objectId;
 
+    [Header("メッセージUI")]
+    [SerializeField] ItemGetMessageUI messageUI;
+
     void Start()
     {
         // すでに消えているなら即削除
@@ -52,19 +55,26 @@ public class BatteryController : MonoBehaviour
 
         if (K_PlayerOnTrigger && Input.GetKeyDown(KeyCode.E))
         {
-            if (player != null)
+            if (player != null && messageUI != null)
             {
-                player.RechargeBattery(K_rechargeAmount);
+                K_PlayerOnTrigger = false;
 
-                //GameManagerに
-                K_GameManager.Instance
-                    ?.ShowItemMessage("バッテリーを拾いました");
+                player.SetControlLock(true);
+
+                player.RechargeBattery(K_rechargeAmount);
 
                 SEManager.Instance.Play(SEType.BatteryGet, 0.2f);
 
                 K_GameManager.Instance.destroyedObjectIds.Add(objectId);
 
+                messageUI.ShowMessage(
+            new string[] { "バッテリーを拾いました" },
+            () =>
+            {
+                player.SetControlLock(false);
                 Destroy(gameObject);
+            }
+        );
             }
         }
     }
