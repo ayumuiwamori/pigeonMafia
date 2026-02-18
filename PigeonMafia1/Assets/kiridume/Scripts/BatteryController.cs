@@ -3,76 +3,67 @@ using UnityEngine.UI;
 
 public class BatteryController : MonoBehaviour
 {
-    public float K_rechargeAmount = 30f;
+    public float K_rechargeAmount = 30f; //バッテリー回復量
 
-    //private bool isPlayerInRange = false;
-
-    private bool K_PlayerOnTrigger = false;
-    private PlayerController player;
+    private bool K_PlayerOnTrigger = false; //プレイヤーがトリガー内にいるか
+    private PlayerController player; //プレイヤー参照
 
     [Header("Detection UI（Canvas内）")]
-    public GameObject undiscoveredUI;
-    public GameObject discoveryUI;
+    public GameObject undiscoveredUI; //見つかっていないとき用UI参照
+    public GameObject discoveryUI; //見つかっているとき用UI参照
 
     [Header("Player側UI")]
     public GameObject getTextCanvas; // Playerの頭上UI
     [SerializeField] Text getText;   // Canvas内のText
-    [SerializeField] private string TextString = "なにか落ちている";
+    [SerializeField] private string TextString = "なにか落ちている"; //プレイヤーの頭上Text
 
     [Header("ユニークID")]
-    public string objectId;
+    public string objectId; //セーブ用のユニークID
 
     [Header("メッセージUI")]
-    [SerializeField] ItemGetMessageUI messageUI;
+    [SerializeField] ItemGetMessageUI messageUI; //画面下のメッセージ
 
     void Start()
     {
-        // すでに消えているなら即削除
+        // すでにバッテリー取得済みなら即削除
         if (K_GameManager.Instance.destroyedObjectIds.Contains(objectId))
         {
             Destroy(gameObject);
         }
-
+        // 未発見UI表示
         if (undiscoveredUI != null)
             undiscoveredUI.SetActive(true);
-
+        // 発見UI非表示
         if (discoveryUI != null)
             discoveryUI.SetActive(false);
-
+        // 頭上UI非表示
         if (getTextCanvas != null)
             getTextCanvas.SetActive(false);
     }
 
     void Update()
-    {/*
-        if (getTextCanvas != null)
+    {
+        if (K_PlayerOnTrigger && Input.GetKeyDown(KeyCode.E)) //プレイヤーが範囲内にいるときにEキーを押したら
         {
-            if (isPlayerInRange && !K_NotesClick.isOpened)
-                getTextCanvas.SetActive(true);
-            else
-                getTextCanvas.SetActive(false);
-        }*/
-
-        if (K_PlayerOnTrigger && Input.GetKeyDown(KeyCode.E))
-        {
-            if (player != null && messageUI != null)
+            if (player != null && messageUI != null) //プレイヤーとメッセージのUIが存在しているなら
             {
-                K_PlayerOnTrigger = false;
+                K_PlayerOnTrigger = false; //プレイヤーのトリガー範囲をリセット
 
-                player.SetControlLock(true);
+                player.SetControlLock(true); //プレイヤーの操作をロック
 
-                player.RechargeBattery(K_rechargeAmount);
+                player.RechargeBattery(K_rechargeAmount); //バッテリー回復
 
-                SEManager.Instance.Play(SEType.BatteryGet, 0.2f);
+                SEManager.Instance.Play(SEType.BatteryGet, 0.2f); //取得SE再生
 
-                K_GameManager.Instance.destroyedObjectIds.Add(objectId);
+                K_GameManager.Instance.destroyedObjectIds.Add(objectId); //取得済みIDとして登録
 
+                // メッセージ表示
                 messageUI.ShowMessage(
             new string[] { "バッテリーを拾いました" },
             () =>
             {
-                player.SetControlLock(false);
-                Destroy(gameObject);
+                player.SetControlLock(false); //メッセージ終了後にプレイヤーの操作を解放
+                Destroy(gameObject); //オブジェクト削除
             }
         );
             }
@@ -81,23 +72,23 @@ public class BatteryController : MonoBehaviour
 
     private void OnTriggerEnter2D(Collider2D collision)
     {
-        // プレイヤータグがついているか確認
+        // プレイヤーにPlayerタグがついているか確認
         if (collision.CompareTag("Player"))
         {
             K_PlayerOnTrigger = true;
-            player = collision.GetComponent<PlayerController>();
-
+            player = collision.GetComponent<PlayerController>();// PlayerControllerスクリプト参照
+            // 頭上Textを設定
             if (getText != null)
                 getText.text = TextString;
         }
 
-        ShowDiscovery();
+        ShowDiscovery();// 発見時UI表示
+        // 頭上UI表示
         if (getTextCanvas != null)
             getTextCanvas.SetActive(true);
-        if (!collision.CompareTag("Player")) return;
+        if (!collision.CompareTag("Player")) return; // プレイヤー以外なら終了
 
-        //isPlayerInRange = true;
-        player = collision.GetComponent<PlayerController>();
+        player = collision.GetComponent<PlayerController>(); // PlayerControllerスクリプト参照
 
         if (getText != null)
             getText.text = TextString;
@@ -119,9 +110,7 @@ public class BatteryController : MonoBehaviour
             getTextCanvas.SetActive(false);
         if (!collision.CompareTag("Player")) return;
 
-        //isPlayerInRange = false;
         player = null;
-        //isPlayerInRange = false;
 
         HideDiscovery();
     }
