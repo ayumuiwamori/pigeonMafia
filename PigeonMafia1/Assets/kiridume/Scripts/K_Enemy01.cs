@@ -57,6 +57,15 @@ public class K_Enemy01 : MonoBehaviour
 
     void Start()
     {
+        // アイテム所持チェック追加
+        if (OwnedItemsData.Instance != null &&
+            OwnedItemsData.Instance.HasItem(requiredItem))
+        {
+            // アイテム所持しているなら削除
+            Destroy(gameObject);
+            return;
+        }
+
         // すでに倒されているなら削除
         if (K_GameManager.Instance.defeatedEnemyIds.Contains(enemyData.enemyId))
         {
