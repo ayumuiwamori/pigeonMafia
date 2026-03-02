@@ -120,7 +120,13 @@ public class K_Enemy01 : MonoBehaviour
         state = BattleState.CutInPlaying;
 
         if (player != null)
+        {
+            // バッテリーの現在量を保存
+            K_GameManager.Instance.savedBattery = player.GetCurrentBattery();
+            K_GameManager.Instance.hasSavedBattery = true;
+
             player.SetControlLock(true);
+        }
 
         // 入力・移動停止（必要なら）
         Time.timeScale = 0f;
@@ -202,7 +208,6 @@ public class K_Enemy01 : MonoBehaviour
             player.SetControlLock(true);
 
         Time.timeScale = 1f;
-        //SceneManager.LoadScene(nextSceneName);
         SceneManager.LoadScene(enemyData.battleSceneName);
         yield break;
     }

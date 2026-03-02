@@ -1,6 +1,14 @@
 using UnityEngine;
 
 [RequireComponent(typeof(Collider2D))]
+
+[System.Serializable]
+public class NPCImageChange
+{
+    public int messageIndex;     // 何番目のメッセージで
+    public GameObject image;     // どの画像を表示するか
+}
+
 public class PressEMessageZone : MonoBehaviour
 {
     [Header("頭上UI")]
@@ -19,6 +27,12 @@ public class PressEMessageZone : MonoBehaviour
     [Header("参照")]
     [SerializeField] ItemGetMessageUI messageUI;
 
+    /*[Header("NPC画像")]
+    [SerializeField] GameObject npcImage;*/
+
+    [Header("会話中の画像切り替え設定")]
+    [SerializeField] NPCImageChange[] imageChanges;
+
     [SerializeField] PlayerController player;
     bool isPlayerInside = false;
     bool isMessageShowing = false;
@@ -35,6 +49,9 @@ public class PressEMessageZone : MonoBehaviour
         if (textCanvas != null)
             textCanvas.SetActive(false);
 
+        /*if (npcImage != null)
+            npcImage.SetActive(false);   // 画像非表示*/
+
         player = FindFirstObjectByType<PlayerController>();
     }
 
@@ -47,6 +64,13 @@ public class PressEMessageZone : MonoBehaviour
             return;
         }
 
+        // 会話中はここで画像更新
+        if (isMessageShowing && messageUI != null)
+        {
+            UpdateNPCImage();
+            return;
+        }
+
         if (!isPlayerInside) return;
 
         // メッセージ表示中は受付しない
@@ -56,6 +80,11 @@ public class PressEMessageZone : MonoBehaviour
         {
             ShowMessage();
         }
+
+        /*if (isMessageShowing && messageUI != null)
+        {
+            UpdateNPCImage();
+        }*/
     }
 
     void ShowMessage()
@@ -66,12 +95,17 @@ public class PressEMessageZone : MonoBehaviour
         if (player != null)
             player.SetControlLock(true);
 
+        /*// NPC画像表示
+        if (npcImage != null)
+            npcImage.SetActive(true);*/
+
         if (textCanvas != null)
             textCanvas.SetActive(false);
 
         messageUI.ShowMessage(message, () =>
         {
-            // メッセージ終了時に操作解除
+            HideAllNPCImages();
+
             if (player != null)
                 player.SetControlLock(false);
 
@@ -82,6 +116,41 @@ public class PressEMessageZone : MonoBehaviour
             if (isPlayerInside && textCanvas != null)
                 textCanvas.SetActive(true);
         });
+    }
+
+    void UpdateNPCImage()
+    {
+        if (imageChanges == null || imageChanges.Length == 0) return;
+
+        int current = messageUI.GetCurrentIndex();
+
+        foreach (var change in imageChanges)
+        {
+            if (change.messageIndex == current)
+            {
+                HideAllNPCImages();   // ← 先に全部消す
+
+                // 該当画像だけ表示
+                if (change.image != null)
+                    change.image.SetActive(true);
+
+                break;
+            }
+        }
+    }
+
+    void HideAllNPCImages()
+    {
+        /*if (npcImage != null)
+            npcImage.SetActive(false);*/
+
+        if (imageChanges == null) return;
+
+        foreach (var c in imageChanges)
+        {
+            if (c.image != null)
+                c.image.SetActive(false);
+        }
     }
 
     private void OnTriggerEnter2D(Collider2D collision)

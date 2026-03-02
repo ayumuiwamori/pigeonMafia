@@ -282,4 +282,9 @@ public class ItemGetMessageUI : MonoBehaviour
     {
         return background.activeSelf;
     }
+
+    public int GetCurrentIndex()
+    {
+        return currentIndex;
+    }
 }

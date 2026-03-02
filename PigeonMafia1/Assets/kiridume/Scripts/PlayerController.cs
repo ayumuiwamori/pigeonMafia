@@ -76,6 +76,9 @@ public class PlayerController : MonoBehaviour
         if (K_GameManager.Instance != null && K_GameManager.Instance.hasSavedBattery)
         {
             K_currentBattery = K_GameManager.Instance.savedBattery;
+
+            // 1回使ったら戻す
+            K_GameManager.Instance.hasSavedBattery = false;
         }
         else
         {
