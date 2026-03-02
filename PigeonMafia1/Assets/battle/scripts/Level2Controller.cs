@@ -241,7 +241,7 @@ public class Level2Controller : MonoBehaviour
             }
         }
 
-        SceneManager.LoadScene("BOSS");
+        SceneManager.LoadScene("yuanpeiyu");
     }
 
 }
