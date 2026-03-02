@@ -1,10 +1,13 @@
 using UnityEngine;
 using UnityEngine.EventSystems;
+using UnityEngine.UI;
 
 public class K_ExitClick : MonoBehaviour,
      IPointerEnterHandler,
      IPointerExitHandler,
-     IPointerClickHandler
+     IPointerClickHandler,
+     IPointerDownHandler,
+     IPointerUpHandler
 {
     [SerializeField, Header("通常状態のExit")] GameObject nonClick;
     [SerializeField, Header("マウスを重ねたときのExit")] GameObject click;
@@ -14,12 +17,20 @@ public class K_ExitClick : MonoBehaviour,
     [SerializeField, Header("クリックしたときに表示するもの(オプション)")] GameObject optionButton;
     [SerializeField, Header("クリックしたときに表示するもの(カラス)")] GameObject detection;
 
+    [SerializeField] Image targetImage;   // 色を変えたいImage
+    [SerializeField] float darkAmount = 0.7f; // 暗さ（1が通常）
+
+    Color originalColor;
+
     [SerializeField] PlayerController player;
 
     void Start()
     {
         nonClick.SetActive(true);
         click.SetActive(false);
+
+        if (targetImage != null)
+            originalColor = targetImage.color;
     }
 
     void Update()
@@ -51,6 +62,24 @@ public class K_ExitClick : MonoBehaviour,
     {
         nonClick.SetActive(true);
         click.SetActive(false);
+    }
+
+    // 押した瞬間に暗くする
+    public void OnPointerDown(PointerEventData eventData)
+    {
+        if (targetImage != null)
+        {
+            targetImage.color = originalColor * darkAmount;
+        }
+    }
+
+    // 離したら元に戻す
+    public void OnPointerUp(PointerEventData eventData)
+    {
+        if (targetImage != null)
+        {
+            targetImage.color = originalColor;
+        }
     }
 
     public void OnPointerClick(PointerEventData eventData)

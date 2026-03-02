@@ -1,19 +1,30 @@
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.SceneManagement;
+using UnityEngine.UI;
 
 public class K_LoadClick : MonoBehaviour,
      IPointerEnterHandler,
      IPointerExitHandler,
-     IPointerClickHandler
+     IPointerClickHandler,
+     IPointerDownHandler,
+     IPointerUpHandler
 {
     [SerializeField, Header("通常状態のロード")] GameObject nonClick;
     [SerializeField, Header("マウスを重ねたときのロード")] GameObject click;
+
+    [SerializeField] Image targetImage;   // 色を変えたいImage
+    [SerializeField] float darkAmount = 0.7f; // 暗さ（1が通常）
+
+    Color originalColor;
 
     void Start()
     {
         nonClick.SetActive(true);
         click.SetActive(false);
+
+        if (targetImage != null)
+            originalColor = targetImage.color;
     }
 
     // マウスが乗った
@@ -29,6 +40,24 @@ public class K_LoadClick : MonoBehaviour,
     {
         nonClick.SetActive(true);
         click.SetActive(false);
+    }
+
+    // 押した瞬間に暗くする
+    public void OnPointerDown(PointerEventData eventData)
+    {
+        if (targetImage != null)
+        {
+            targetImage.color = originalColor * darkAmount;
+        }
+    }
+
+    // 離したら元に戻す
+    public void OnPointerUp(PointerEventData eventData)
+    {
+        if (targetImage != null)
+        {
+            targetImage.color = originalColor;
+        }
     }
 
     public void OnPointerClick(PointerEventData eventData)
