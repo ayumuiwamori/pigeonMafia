@@ -18,7 +18,7 @@ public class ItemGetMessageUI : MonoBehaviour
 
     bool isTyping = false;
     bool isWaitingInput = false;
-    //bool waitForKeyRelease = false;
+    bool waitForKeyRelease = false;
 
     System.Action onFinishCallback;
     CanvasGroup nextIconCanvas;
@@ -73,6 +73,8 @@ public class ItemGetMessageUI : MonoBehaviour
             bgmAudioSource.PlayOneShot(enemyMessageBGM);
         }
 
+        waitForKeyRelease = true; // Å© í«â¡
+
         StartTyping();
         /*isTyping = true;
         isWaitingInput = false;
@@ -84,6 +86,15 @@ public class ItemGetMessageUI : MonoBehaviour
     void Update()
     {
         if (!background.activeSelf) return;
+
+        // EÉLÅ[ÇàÍìxó£Ç∑Ç‹Ç≈ë“Ç¬
+        if (waitForKeyRelease)
+        {
+            if (!Input.GetKey(KeyCode.E))
+                waitForKeyRelease = false;
+
+            return;
+        }
 
         if (Input.GetKeyDown(KeyCode.E))
         {

@@ -15,6 +15,7 @@ public class K_OptionClick : MonoBehaviour,
     private bool isOpened = false;
 
     [SerializeField] PlayerController player;
+    [SerializeField] ItemGetMessageUI messageUI;
 
     void Start()
     {
@@ -25,6 +26,9 @@ public class K_OptionClick : MonoBehaviour,
 
     void Update()
     {
+        // メッセージ中は開けない
+        if (messageUI != null && messageUI.IsShowing()) return;
+
         // Oキーでノートを開く（常に）
         if (!isOpened && Input.GetKeyDown(KeyCode.O))
         {
@@ -35,6 +39,9 @@ public class K_OptionClick : MonoBehaviour,
     // マウスが乗った
     public void OnPointerEnter(PointerEventData eventData)
     {
+        // メッセージ中は反応させない
+        if (messageUI != null && messageUI.IsShowing()) return;
+
         nonClick.SetActive(false);
         click.SetActive(true);
         SEManager.Instance.Play(SEType.MouseOverlap);
@@ -49,6 +56,9 @@ public class K_OptionClick : MonoBehaviour,
 
     public void OnPointerClick(PointerEventData eventData)
     {
+        // メッセージ中は開けない
+        if (messageUI != null && messageUI.IsShowing()) return;
+
         // 左クリックのみ反応
         if (eventData.button == PointerEventData.InputButton.Left)
         {

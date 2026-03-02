@@ -162,6 +162,8 @@ public class K_GameManager : MonoBehaviour
 
     void OnSceneLoaded(Scene scene, LoadSceneMode mode)
     {
+        Time.timeScale = 1f;
+
         // 再度マップに戻った時にフェードが実行されるために毎回取り直す
         fadeImage = null;
 

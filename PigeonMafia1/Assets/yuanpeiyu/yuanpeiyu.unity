@@ -2890,6 +2890,17 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
+--- !u!114 &603162569 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 3750692746246260615, guid: 0ce4357f64d9f72488f9c22889282ba3, type: 3}
+  m_PrefabInstance: {fileID: 1189882679}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
 --- !u!4 &609347445 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 286205795245343504, guid: ea64a492c7f3c5843a33ee61265bb676, type: 3}
@@ -6380,6 +6391,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 493891949555128640, guid: 0ce4357f64d9f72488f9c22889282ba3, type: 3}
+      propertyPath: targetImage
+      value: 
+      objectReference: {fileID: 603162569}
     - target: {fileID: 1612941176408577082, guid: 0ce4357f64d9f72488f9c22889282ba3, type: 3}
       propertyPath: PlayerText
       value: 
@@ -6468,6 +6483,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 2317731612114696236, guid: 0ce4357f64d9f72488f9c22889282ba3, type: 3}
+      propertyPath: m_Text
+      value: "\u3053\u3053\u306B\u30E1\u30C3\u30BB\u30FC\u30B8\u304C\u3067\u308B\u3088"
+      objectReference: {fileID: 0}
     - target: {fileID: 2849214596481706388, guid: 0ce4357f64d9f72488f9c22889282ba3, type: 3}
       propertyPath: m_Name
       value: Canvas
@@ -6536,10 +6555,18 @@ PrefabInstance:
       propertyPath: player
       value: 
       objectReference: {fileID: 1876987424}
+    - target: {fileID: 8119401076634840345, guid: 0ce4357f64d9f72488f9c22889282ba3, type: 3}
+      propertyPath: messageUI
+      value: 
+      objectReference: {fileID: 1189882680}
     - target: {fileID: 8210048810675630537, guid: 0ce4357f64d9f72488f9c22889282ba3, type: 3}
       propertyPath: player
       value: 
       objectReference: {fileID: 1876987424}
+    - target: {fileID: 8210048810675630537, guid: 0ce4357f64d9f72488f9c22889282ba3, type: 3}
+      propertyPath: messageUI
+      value: 
+      objectReference: {fileID: 1189882680}
     - target: {fileID: 8281222284249675440, guid: 0ce4357f64d9f72488f9c22889282ba3, type: 3}
       propertyPath: player
       value: 
