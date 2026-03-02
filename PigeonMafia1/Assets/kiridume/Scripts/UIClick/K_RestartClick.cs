@@ -76,9 +76,11 @@ public class K_RestartClick : MonoBehaviour,
 
         Time.timeScale = 1f;   // これを追加
 
-        //PlayerPrefs.DeleteKey("OwnedItems");
-        //OwnedItemsData.Instance.OwnedItems.Clear();
-        //OwnedItemsData.Instance.Save();
+        // データ初期化
+        K_GameManager.Instance.ResetGameData();
+
+        // 所持アイテム初期化
+        OwnedItemsData.Instance.ResetData();
 
         SceneManager.LoadScene("yuanpeiyu");
     }

@@ -28,40 +28,11 @@ public class OwnedItemsData : MonoBehaviour
 
     //last saved time
     public string SavedTime;
-    /*
-    //初回かどうかの判断
-    const string FirstPlayKey = "FirstPlay";*/
 
     const string SAVE_KEY = "ITEM_SAVE";
 
     void Awake()
-    {/*
-        if (Instance == null)
-        {
-            Instance = this;
-            // ここでロード
-
-
-            //アイテムのシーン間保持のため追加
-            DontDestroyOnLoad(gameObject); // ★重要
-            if (!PlayerPrefs.HasKey(FirstPlayKey))
-            {
-                // 初回起動
-                OwnedItems.Clear();
-                PlayerPrefs.SetInt(FirstPlayKey, 1);
-                Save(); // 空データを保存
-            }
-            else
-            {
-                Load(); // 続きから
-            }
-
-
-        }
-        else
-        {
-            Destroy(gameObject);
-        }*/
+    {
         if (Instance != null)
         {
             Destroy(gameObject);
@@ -70,32 +41,7 @@ public class OwnedItemsData : MonoBehaviour
 
         Instance = this;
         DontDestroyOnLoad(gameObject);
-        /*
-        bool hasSaveData = PlayerPrefs.HasKey("OwnedItems");
-
-        if (!hasSaveData)
-        {
-            Debug.Log("新規データ開始");
-
-            OwnedItems.Clear();
-            Save(); // 空で保存
-        }
-        else
-        {
-            Debug.Log("セーブデータ読込");
-            Load();
-        }*/
     }
-    /*
-    // ロード処理（FromJsonOverwriteを使う）
-    public void Load()
-    {
-        string json = PlayerPrefs.GetString("OwnedItems", "");
-        if (!string.IsNullOrEmpty(json))
-        {
-            JsonUtility.FromJsonOverwrite(json, this);  // これでOK
-        }
-    }*/
 
     // セーブ処理
     public void Save()
@@ -144,16 +90,7 @@ public class OwnedItemsData : MonoBehaviour
 
         string json = PlayerPrefs.GetString(SAVE_KEY); Debug.Log("保存JSON: " + json);
         SaveData data = JsonUtility.FromJson<SaveData>(json);
-        /*
-        OwnedItems = data.items ?? new List<ItemData>();
-        SavedTime = data.savedTime;
 
-        Debug.Log("ロード完了: " + SavedTime);
-
-
-        // ★ ここ追加
-        UpdateAllItemUI();
-        Debug.Log("アイテム数: " + OwnedItems.Count);*/
         // ★ ここもコピー
         OwnedItems = new List<ItemData>();
 
@@ -178,25 +115,7 @@ public class OwnedItemsData : MonoBehaviour
     }
 
     public void Add(Interect.ItemType type, string description = "")
-    {/*
-        // ItemDataクラスが必要（後述）
-        var item = OwnedItems.Find(x => x.Type == type);
-        if (item == null)
-        {
-            item = new ItemData { Type = type, Number = 1, Description = description };
-            OwnedItems.Add(item);
-        }
-        else
-        {
-            item.Number++;
-            if (!string.IsNullOrEmpty(description))
-            {
-                item.Description = description;
-            }
-        }*/
-        // UI更新
-        //UpdateAllItemUI();
-
+    {
         var item = OwnedItems.Find(x => x.Type == type);
 
         if (item == null)
@@ -214,28 +133,10 @@ public class OwnedItemsData : MonoBehaviour
             item.Number++;
         }
     }
-    /*
-    public bool HasItem(Interect.ItemType type)
-    {
-        return OwnedItems.Exists(x => x.Type == type);
-    }*/
 
     // アイテムを減らす／削除する
     public void Remove(Interect.ItemType type, int count = 1)
-    {/*
-        var item = OwnedItems.Find(x => x.Type == type);
-        if (item == null) return;
-
-        item.Number -= count;
-        if (item.Number <= 0)
-        {
-            OwnedItems.Remove(item);
-        }
-
-        // UI更新と自動保存
-        //UpdateAllItemUI();
-        Save();*/
-
+    {
         var item = OwnedItems.Find(x => x.Type == type);
         if (item == null) return;
 
@@ -274,12 +175,3 @@ public class OwnedItemsData : MonoBehaviour
         SavedTime = "";
     }
 }
-/*
-// アイテムデータ用のクラス（これも必要）
-[System.Serializable]
-public class ItemData
-{
-    public Interect.ItemType Type;
-    public int Number;
-    public string Description; // アイテムの説明テキスト
-}*/

@@ -192,6 +192,21 @@ public class K_GameManager : MonoBehaviour
             StartCoroutine(FadeIn());*/
     }
 
+    public void ResetGameData()
+    {
+        obtainedItemIds.Clear();
+        unlockedItemIds.Clear();
+        defeatedEnemyIds.Clear();
+        destroyedObjectIds.Clear();
+
+        hasSavedPlayerPosition = false;
+        hasSavedBattery = false;
+
+        savedBattery = 0f;
+
+        Debug.Log("データを初期値にしました(セーブデータは残ってるよ)");
+    }
+
     public void SetFadeImage(Image img)
     {
         fadeImage = img;
