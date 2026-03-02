@@ -88,6 +88,7 @@ public class Interect : MonoBehaviour
 
     public enum ItemType // アイテムの種類
     {
+        None,
         Hint1,
         BOSS_Hint1,
         BOSS_Hint2,

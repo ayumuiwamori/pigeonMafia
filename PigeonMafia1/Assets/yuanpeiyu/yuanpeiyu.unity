@@ -7564,6 +7564,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 1197816463}
     - target: {fileID: 6096653028249204199, guid: ea64a492c7f3c5843a33ee61265bb676, type: 3}
+      propertyPath: clearItem
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 6096653028249204199, guid: ea64a492c7f3c5843a33ee61265bb676, type: 3}
       propertyPath: cutInAnim
       value: 
       objectReference: {fileID: 641777905}
@@ -7589,7 +7593,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6096653028249204199, guid: ea64a492c7f3c5843a33ee61265bb676, type: 3}
       propertyPath: requiredItem
-      value: 2
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 6096653028249204199, guid: ea64a492c7f3c5843a33ee61265bb676, type: 3}
       propertyPath: uiController
@@ -9729,6 +9733,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 1197816463}
     - target: {fileID: 6096653028249204199, guid: ea64a492c7f3c5843a33ee61265bb676, type: 3}
+      propertyPath: clearItem
+      value: 4
+      objectReference: {fileID: 0}
+    - target: {fileID: 6096653028249204199, guid: ea64a492c7f3c5843a33ee61265bb676, type: 3}
       propertyPath: cutInAnim
       value: 
       objectReference: {fileID: 641777905}
@@ -10577,6 +10585,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Enemy3
       objectReference: {fileID: 0}
+    - target: {fileID: 3229282463161236751, guid: ea64a492c7f3c5843a33ee61265bb676, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 3423402526093371727, guid: ea64a492c7f3c5843a33ee61265bb676, type: 3}
       propertyPath: m_Enabled
       value: 0
@@ -10589,6 +10601,10 @@ PrefabInstance:
       propertyPath: redFlash
       value: 
       objectReference: {fileID: 1197816463}
+    - target: {fileID: 6096653028249204199, guid: ea64a492c7f3c5843a33ee61265bb676, type: 3}
+      propertyPath: clearItem
+      value: 3
+      objectReference: {fileID: 0}
     - target: {fileID: 6096653028249204199, guid: ea64a492c7f3c5843a33ee61265bb676, type: 3}
       propertyPath: cutInAnim
       value: 
@@ -10615,7 +10631,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6096653028249204199, guid: ea64a492c7f3c5843a33ee61265bb676, type: 3}
       propertyPath: requiredItem
-      value: 3
+      value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 6096653028249204199, guid: ea64a492c7f3c5843a33ee61265bb676, type: 3}
       propertyPath: uiController
@@ -12839,6 +12855,10 @@ PrefabInstance:
       value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 6096653028249204199, guid: ea64a492c7f3c5843a33ee61265bb676, type: 3}
+      propertyPath: clearItem
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6096653028249204199, guid: ea64a492c7f3c5843a33ee61265bb676, type: 3}
       propertyPath: cutInAnim
       value: 
       objectReference: {fileID: 641777905}
@@ -12864,7 +12884,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6096653028249204199, guid: ea64a492c7f3c5843a33ee61265bb676, type: 3}
       propertyPath: requiredItem
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 6096653028249204199, guid: ea64a492c7f3c5843a33ee61265bb676, type: 3}
       propertyPath: uiController

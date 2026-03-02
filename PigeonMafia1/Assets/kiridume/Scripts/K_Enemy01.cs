@@ -40,7 +40,9 @@ public class K_Enemy01 : MonoBehaviour
 
     [Header("出現条件")]
     [SerializeField] Interect.ItemType requiredItem;
-    //[SerializeField] bool requireItem = false;
+
+    [Header("この敵を消すアイテム（自分の報酬）")]
+    [SerializeField] Interect.ItemType clearItem;
 
     [Header("表示制御用")]
     [SerializeField] GameObject enemyVisualRoot; // 見た目や当たり判定をまとめた親
@@ -57,14 +59,14 @@ public class K_Enemy01 : MonoBehaviour
 
     void Start()
     {
-        // アイテム所持チェック追加
+        /*// アイテム所持チェック追加
         if (OwnedItemsData.Instance != null &&
             OwnedItemsData.Instance.HasItem(requiredItem))
         {
             // アイテム所持しているなら削除
             Destroy(gameObject);
             return;
-        }
+        }*/
 
         // すでに倒されているなら削除
         if (K_GameManager.Instance.defeatedEnemyIds.Contains(enemyData.enemyId))
@@ -73,11 +75,43 @@ public class K_Enemy01 : MonoBehaviour
             return;
         }
 
+        // 自分の落としたヒントアイテムをすでに所持していれば削除
+        if (OwnedItemsData.Instance != null &&
+        OwnedItemsData.Instance.HasItem(clearItem))
+        {
+            Destroy(gameObject);
+            return;
+        }
+
+        // 出現条件のチェック
+        UpdateSpawnState();
+
         if (undiscoveredUI != null)
             undiscoveredUI.SetActive(true);
 
         if (discoveryUI != null)
             discoveryUI.SetActive(false);
+    }
+
+    void UpdateSpawnState()
+    {
+        if (OwnedItemsData.Instance == null)
+            return;
+
+        // 最初の敵は常に表示
+        if (requiredItem == Interect.ItemType.None)
+        {
+            enemyVisualRoot.SetActive(true);
+            return;
+        }
+
+        if (OwnedItemsData.Instance == null)
+            return;
+
+        // 前の敵のアイテムを持っているか？
+        bool hasRequiredItem = OwnedItemsData.Instance.HasItem(requiredItem);
+
+        enemyVisualRoot.SetActive(hasRequiredItem);
     }
 
     void Awake()
