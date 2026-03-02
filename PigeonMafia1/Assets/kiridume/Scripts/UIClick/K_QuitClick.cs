@@ -45,6 +45,12 @@ public class K_QuitClick : MonoBehaviour,
         Debug.Log("クイットが押されました");
         SEManager.Instance.Play(SEType.ButtonClick);
 
+        //マップ内BGM停止
+        if (K_BGMManager.Instance != null)
+        {
+            K_BGMManager.Instance.StopBGM();
+        }
+
         SceneManager.LoadScene("Title");
     }
 }

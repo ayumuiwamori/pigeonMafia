@@ -57,12 +57,6 @@ public class K_Enemy01 : MonoBehaviour
 
     void Start()
     {
-        // アイテム所持チェック
-        /*if (requireItem)
-        {
-            CheckSpawnCondition();
-        }*/
-
         // すでに倒されているなら削除
         if (K_GameManager.Instance.defeatedEnemyIds.Contains(enemyData.enemyId))
         {
@@ -70,16 +64,11 @@ public class K_Enemy01 : MonoBehaviour
             return;
         }
 
-        //CheckSpawnCondition();
-
         if (undiscoveredUI != null)
             undiscoveredUI.SetActive(true);
 
         if (discoveryUI != null)
             discoveryUI.SetActive(false);
-        /*
-        if (getTextCanvas != null)
-            getTextCanvas.SetActive(false);*/
     }
 
     void Awake()
@@ -91,25 +80,6 @@ public class K_Enemy01 : MonoBehaviour
 
     void Update()
     {
-        /*if (K_NotesClick.isOpened)
-        {
-            getTextCanvas.SetActive(false);
-            return;
-        }
-
-        if (isPlayerInRange)
-            getTextCanvas.SetActive(true);
-        else
-            getTextCanvas.SetActive(false);
-
-        if (isPlayerInRange && state == BattleState.None && Input.GetKeyDown(KeyCode.E))
-        {
-            K_GameManager.Instance.SavePlayerPosition(transform);
-            K_GameManager.Instance.currentEnemyId = enemyData.enemyId;
-            StartCoroutine(StartBattleCoroutine());
-        }*/
-
-        //CheckSpawnCondition();
 
         if (!isPlayerInRange) return;
 
@@ -122,20 +92,6 @@ public class K_Enemy01 : MonoBehaviour
             StartCoroutine(StartBattleCoroutine());
         }
     }
-    /*
-    void CheckSpawnCondition()
-    {
-        if (!requireItem) return;
-        if (OwnedItemsData.Instance == null)
-        {
-            gameObject.SetActive(false);
-            return;
-        }
-
-        bool hasItem = OwnedItemsData.Instance.HasItem(requiredItem);
-
-        gameObject.SetActive(hasItem);
-    }*/
 
     private void OnTriggerEnter2D(Collider2D collision)
     {
@@ -165,8 +121,6 @@ public class K_Enemy01 : MonoBehaviour
 
         if (player != null)
             player.SetControlLock(true);
-
-        //isTransitioning = true;
 
         // 入力・移動停止（必要なら）
         Time.timeScale = 0f;
@@ -212,10 +166,6 @@ public class K_Enemy01 : MonoBehaviour
 
         uiController.HideGameplayUI(); // UIを隠す
 
-        // 敵画像を表示
-        /*if (enemyImageUI != null)
-            enemyImageUI.SetActive(true);*/
-
         // 敵画像生成
         if (enemyData.enemyImagePrefab != null)
         {
@@ -232,15 +182,6 @@ public class K_Enemy01 : MonoBehaviour
             rect.localScale = enemyData.imageScale;
         }
 
-        /*messageUI.ShowMessage(enemyMessage, () =>
-        {
-            // メッセージ終了 → 敵画像を消す
-            if (enemyImageUI != null)
-                enemyImageUI.SetActive(false);
-
-            StartCoroutine(LoadBattleScene());
-        });*/
-
         messageUI.ShowMessage(enemyData.battleMessages, () =>
         {
             if (spawnedEnemyImage != null)
@@ -251,12 +192,6 @@ public class K_Enemy01 : MonoBehaviour
 
         // 時間再開
         Time.timeScale = 1f;
-        /*
-        // ここを追加
-        waitKeyRelease = true;
-
-        // 入力待ち状態へ
-        state = BattleState.WaitInput;*/
     }
 
     IEnumerator LoadBattleScene()
@@ -279,11 +214,7 @@ public class K_Enemy01 : MonoBehaviour
 
         if (discoveryUI != null)
             discoveryUI.SetActive(true);
-        /*
-        if (getTextCanvas != null)
-        {
-            getTextCanvas.SetActive(true);
-        }*/
+
         if (player != null)
             player.AddInteraction();
 
@@ -301,11 +232,7 @@ public class K_Enemy01 : MonoBehaviour
 
         if (discoveryUI != null)
             discoveryUI.SetActive(false);
-        /*
-        if (getTextCanvas != null)
-        {
-            getTextCanvas.SetActive(false);
-        }*/
+
         if (player != null)
         {
             player.RemoveInteraction();

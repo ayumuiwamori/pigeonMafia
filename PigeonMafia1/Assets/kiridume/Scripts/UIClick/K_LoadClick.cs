@@ -47,10 +47,10 @@ public class K_LoadClick : MonoBehaviour,
 
         Time.timeScale = 1f;   // これを追加
 
-        // ① データ読み込み
+        // シーン再読み込み
+        SceneManager.LoadScene(SceneManager.GetActiveScene().name);
+        // データ読み込み
         K_GameManager.Instance.Load();
         OwnedItemsData.Instance.Load();
-        // ② シーン再読み込み
-        SceneManager.LoadScene(SceneManager.GetActiveScene().name);
     }
 }

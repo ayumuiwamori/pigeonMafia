@@ -162,13 +162,32 @@ public class K_GameManager : MonoBehaviour
 
     void OnSceneLoaded(Scene scene, LoadSceneMode mode)
     {
-        // ★ シーン内の fadeImage を探す
+        // 再度マップに戻った時にフェードが実行されるために毎回取り直す
+        fadeImage = null;
+
+        GameObject fadeObj = GameObject.Find("Fade");
+        if (fadeObj != null)
+        {
+            fadeImage = fadeObj.GetComponent<Image>();
+        }
+
+        if (fadeImage != null)
+        {
+            // 念のため有効化
+            fadeImage.gameObject.SetActive(true);
+            fadeImage.raycastTarget = true;
+
+            Time.timeScale = 1f;  // 追加
+
+            StopAllCoroutines();     // ← 重要
+            StartCoroutine(FadeIn());
+        }
+        /*
+        // シーン内の fadeImage を探す
         fadeImage = GameObject.Find("Fade")?.GetComponent<Image>();
 
         if (fadeImage != null)
-            StartCoroutine(FadeIn());
-
-        //StartCoroutine(FadeIn());
+            StartCoroutine(FadeIn());*/
     }
 
     public void SetFadeImage(Image img)
@@ -178,7 +197,10 @@ public class K_GameManager : MonoBehaviour
 
     IEnumerator FadeIn()
     {
-        if (fadeImage == null) yield break;
+        if (fadeImage == null)
+        {
+            yield break;
+        }
 
         float timer = 0f;
         Color color = fadeImage.color;
@@ -189,7 +211,9 @@ public class K_GameManager : MonoBehaviour
 
         while (timer < fadeDuration)
         {
-            timer += Time.deltaTime;
+
+            //timer += Time.deltaTime;
+            timer += Time.unscaledDeltaTime;   // ここを変更
             float alpha = Mathf.Lerp(1f, 0f, timer / fadeDuration);
 
             color.a = alpha;
@@ -201,7 +225,7 @@ public class K_GameManager : MonoBehaviour
         color.a = 0f;
         fadeImage.color = color;
 
-        // ★ 追加ここ
+        // 追加
         fadeImage.raycastTarget = false;
 
     }
