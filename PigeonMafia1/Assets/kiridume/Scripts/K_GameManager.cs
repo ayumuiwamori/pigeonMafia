@@ -164,6 +164,8 @@ public class K_GameManager : MonoBehaviour
     {
         Time.timeScale = 1f;
 
+        K_NotesClick.isOpened = false;
+
         // 再度マップに戻った時にフェードが実行されるために毎回取り直す
         fadeImage = null;
 
@@ -203,6 +205,8 @@ public class K_GameManager : MonoBehaviour
         hasSavedBattery = false;
 
         savedBattery = 0f;
+
+        K_NotesClick.isOpened = false;
 
         Debug.Log("データを初期値にしました(セーブデータは残ってるよ)");
     }

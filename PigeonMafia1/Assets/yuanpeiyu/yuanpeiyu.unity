@@ -8861,6 +8861,10 @@ PrefabInstance:
       propertyPath: m_IsActive
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5242536189516667641, guid: 05b1bfe6979bba242a5edce47d09f4ee, type: 3}
+      propertyPath: m_Enabled
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 7620421249471276132, guid: 05b1bfe6979bba242a5edce47d09f4ee, type: 3}
       propertyPath: m_Intensity
       value: 20
@@ -9808,6 +9812,10 @@ PrefabInstance:
     - target: {fileID: 184531685995628854, guid: 8ebb6ea1abefae943bfb0e49431035be, type: 3}
       propertyPath: m_Name
       value: GameManager
+      objectReference: {fileID: 0}
+    - target: {fileID: 184531685995628854, guid: 8ebb6ea1abefae943bfb0e49431035be, type: 3}
+      propertyPath: m_IsActive
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 2408731306815467070, guid: 8ebb6ea1abefae943bfb0e49431035be, type: 3}
       propertyPath: fadeImage

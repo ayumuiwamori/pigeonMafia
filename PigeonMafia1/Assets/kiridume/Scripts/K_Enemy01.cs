@@ -29,7 +29,7 @@ public class K_Enemy01 : MonoBehaviour
     [Header("ÚGUI")]
     [SerializeField] GameObject undiscoveredUI;
     [SerializeField] GameObject discoveryUI;
-    [SerializeField] GameObject getTextCanvas;
+    //[SerializeField] GameObject getTextCanvas;
     [SerializeField] Text text;
     [Header("•\¦‚·‚é•¶Í")]
     [TextArea]
