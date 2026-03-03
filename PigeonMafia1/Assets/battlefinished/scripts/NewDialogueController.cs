@@ -1,0 +1,287 @@
+using UnityEngine;
+using UnityEngine.UI;
+using System.Collections;
+using UnityEngine.SceneManagement;
+
+public class NewDialogueController : MonoBehaviour
+{
+    [Header("UI")]
+    public GameObject dialogueBox;
+    public Text dialogueText;
+    public GameObject nextIcon;
+    public Button nextButton;
+
+    [Header("演出設定")]
+    public Image characterImage;   // ← 画像を使うなら復活
+
+    [Header("演出ディレイ")]
+    public float delayBeforeImage = 1.0f;   // ボタン消えてから画像表示まで
+    public float delayBeforeText2 = 1.5f;    // 画像表示からテキスト開始まで
+
+    [Header("画像")]
+    public Image[] characterImages;
+
+    [Header("立ち絵親オブジェクト")]
+    public GameObject characterRoot;
+
+    [Header("内容")]
+    [TextArea(2, 4)]
+    public string[] dialogues;
+
+    [Header("表示設定")]
+    public float charInterval = 0.05f;
+    public float blinkInterval = 0.5f;
+
+    [Header("サウンド")]
+    public AudioSource seSource;
+    public AudioClip typeSE;
+    public AudioClip clickSE;
+
+    [Header("シーン遷移")]
+    public string victorySceneName;
+    public string defeatSceneName;
+    public bool isVictory; // ← 勝利ならtrue、敗北ならfalse
+
+    [Header("誰が話しているか")]
+    public int[] characterIndex;
+
+    Coroutine typingCoroutine;
+    Coroutine blinkCoroutine;
+
+    int dialogueIndex = 0;
+    bool isTyping = false;
+    bool isWaitingInput = false;
+    bool waitForKeyRelease = false;
+
+    CanvasGroup nextIconCanvas;
+
+    public GameObject startButtonObject;
+
+    void Start()
+    {
+        if (characterRoot != null)
+            characterRoot.SetActive(false);
+
+        dialogueBox.SetActive(false);
+        dialogueText.text = "";
+
+        if (nextIcon != null)
+        {
+            nextIcon.SetActive(false);
+            nextIconCanvas = nextIcon.GetComponent<CanvasGroup>();
+            if (nextIconCanvas == null)
+                nextIconCanvas = nextIcon.AddComponent<CanvasGroup>();
+        }
+
+        if (nextButton != null)
+            nextButton.onClick.AddListener(OnClickNext);
+
+        for (int i = 0; i < characterImages.Length; i++)
+        {
+            SetAlpha(characterImages[i], 0.5f); // 最初は暗く
+        }
+    }
+
+    void SetAlpha(Image img, float alpha)
+    {
+        Color c = img.color;
+        c.a = alpha;
+        img.color = c;
+    }
+
+    void Update()
+    {
+        if (!dialogueBox.activeSelf) return;
+
+        if (waitForKeyRelease)
+        {
+            if (!Input.GetKey(KeyCode.E) && !Input.GetMouseButton(0))
+                waitForKeyRelease = false;
+
+            return;
+        }
+
+        if (Input.GetKeyDown(KeyCode.E) || Input.GetMouseButtonDown(0))
+        {
+            if (isTyping)
+            {
+                CompleteTyping();
+            }
+            else if (isWaitingInput)
+            {
+                NextDialogue();
+            }
+        }
+    }
+
+    public void StartDialogueFromButton()
+    {
+        if (dialogues == null || dialogues.Length == 0)
+            return;
+
+        if (startButtonObject != null)
+            startButtonObject.SetActive(false);
+
+        StartCoroutine(StartSequence());
+    }
+
+    void OnClickNext()
+    {
+        // クリックSE
+        if (clickSE != null && seSource != null)
+            seSource.PlayOneShot(clickSE);
+
+        if (isTyping)
+        {
+            CompleteTyping();
+        }
+        else if (isWaitingInput)
+        {
+            NextDialogue();
+        }
+    }
+
+    void StartTyping()
+    {
+        dialogueText.text = "";
+        isTyping = true;
+        isWaitingInput = false;
+
+        if (nextIcon != null)
+            nextIcon.SetActive(false);
+
+        //変更
+        if (characterIndex != null &&
+            characterIndex.Length > dialogueIndex &&
+            characterImages.Length > characterIndex[dialogueIndex])
+        {
+            ShowCharacter(characterIndex[dialogueIndex]);
+        }
+
+        typingCoroutine = StartCoroutine(TypeMessage(dialogues[dialogueIndex]));
+    }
+
+    IEnumerator TypeMessage(string message)
+    {
+        for (int i = 0; i < message.Length; i++)
+        {
+            dialogueText.text += message[i];
+
+            if (typeSE != null && seSource != null)
+                seSource.PlayOneShot(typeSE);
+
+            yield return new WaitForSecondsRealtime(charInterval);
+        }
+
+        isTyping = false;
+        isWaitingInput = true;
+
+        if (nextIcon != null)
+            blinkCoroutine = StartCoroutine(BlinkNextIcon());
+    }
+
+    void CompleteTyping()
+    {
+        if (typingCoroutine != null)
+            StopCoroutine(typingCoroutine);
+
+        dialogueText.text = dialogues[dialogueIndex];
+
+        isTyping = false;
+        isWaitingInput = true;
+
+        if (nextIcon != null)
+            blinkCoroutine = StartCoroutine(BlinkNextIcon());
+    }
+
+    void NextDialogue()
+    {
+        if (blinkCoroutine != null)
+            StopCoroutine(blinkCoroutine);
+
+        dialogueIndex++;
+
+        if (dialogueIndex >= dialogues.Length)
+        {
+            EndDialogue();
+        }
+        else
+        {
+            StartTyping();
+        }
+    }
+
+    IEnumerator BlinkNextIcon()
+    {
+        nextIcon.SetActive(true);
+        nextIconCanvas.alpha = 0f;
+
+        float t = 0f;
+        bool fadeIn = true;
+
+        while (true)
+        {
+            t += Time.unscaledDeltaTime / blinkInterval;
+
+            if (fadeIn)
+                nextIconCanvas.alpha = Mathf.Lerp(0f, 1f, t);
+            else
+                nextIconCanvas.alpha = Mathf.Lerp(1f, 0f, t);
+
+            if (t >= 1f)
+            {
+                t = 0f;
+                fadeIn = !fadeIn;
+            }
+
+            yield return null;
+        }
+    }
+
+    void ShowCharacter(int speakingIndex)
+    {
+        for (int i = 0; i < characterImages.Length; i++)
+        {
+            if (i == speakingIndex)
+            {
+                SetAlpha(characterImages[i], 1f);   // 話している側は明るい
+            }
+            else
+            {
+                SetAlpha(characterImages[i], 0.3f); // 話していない側は暗く
+            }
+        }
+    }
+
+    IEnumerator StartSequence()
+    {
+        dialogueIndex = 0;
+
+        // ボタン消えてから待つ
+        yield return new WaitForSeconds(delayBeforeImage);
+
+        // ダイアログボックスを表示
+        dialogueBox.SetActive(true);
+
+        // 立ち絵表示
+        if (characterRoot != null)
+            characterRoot.SetActive(true);
+
+        // テキスト開始
+        waitForKeyRelease = true;
+        StartTyping();
+    }
+
+    void EndDialogue()
+    {
+        dialogueBox.SetActive(false);
+        dialogueText.text = "";
+        isWaitingInput = false;
+
+        // 勝敗でシーン分岐
+        if (isVictory)
+            SceneManager.LoadScene(victorySceneName);
+        else
+            SceneManager.LoadScene(defeatSceneName);
+    }
+}
