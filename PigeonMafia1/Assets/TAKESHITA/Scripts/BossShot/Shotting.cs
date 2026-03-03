@@ -30,9 +30,22 @@ public class Shotting : MonoBehaviour
     private bool isMiss;
     private float spVal;
 
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
+    private BossRandomMove bossMove;
+
+    [Header("勝利条件")]
+    [SerializeField] private int winHitCount = 2;   //何回当てれば勝ちか
+
+    private int missCou;   //ミス回数
+
+    public GameObject MissObj;
+    private Text MissTxt;
+
     void Start()
     {
+        bossMove = BossObj.GetComponent<BossRandomMove>();
+
+        MissTxt = MissObj.GetComponent<Text>();
+
         rb = this.GetComponent<Rigidbody2D>();
 
         HitTxt = HitObj.GetComponent<Text>();
@@ -55,11 +68,18 @@ public class Shotting : MonoBehaviour
             if (Input.GetMouseButtonDown(0))
             {
                 sp = true;
+
                 if (isHit == true)
                 {
                     hitCou++;
                     isMiss = false;
                 }
+                else
+                {
+                    missCou++;          //ミス加算
+                    isMiss = true;
+                }
+
                 bulletCou--;
                 spVal = 0.5f;
             }
@@ -78,11 +98,14 @@ public class Shotting : MonoBehaviour
             {
                 CHSp.sprite = nSp;
             }
+
             spVal -= Time.deltaTime;
+
             if (spVal <= 0)
             {
                 sp = false;
             }
+
             Debug.Log(isHit);
 
             HitTxt.text = hitCou.ToString();
@@ -91,12 +114,23 @@ public class Shotting : MonoBehaviour
             {
                 isWin = 1;
                 isPlay = false;
+
+                if (bossMove != null)
+                    bossMove.StopMoving();
             }
-            if (hitCou >= 2)
+
+            if (hitCou >= winHitCount)
             {
                 isWin = 2;
                 isPlay = false;
+
+                if (bossMove != null)
+                    bossMove.StopMoving();
             }
+
+            HitTxt.text = hitCou.ToString();
+            MissTxt.text = missCou.ToString();
+            BulletTxt.text = "残弾 : " + bulletCou.ToString();
         }
         else
         {
@@ -116,6 +150,12 @@ public class Shotting : MonoBehaviour
                     else
                     {
                         isPlay = true;
+
+                        if (bossMove != null)
+                        {
+                            bossMove.StartMoving();
+                        }
+
                     }
                     break;
                 case 1:
@@ -132,7 +172,7 @@ public class Shotting : MonoBehaviour
 
     private void OnTriggerEnter2D(Collider2D collision)
     {
-        if (collision.gameObject.name == "Boss")
+        if (collision.CompareTag("Boss"))
         {
             isHit = true;
         }
@@ -140,7 +180,7 @@ public class Shotting : MonoBehaviour
 
     private void OnTriggerExit2D(Collider2D collision)
     {
-        if (collision.gameObject.name == "Boss")
+        if (collision.CompareTag("Boss"))
         {
             isHit = false;
         }
@@ -151,8 +191,9 @@ public class Shotting : MonoBehaviour
         isPlay = false;
         isHit = false;
         hitCou = 0;
-        bulletCou = 5;
+        bulletCou = 20;
         isWin = 0;
         couDown = 3f;
+        missCou = 0;
     }
 }

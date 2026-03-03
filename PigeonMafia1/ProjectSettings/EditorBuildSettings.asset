@@ -74,6 +74,9 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/battlefinished/LV3.unity
     guid: 6dff1ed4d5628994ca046cb818916f10
+  - enabled: 1
+    path: Assets/TAKESHITA/Scenes/BossBusted.unity
+    guid: 59dbd959da5a8406ea00614b00f034e1
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
   m_UseUCBPForAssetBundles: 0
