@@ -12,6 +12,11 @@ public class BossRandomMove : MonoBehaviour
     [SerializeField] private float minScale = 0.5f;
     [SerializeField] private float maxScale = 1.5f;
 
+    [Header("ボス画像")]
+    [SerializeField] private GameObject[] bossImages;
+
+    private int lastImageIndex = -1;  // 前回の画像番号
+
     private float timer;
     private Camera mainCam;
 
@@ -33,6 +38,7 @@ public class BossRandomMove : MonoBehaviour
             timer = 0f;
             MoveToRandomPosition();
             ChangeRandomSize();
+            ChangeRandomImage();
         }
     }
 
@@ -60,6 +66,30 @@ public class BossRandomMove : MonoBehaviour
     {
         float randomScale = Random.Range(minScale, maxScale);
         transform.localScale = new Vector3(randomScale, randomScale, 1f);
+    }
+
+    void ChangeRandomImage()
+    {
+        if (bossImages == null || bossImages.Length == 0) return;
+
+        // 全部非表示
+        foreach (GameObject img in bossImages)
+        {
+            img.SetActive(false);
+        }
+
+        int randomIndex;
+
+        // 同じ画像が続かないようにする
+        do
+        {
+            randomIndex = Random.Range(0, bossImages.Length);
+        }
+        while (randomIndex == lastImageIndex && bossImages.Length > 1);
+
+        bossImages[randomIndex].SetActive(true);
+
+        lastImageIndex = randomIndex; // 今回を記録
     }
 
     public void StartMoving()

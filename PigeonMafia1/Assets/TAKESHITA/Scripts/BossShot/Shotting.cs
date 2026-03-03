@@ -1,6 +1,7 @@
 using UnityEngine;
 using UnityEngine.UI;
 using UnityEngine.SceneManagement;
+using System.Collections;
 
 public class Shotting : MonoBehaviour
 {
@@ -40,6 +41,28 @@ public class Shotting : MonoBehaviour
     public GameObject MissObj;
     private Text MissTxt;
 
+    [Header("UI Images")]
+    [SerializeField] Image winImage;
+    [SerializeField] Image loseImage;
+
+    [Header("Audio")]
+    [SerializeField] AudioSource bgmSource;
+
+    [Header("SE")]
+    [SerializeField] AudioSource seSource;
+    [SerializeField] AudioClip winSE;
+    [SerializeField] AudioClip loseSE;
+
+    [Header("Shot SE")]
+    [SerializeField] AudioClip shotSE;
+
+    [Header("Fade")]
+    [SerializeField] Image fadeImage;
+    [SerializeField] float fadeDuration = 1.5f;
+
+    private bool isWaitingForInput = false;
+    private bool finalIsWin = false;
+
     void Start()
     {
         bossMove = BossObj.GetComponent<BossRandomMove>();
@@ -62,12 +85,25 @@ public class Shotting : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
+        if (isWaitingForInput)
+        {
+            if (Input.GetKeyDown(KeyCode.E) || Input.GetMouseButtonDown(0))
+            {
+                StartCoroutine(FadeAndLoad());
+            }
+            return;
+        }
+
         if (isPlay)
         {
             RerultTxt.enabled = false;
             if (Input.GetMouseButtonDown(0))
             {
                 sp = true;
+
+                //”­ŽËSE
+                if (seSource != null && shotSE != null)
+                    seSource.PlayOneShot(shotSE);
 
                 if (isHit == true)
                 {
@@ -159,14 +195,43 @@ public class Shotting : MonoBehaviour
                     }
                     break;
                 case 1:
-                    RerultTxt.text = "You Lose";
+                    ShowResult(false);
                     break;
+
                 case 2:
-                    SceneManager.LoadScene("BossBusted");
+                    ShowResult(true);
                     break;
                 default:
                     break;
             }
+        }
+    }
+
+    void ShowResult(bool isWinResult)
+    {
+        if (isWaitingForInput) return;
+
+        finalIsWin = isWinResult;
+        isWaitingForInput = true;
+
+        if (bgmSource != null)
+            bgmSource.Stop();
+
+        if (isWinResult)
+        {
+            winImage.gameObject.SetActive(true);
+            loseImage.gameObject.SetActive(false);
+
+            if (seSource != null && winSE != null)
+                seSource.PlayOneShot(winSE);
+        }
+        else
+        {
+            winImage.gameObject.SetActive(false);
+            loseImage.gameObject.SetActive(true);
+
+            if (seSource != null && loseSE != null)
+                seSource.PlayOneShot(loseSE);
         }
     }
 
@@ -184,6 +249,25 @@ public class Shotting : MonoBehaviour
         {
             isHit = false;
         }
+    }
+
+    IEnumerator FadeAndLoad()
+    {
+        float timer = 0f;
+        Color color = fadeImage.color;
+
+        while (timer < fadeDuration)
+        {
+            timer += Time.deltaTime;
+            float alpha = Mathf.Lerp(0f, 1f, timer / fadeDuration);
+
+            color.a = alpha;
+            fadeImage.color = color;
+
+            yield return null;
+        }
+
+        SceneManager.LoadScene("yuanpeiyu"); // –ß‚éƒ}ƒbƒv–¼
     }
 
     void Init()
