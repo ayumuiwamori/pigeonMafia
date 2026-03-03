@@ -1206,6 +1206,8 @@ MonoBehaviour:
   shotSE: {fileID: 8300000, guid: c68f014291d7f05438fa6734c85aea51, type: 3}
   fadeImage: {fileID: 219442232}
   fadeDuration: 1.5
+  winSceneName: BOSS
+  loseSceneName: yuanpeiyu
 --- !u!50 &688471121
 Rigidbody2D:
   serializedVersion: 5

@@ -60,6 +60,10 @@ public class Shotting : MonoBehaviour
     [SerializeField] Image fadeImage;
     [SerializeField] float fadeDuration = 1.5f;
 
+    [Header("Scene Settings")]
+    [SerializeField] private string winSceneName;
+    [SerializeField] private string loseSceneName;
+
     private bool isWaitingForInput = false;
     private bool finalIsWin = false;
 
@@ -267,7 +271,14 @@ public class Shotting : MonoBehaviour
             yield return null;
         }
 
-        SceneManager.LoadScene("yuanpeiyu"); // –ß‚éƒ}ƒbƒv–¼
+        if (finalIsWin)
+        {
+            SceneManager.LoadScene(winSceneName);
+        }
+        else
+        {
+            SceneManager.LoadScene(loseSceneName);
+        }
     }
 
     void Init()
