@@ -64,7 +64,7 @@ public class Level1Controller : MonoBehaviour
 
     void Update()
     {
-        // ★ リザルト後の入力待ち
+        /*// ★ リザルト後の入力待ち
         if (isWaitingForInput)
         {
             if (Input.GetKeyDown(KeyCode.E) || Input.GetMouseButtonDown(0))
@@ -72,6 +72,15 @@ public class Level1Controller : MonoBehaviour
                 ReturnToMap();
             }
             return;
+        }*/
+
+        // 勝利時のみクリック受付
+        if (isWaitingForInput && finalIsWin)
+        {
+            if (Input.GetKeyDown(KeyCode.E) || Input.GetMouseButtonDown(0))
+            {
+                ReturnToMap();
+            }
         }
 
         if (isGameOver) return;
@@ -109,8 +118,6 @@ public class Level1Controller : MonoBehaviour
         isGameOver = true;
         CancelInvoke();
 
-        //bool isWin = playerScore > enemyScore;
-
         finalIsWin = playerScore > enemyScore;
 
         if (finalIsWin)
@@ -121,6 +128,9 @@ public class Level1Controller : MonoBehaviour
 
             if (seSource != null && winSE != null)
                 seSource.PlayOneShot(winSE);
+
+            // 勝利時だけクリック待ち
+            isWaitingForInput = true;
         }
         else
         {
@@ -130,37 +140,13 @@ public class Level1Controller : MonoBehaviour
 
             if (seSource != null && loseSE != null)
                 seSource.PlayOneShot(loseSE);
+
+            // 敗北時はクリック待ちしない
+            isWaitingForInput = false;
         }
 
         if (bgmSource != null)
             bgmSource.Stop();
-
-        // ★ 入力待ち開始
-        isWaitingForInput = true;
-
-        /*
-        if (playerScore > enemyScore)
-        {
-            // 玩家胜利
-            winImage.gameObject.SetActive(true);
-            loseImage.gameObject.SetActive(false);
-            restartButton.SetActive(false); // 胜利不显示Restart
-
-            // ★ 勝利SE再生
-            if (seSource != null && winSE != null)
-                seSource.PlayOneShot(winSE);
-        }
-        else
-        {
-            // 玩家失败
-            winImage.gameObject.SetActive(false);
-            loseImage.gameObject.SetActive(true);
-            restartButton.SetActive(true); // 失败可以重开
-        }
-
-        // 停止 BGM
-        if (bgmSource != null)
-            bgmSource.Stop();*/
     }
 
     void UpdateUI()
@@ -177,23 +163,7 @@ public class Level1Controller : MonoBehaviour
     }
 
     void ReturnToMap()
-    {/*
-        if (finalIsWin)
-        {
-            string enemyId = K_GameManager.Instance.currentEnemyId;
-
-            if (!string.IsNullOrEmpty(enemyId))
-            {
-                if (!K_GameManager.Instance.defeatedEnemyIds.Contains(enemyId))
-                    K_GameManager.Instance.defeatedEnemyIds.Add(enemyId);
-
-                if (!K_GameManager.Instance.unlockedItemIds.Contains(enemyId))
-                    K_GameManager.Instance.unlockedItemIds.Add(enemyId);
-            }
-        }
-
-        SceneManager.LoadScene("yuanpeiyu");*/
-
+    {
         StartCoroutine(FadeAndLoad());
     }
 
@@ -228,6 +198,31 @@ public class Level1Controller : MonoBehaviour
             }
         }
 
+        SceneManager.LoadScene("lv1");
+    }
+
+    IEnumerator FadeAndLoadFromExit()
+    {
+        float timer = 0f;
+        Color color = fadeImage.color;
+
+        while (timer < fadeDuration)
+        {
+            timer += Time.deltaTime;
+            float alpha = Mathf.Lerp(0f, 1f, timer / fadeDuration);
+
+            color.a = alpha;
+            fadeImage.color = color;
+
+            yield return null;
+        }
+
+        // EXITは登録処理しない
         SceneManager.LoadScene("yuanpeiyu");
+    }
+
+    public void ExitToMap()
+    {
+        StartCoroutine(FadeAndLoadFromExit());
     }
 }

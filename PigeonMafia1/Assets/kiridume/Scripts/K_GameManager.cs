@@ -211,6 +211,26 @@ public class K_GameManager : MonoBehaviour
         Debug.Log("データを初期値にしました(セーブデータは残ってるよ)");
     }
 
+    public void ObtainItem(string itemId, Interect.ItemType type)
+    {
+        if (!string.IsNullOrEmpty(itemId))
+        {
+            obtainedItemIds.Add(itemId);
+        }
+
+        if (OwnedItemsData.Instance != null)
+        {
+            OwnedItemsData.Instance.Add(type);
+        }
+
+        ShowItemMessage("てがかりを手に入れました");
+
+        if (SEManager.Instance != null)
+        {
+            SEManager.Instance.Play(SEType.BatteryGet, 0.2f);
+        }
+    }
+
     public void SetFadeImage(Image img)
     {
         fadeImage = img;

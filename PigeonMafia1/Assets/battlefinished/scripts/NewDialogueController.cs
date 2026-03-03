@@ -32,6 +32,10 @@ public class NewDialogueController : MonoBehaviour
     public float charInterval = 0.05f;
     public float blinkInterval = 0.5f;
 
+    [Header("報酬表示UI")]
+    [SerializeField] private GameObject rewardPanel;   // アイテム表示用パネル
+    [SerializeField] private string rewardText;
+
     [Header("サウンド")]
     public AudioSource seSource;
     public AudioClip typeSE;
@@ -41,6 +45,10 @@ public class NewDialogueController : MonoBehaviour
     public string victorySceneName;
     public string defeatSceneName;
     public bool isVictory; // ← 勝利ならtrue、敗北ならfalse
+
+    [Header("会話後に入手するアイテム")]
+    [SerializeField] private string rewardItemId;
+    [SerializeField] private Interect.ItemType rewardItemType;
 
     [Header("誰が話しているか")]
     public int[] characterIndex;
@@ -52,6 +60,7 @@ public class NewDialogueController : MonoBehaviour
     bool isTyping = false;
     bool isWaitingInput = false;
     bool waitForKeyRelease = false;
+    bool isShowingReward = false;
 
     CanvasGroup nextIconCanvas;
 
@@ -91,6 +100,19 @@ public class NewDialogueController : MonoBehaviour
 
     void Update()
     {
+        if (isShowingReward)
+        {
+            if (Input.GetKeyDown(KeyCode.E) || Input.GetMouseButtonDown(0))
+            {
+                rewardPanel.SetActive(false);
+
+                isShowingReward = false;
+
+                EndDialogue(); // 本当の終了
+            }
+            return;
+        }
+
         if (!dialogueBox.activeSelf) return;
 
         if (waitForKeyRelease)
@@ -203,7 +225,7 @@ public class NewDialogueController : MonoBehaviour
 
         if (dialogueIndex >= dialogues.Length)
         {
-            EndDialogue();
+            StartCoroutine(ShowRewardSequence());
         }
         else
         {
@@ -278,10 +300,46 @@ public class NewDialogueController : MonoBehaviour
         dialogueText.text = "";
         isWaitingInput = false;
 
+        if (!string.IsNullOrEmpty(rewardItemId))
+        {
+            K_GameManager.Instance?.ObtainItem(rewardItemId, rewardItemType);
+        }
+
         // 勝敗でシーン分岐
         if (isVictory)
             SceneManager.LoadScene(victorySceneName);
         else
             SceneManager.LoadScene(defeatSceneName);
+    }
+
+    IEnumerator ShowRewardSequence()
+    {
+        isShowingReward = true;
+
+        // プレイヤー＆敵を暗くする
+        for (int i = 0; i < characterImages.Length; i++)
+        {
+            SetAlpha(characterImages[i], 0.3f);
+        }
+
+        /*// ダイアログボックスは非表示
+        dialogueBox.SetActive(false);*/
+
+        dialogueText.text = "";
+
+        // 報酬パネル表示
+        if (rewardPanel != null)
+            rewardPanel.SetActive(true);
+
+        // タイプ表示を流用
+        yield return StartCoroutine(TypeMessage(rewardText));
+
+        // 入手処理実行
+        if (!string.IsNullOrEmpty(rewardItemId))
+        {
+            K_GameManager.Instance?.ObtainItem(rewardItemId, rewardItemType);
+        }
+
+        yield return null;
     }
 }
