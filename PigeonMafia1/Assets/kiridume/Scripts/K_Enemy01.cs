@@ -58,13 +58,13 @@ public class K_Enemy01 : MonoBehaviour
     GameObject spawnedEnemyImage;
 
     void Start()
-    {
+    {/*
         // すでに倒されているなら削除
         if (K_GameManager.Instance.defeatedEnemyIds.Contains(enemyData.enemyId))
         {
             Destroy(gameObject);
             return;
-        }
+        }*/
 
         // 自分の落としたヒントアイテムをすでに所持していれば削除
         if (OwnedItemsData.Instance != null &&
