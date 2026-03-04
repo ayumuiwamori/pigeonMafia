@@ -8,7 +8,7 @@ public class VariousButton : MonoBehaviour
     public void onClickStartButton()
     {
         //BGMManager.Instance.PlayGameBGM();
-        SceneManager.LoadScene("yuanpeiyu");
+        SceneManager.LoadScene("K_StartScene");
 
 
     }
@@ -35,7 +35,7 @@ public class VariousButton : MonoBehaviour
 
     public void onClickBackGameButton()
     {
-        SceneManager.LoadScene("yuanpeiyu");
+        SceneManager.LoadScene("K_StartScene");
     }
     public void onClickExitButton()
     {
