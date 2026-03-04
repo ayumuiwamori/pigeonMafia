@@ -1171,6 +1171,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: -2424553518018739129, guid: 02b7462df3e471b478472e0d20257dc4, type: 3}
     - target: {fileID: 958431357630163122, guid: 4b2872507402a834ebb7c53624bc16ef, type: 3}
+      propertyPath: isVictory
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 958431357630163122, guid: 4b2872507402a834ebb7c53624bc16ef, type: 3}
       propertyPath: rewardText
       value: "\u2026\u2026\u304A\u524D\u305F\u3061\u306F\u81EA\u5206\u305F\u3061\u306E\u904E\u3061\u306E\u4EE3\u511F\u3092\u6255\u308F\u306A\u3051\u308C\u3070\u306A\u3089\u306A\u3044\u3002"
       objectReference: {fileID: 0}
@@ -1199,12 +1203,20 @@ PrefabInstance:
       value: 4
       objectReference: {fileID: 0}
     - target: {fileID: 958431357630163122, guid: 4b2872507402a834ebb7c53624bc16ef, type: 3}
+      propertyPath: defeatSceneName
+      value: yuanpeiyu
+      objectReference: {fileID: 0}
+    - target: {fileID: 958431357630163122, guid: 4b2872507402a834ebb7c53624bc16ef, type: 3}
       propertyPath: fadeCanvasGroup
       value: 
       objectReference: {fileID: 117457005}
     - target: {fileID: 958431357630163122, guid: 4b2872507402a834ebb7c53624bc16ef, type: 3}
       propertyPath: delayBeforeImage
       value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 958431357630163122, guid: 4b2872507402a834ebb7c53624bc16ef, type: 3}
+      propertyPath: victorySceneName
+      value: Title
       objectReference: {fileID: 0}
     - target: {fileID: 958431357630163122, guid: 4b2872507402a834ebb7c53624bc16ef, type: 3}
       propertyPath: dialogues.Array.size

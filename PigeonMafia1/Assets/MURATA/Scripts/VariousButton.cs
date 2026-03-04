@@ -2,9 +2,9 @@ using UnityEngine;
 using UnityEngine.SceneManagement;
 public class VariousButton : MonoBehaviour
 {
-    
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
-    
+
     public void onClickStartButton()
     {
         //BGMManager.Instance.PlayGameBGM();
@@ -22,7 +22,7 @@ public class VariousButton : MonoBehaviour
         //    SceneManager.LoadScene("OptionSeen");
 
         //}
-       
+
     }
     public void onClickStaffButton()
     {
@@ -35,7 +35,7 @@ public class VariousButton : MonoBehaviour
 
     public void onClickBackGameButton()
     {
-        SceneManager.LoadScene("GameSeen1");
+        SceneManager.LoadScene("yuanpeiyu");
     }
     public void onClickExitButton()
     {
@@ -57,7 +57,7 @@ public class VariousButton : MonoBehaviour
 
     void Start()
     {
-        
+
     }
 
     // Update is called once per frame
