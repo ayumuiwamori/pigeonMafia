@@ -5,6 +5,12 @@ using UnityEngine.SceneManagement;
 
 public class Level2Controller : MonoBehaviour
 {
+    private int missCount = 0;
+    [SerializeField] private int maxMiss = 3;
+
+    [Header("Miss UI")]
+    [SerializeField] private TextMeshProUGUI missText;
+
     [Header("UI")]
     public Image directionImage;          // 箭头
     public TextMeshProUGUI timeText;
@@ -56,6 +62,7 @@ public class Level2Controller : MonoBehaviour
     void Start()
     {
         timer = gameTime;
+        missCount = 0;   //初期化
 
         if (timeSlider != null)
         {
@@ -179,7 +186,19 @@ public class Level2Controller : MonoBehaviour
                      Input.GetKeyDown(KeyCode.LeftArrow) ||
                      Input.GetKeyDown(KeyCode.RightArrow))
             {
-                Lose();
+                missCount++;
+
+                if (missText != null)
+                {
+                    missText.text = "MISS " + missCount + " / " + (maxMiss - 1);
+                }
+
+                Debug.Log("ミス回数: " + missCount);
+
+                if (missCount >= maxMiss)
+                {
+                    Lose();
+                }
             }
         }
     }
