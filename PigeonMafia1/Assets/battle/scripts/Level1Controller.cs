@@ -19,8 +19,12 @@ public class Level1Controller : MonoBehaviour
     public GameObject restartButton;
 
     [Header("Game Settings")]
-    public int enemyScorePerSecond = 1;  // 敌人每秒加分
-    public float gameTime = 10f;         // 游戏总时长
+    public int enemyScorePerSecond = 1;  // 加算量
+    public float enemyScoreIntervalMin = 0.5f;   // 最小間隔
+    public float enemyScoreIntervalMax = 1.5f;   // 最大間隔
+
+    public float gameTime = 10f;         // 1ゲームの時間
+    private float nextEnemyInterval = 1f;        // 次の加点までの時間
 
     [Header("Audio")]
     public AudioSource bgmSource;        // 背景音乐
@@ -34,6 +38,9 @@ public class Level1Controller : MonoBehaviour
     [SerializeField] Image fadeImage;
     [SerializeField] float fadeDuration = 1.5f;
 
+    [Header("Battle Slider")]
+    public BattleSliderController battleSliderController;
+
     private int playerScore = 0;
     private int enemyScore = 0;
     private float timer;
@@ -41,6 +48,9 @@ public class Level1Controller : MonoBehaviour
 
     private bool isWaitingForInput = false;
     private bool finalIsWin = false;
+
+    // 敵用タイマー
+    private float enemyTimer = 0f;
 
     void Start()
     {
@@ -50,6 +60,7 @@ public class Level1Controller : MonoBehaviour
         playerScoreText.text = "Player: 0";
         enemyScoreText.text = "Enemy: 0";
         timeText.text = "Time: " + Mathf.Ceil(timer);
+
         restartButton.SetActive(false);
         winImage.gameObject.SetActive(false);
         loseImage.gameObject.SetActive(false);
@@ -58,22 +69,12 @@ public class Level1Controller : MonoBehaviour
         if (bgmSource != null)
             bgmSource.Play();
 
-        // 每秒敌人加分
-        InvokeRepeating(nameof(EnemyAddScore), 1f, 1f);
+        // 最初の加点間隔をランダムで決める
+        nextEnemyInterval = Random.Range(enemyScoreIntervalMin, enemyScoreIntervalMax);
     }
 
     void Update()
     {
-        /*// ★ リザルト後の入力待ち
-        if (isWaitingForInput)
-        {
-            if (Input.GetKeyDown(KeyCode.E) || Input.GetMouseButtonDown(0))
-            {
-                ReturnToMap();
-            }
-            return;
-        }*/
-
         // 勝利時のみクリック受付
         if (isWaitingForInput && finalIsWin)
         {
@@ -85,7 +86,7 @@ public class Level1Controller : MonoBehaviour
 
         if (isGameOver) return;
 
-        // 游戏倒计时
+        // 制限時間
         timer -= Time.deltaTime;
         timeText.text = "" + Mathf.Ceil(timer);
 
@@ -94,17 +95,39 @@ public class Level1Controller : MonoBehaviour
             EndGame();
         }
 
-        // 可选：空格键加分
-        if (Input.GetKeyDown(KeyCode.Space))
-            PlayerAddScore();
-    }
+        // 敵加点処理（ランダム間隔）
+        enemyTimer += Time.deltaTime;
+        if (enemyTimer >= nextEnemyInterval)
+        {
+            enemyScore += enemyScorePerSecond;
+            UpdateUI();
 
+            // ここでスライダーに反映
+            if (battleSliderController != null)
+                battleSliderController.SetEnemyScore(enemyScore);
+
+            // 次の加点までの間隔をランダムに設定
+            nextEnemyInterval = Random.Range(enemyScoreIntervalMin, enemyScoreIntervalMax);
+            enemyTimer = 0f;
+        }
+
+        // プレイヤー加算
+        if (Input.GetKeyDown(KeyCode.Space))
+        {
+            PlayerAddScore();
+
+            // ここでスライダーに反映
+            if (battleSliderController != null)
+                battleSliderController.SetPlayerScore(playerScore);
+        }
+    }
+    /*
     void EnemyAddScore()
     {
         if (isGameOver) return;
         enemyScore += enemyScorePerSecond;
         UpdateUI();
-    }
+    }*/
 
     public void PlayerAddScore()
     {
@@ -116,6 +139,7 @@ public class Level1Controller : MonoBehaviour
     void EndGame()
     {
         isGameOver = true;
+
         CancelInvoke();
 
         finalIsWin = playerScore > enemyScore;
