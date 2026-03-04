@@ -41,6 +41,9 @@ public class Level1Controller : MonoBehaviour
     [Header("Battle Slider")]
     public BattleSliderController battleSliderController;
 
+    [Header("Battle Scene")]
+    public string NextScene = "lv1";
+
     private int playerScore = 0;
     private int enemyScore = 0;
     private float timer;
@@ -207,7 +210,7 @@ public class Level1Controller : MonoBehaviour
             yield return null;
         }
 
-        // ▼ 勝利時の登録処理
+        // 勝利時の登録処理
         if (finalIsWin && K_GameManager.Instance != null)
         {
             string enemyId = K_GameManager.Instance.currentEnemyId;
@@ -222,7 +225,7 @@ public class Level1Controller : MonoBehaviour
             }
         }
 
-        SceneManager.LoadScene("lv1");
+        SceneManager.LoadScene(NextScene);
     }
 
     IEnumerator FadeAndLoadFromExit()
