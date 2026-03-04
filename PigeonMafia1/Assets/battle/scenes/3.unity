@@ -1483,9 +1483,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4ed8b858eba64554d99dd2a9930776a2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BattleSliderController
-  battleSlider: {fileID: 0}
-  playerIcon: {fileID: 0}
-  enemyIcon: {fileID: 0}
+  battleSlider: {fileID: 1877497940}
+  playerIcon: {fileID: 812868973}
+  enemyIcon: {fileID: 477149560}
   iconShakeAmount: 5
   iconShakeSpeed: 5
   playerScore: 0
