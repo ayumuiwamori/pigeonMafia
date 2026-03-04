@@ -62,7 +62,7 @@ public class Level2Controller : MonoBehaviour
     }
 
     void Update()
-    {
+    {/*
         // ★ リザルト後の入力待ち
         if (isWaitingForInput)
         {
@@ -71,6 +71,15 @@ public class Level2Controller : MonoBehaviour
                 ReturnToMap();
             }
             return;
+        }*/
+
+        // 勝利時のみクリック受付
+        if (isWaitingForInput && finalIsWin)
+        {
+            if (Input.GetKeyDown(KeyCode.E) || Input.GetMouseButtonDown(0))
+            {
+                ReturnToMap();
+            }
         }
 
         if (isGameOver) return;
@@ -197,7 +206,9 @@ public class Level2Controller : MonoBehaviour
         if (seSource != null && loseSE != null)
             seSource.PlayOneShot(loseSE, 1.5f);
 
-        isWaitingForInput = true;
+        //isWaitingForInput = true;
+        // 敗北時はクリック待ちしない
+        isWaitingForInput = false;
     }
 
     public void Restart()
@@ -241,7 +252,31 @@ public class Level2Controller : MonoBehaviour
             }
         }
 
-        SceneManager.LoadScene("yuanpeiyu");
+        SceneManager.LoadScene("lv2");
     }
 
+    public void ExitToMap()
+    {
+        StartCoroutine(FadeAndLoadFromExit());
+    }
+
+    System.Collections.IEnumerator FadeAndLoadFromExit()
+    {
+        float timer = 0f;
+        Color color = fadeImage.color;
+
+        while (timer < fadeDuration)
+        {
+            timer += Time.deltaTime;
+            float alpha = Mathf.Lerp(0f, 1f, timer / fadeDuration);
+
+            color.a = alpha;
+            fadeImage.color = color;
+
+            yield return null;
+        }
+
+        // EXITは登録処理しない
+        SceneManager.LoadScene("yuanpeiyu");
+    }
 }
