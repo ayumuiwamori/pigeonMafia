@@ -1105,10 +1105,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
-    - target: {fileID: 958431357630163122, guid: 4b2872507402a834ebb7c53624bc16ef, type: 3}
-      propertyPath: rewardText
-      value: "Fi-o\u304B\u3089\u30A2\u30A4\u30C6\u30E0\u3092\u624B\u306B\u5165\u308C\u305F"
-      objectReference: {fileID: 0}
     - target: {fileID: 2042695055626833370, guid: 4b2872507402a834ebb7c53624bc16ef, type: 3}
       propertyPath: m_Name
       value: Canvas

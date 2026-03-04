@@ -24,6 +24,24 @@ public class NewDialogueController : MonoBehaviour
     [Header("立ち絵親オブジェクト")]
     public GameObject characterRoot;
 
+    [Header("立ち絵スプライト")]
+    public Sprite[] enemySprites;   // プレイヤー用立ち絵（複数）
+    public Sprite[] playerSprites;    // 敵用立ち絵（複数）
+
+    [Header("立ち絵サイズ")]
+    public Vector2[] playerSpriteSizes; // プレイヤー用スプライトのサイズ
+    public Vector2[] enemySpriteSizes;  // 敵用スプライトのサイズ
+
+    [Header("立ち絵位置")]
+    public Vector2[] playerSpritePositions;
+    public Vector2[] enemySpritePositions;
+
+    [Header("誰の何番目の立ち絵か")]
+    public int[] characterSpriteIndex;  // ダイアログごとに使用する立ち絵のインデックス
+
+    [Header("誰が話しているか")]
+    public int[] characterIndex;
+
     [Header("内容")]
     [TextArea(2, 4)]
     public string[] dialogues;
@@ -49,9 +67,6 @@ public class NewDialogueController : MonoBehaviour
     [Header("会話後に入手するアイテム")]
     [SerializeField] private string rewardItemId;
     [SerializeField] private Interect.ItemType rewardItemType;
-
-    [Header("誰が話しているか")]
-    public int[] characterIndex;
 
     Coroutine typingCoroutine;
     Coroutine blinkCoroutine;
@@ -261,18 +276,86 @@ public class NewDialogueController : MonoBehaviour
     }
 
     void ShowCharacter(int speakingIndex)
-    {
+    {/*
         for (int i = 0; i < characterImages.Length; i++)
         {
             if (i == speakingIndex)
             {
-                SetAlpha(characterImages[i], 1f);   // 話している側は明るい
+                SetAlpha(characterImages[i], 1f);
+
+                // 立ち絵切り替え
+                Sprite newSprite = null;
+                Vector2 newSize = characterImages[i].rectTransform.sizeDelta; // デフォルト
+
+                int spriteIdx = characterSpriteIndex.Length > dialogueIndex ? characterSpriteIndex[dialogueIndex] : 0;
+
+                if (characterIndex[dialogueIndex] == 0) // プレイヤー
+                {
+                    if (playerSprites.Length > spriteIdx)
+                    {
+                        newSprite = playerSprites[spriteIdx];
+                        if (playerSpriteSizes.Length > spriteIdx)
+                            newSize = playerSpriteSizes[spriteIdx];
+                    }
+                }
+                else if (characterIndex[dialogueIndex] == 1) // 敵
+                {
+                    if (enemySprites.Length > spriteIdx)
+                    {
+                        newSprite = enemySprites[spriteIdx];
+                        if (enemySpriteSizes.Length > spriteIdx)
+                            newSize = enemySpriteSizes[spriteIdx];
+                    }
+                }
+
+                // スプライトとサイズの更新
+                if (newSprite != null)
+                    characterImages[i].sprite = newSprite;
+                characterImages[i].rectTransform.sizeDelta = newSize;
             }
             else
             {
                 SetAlpha(characterImages[i], 0.3f); // 話していない側は暗く
             }
+        }*/
+        if (characterImages.Length < 2) return; // 左右2つのImage
+
+        Image leftImg = characterImages[0];   // 左 = プレイヤー
+        Image rightImg = characterImages[1];  // 右 = 敵
+
+        int spriteIdx = characterSpriteIndex.Length > dialogueIndex ? characterSpriteIndex[dialogueIndex] : 0;
+
+        // 話しているキャラクターだけスプライトを更新
+        if (characterIndex[dialogueIndex] == 0) // プレイヤーが話している
+        {
+            if (playerSprites.Length > spriteIdx)
+            {
+                leftImg.sprite = playerSprites[spriteIdx];
+
+                if (playerSpriteSizes.Length > spriteIdx)
+                    leftImg.rectTransform.sizeDelta = playerSpriteSizes[spriteIdx];
+
+                if (playerSpritePositions.Length > spriteIdx)
+                    leftImg.rectTransform.anchoredPosition = playerSpritePositions[spriteIdx];
+            }
         }
+        else if (characterIndex[dialogueIndex] == 1) // 敵が話している
+        {
+            if (enemySprites.Length > spriteIdx)
+            {
+                rightImg.sprite = enemySprites[spriteIdx];
+
+                if (enemySpriteSizes.Length > spriteIdx)
+                    rightImg.rectTransform.sizeDelta = enemySpriteSizes[spriteIdx];
+
+                if (enemySpritePositions.Length > spriteIdx)
+                    rightImg.rectTransform.anchoredPosition = enemySpritePositions[spriteIdx];
+            }
+        }
+
+        // 明暗設定（話しているキャラだけ明るく）
+        SetAlpha(leftImg, characterIndex[dialogueIndex] == 0 ? 1f : 0.3f);
+        SetAlpha(rightImg, characterIndex[dialogueIndex] == 1 ? 1f : 0.3f);
     }
 
     IEnumerator StartSequence()

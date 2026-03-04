@@ -759,6 +759,22 @@ PrefabInstance:
       value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 958431357630163122, guid: 4b2872507402a834ebb7c53624bc16ef, type: 3}
+      propertyPath: 'playerSprites.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2121001737262717602, guid: 5861e39e9419f9d46aa23dd1adf34f61, type: 3}
+    - target: {fileID: 958431357630163122, guid: 4b2872507402a834ebb7c53624bc16ef, type: 3}
+      propertyPath: 'playerSprites.Array.data[1]'
+      value: 
+      objectReference: {fileID: 3561398385143817151, guid: 5896cdbfe2b92784fa384de6b2f7371b, type: 3}
+    - target: {fileID: 958431357630163122, guid: 4b2872507402a834ebb7c53624bc16ef, type: 3}
+      propertyPath: 'playerSprites.Array.data[2]'
+      value: 
+      objectReference: {fileID: -7782934295988652703, guid: e4d66ecec93feb7459fb18c97c322bd2, type: 3}
+    - target: {fileID: 958431357630163122, guid: 4b2872507402a834ebb7c53624bc16ef, type: 3}
+      propertyPath: 'playerSprites.Array.data[3]'
+      value: 
+      objectReference: {fileID: -6949426565346020753, guid: de22608992e07dc4c951fcb98e016bc3, type: 3}
+    - target: {fileID: 958431357630163122, guid: 4b2872507402a834ebb7c53624bc16ef, type: 3}
       propertyPath: 'characterIndex.Array.data[0]'
       value: 0
       objectReference: {fileID: 0}
@@ -771,8 +787,84 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 958431357630163122, guid: 4b2872507402a834ebb7c53624bc16ef, type: 3}
+      propertyPath: playerSpriteSizes.Array.size
+      value: 4
+      objectReference: {fileID: 0}
+    - target: {fileID: 958431357630163122, guid: 4b2872507402a834ebb7c53624bc16ef, type: 3}
       propertyPath: 'characterImages.Array.data[2]'
       value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 958431357630163122, guid: 4b2872507402a834ebb7c53624bc16ef, type: 3}
+      propertyPath: playerSpritePositions.Array.size
+      value: 4
+      objectReference: {fileID: 0}
+    - target: {fileID: 958431357630163122, guid: 4b2872507402a834ebb7c53624bc16ef, type: 3}
+      propertyPath: playerSpriteSizes.Array.data[1].x
+      value: 600
+      objectReference: {fileID: 0}
+    - target: {fileID: 958431357630163122, guid: 4b2872507402a834ebb7c53624bc16ef, type: 3}
+      propertyPath: playerSpriteSizes.Array.data[1].y
+      value: 1050
+      objectReference: {fileID: 0}
+    - target: {fileID: 958431357630163122, guid: 4b2872507402a834ebb7c53624bc16ef, type: 3}
+      propertyPath: playerSpriteSizes.Array.data[2].x
+      value: 600
+      objectReference: {fileID: 0}
+    - target: {fileID: 958431357630163122, guid: 4b2872507402a834ebb7c53624bc16ef, type: 3}
+      propertyPath: playerSpriteSizes.Array.data[2].y
+      value: 1050
+      objectReference: {fileID: 0}
+    - target: {fileID: 958431357630163122, guid: 4b2872507402a834ebb7c53624bc16ef, type: 3}
+      propertyPath: playerSpriteSizes.Array.data[3].x
+      value: 600
+      objectReference: {fileID: 0}
+    - target: {fileID: 958431357630163122, guid: 4b2872507402a834ebb7c53624bc16ef, type: 3}
+      propertyPath: playerSpriteSizes.Array.data[3].y
+      value: 1050
+      objectReference: {fileID: 0}
+    - target: {fileID: 958431357630163122, guid: 4b2872507402a834ebb7c53624bc16ef, type: 3}
+      propertyPath: 'characterSpriteIndex.Array.data[1]'
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 958431357630163122, guid: 4b2872507402a834ebb7c53624bc16ef, type: 3}
+      propertyPath: 'characterSpriteIndex.Array.data[2]'
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 958431357630163122, guid: 4b2872507402a834ebb7c53624bc16ef, type: 3}
+      propertyPath: 'characterSpriteIndex.Array.data[3]'
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 958431357630163122, guid: 4b2872507402a834ebb7c53624bc16ef, type: 3}
+      propertyPath: playerSpritePositions.Array.data[0].x
+      value: 230
+      objectReference: {fileID: 0}
+    - target: {fileID: 958431357630163122, guid: 4b2872507402a834ebb7c53624bc16ef, type: 3}
+      propertyPath: playerSpritePositions.Array.data[0].y
+      value: -50
+      objectReference: {fileID: 0}
+    - target: {fileID: 958431357630163122, guid: 4b2872507402a834ebb7c53624bc16ef, type: 3}
+      propertyPath: playerSpritePositions.Array.data[1].x
+      value: 230
+      objectReference: {fileID: 0}
+    - target: {fileID: 958431357630163122, guid: 4b2872507402a834ebb7c53624bc16ef, type: 3}
+      propertyPath: playerSpritePositions.Array.data[1].y
+      value: -50
+      objectReference: {fileID: 0}
+    - target: {fileID: 958431357630163122, guid: 4b2872507402a834ebb7c53624bc16ef, type: 3}
+      propertyPath: playerSpritePositions.Array.data[2].x
+      value: 230
+      objectReference: {fileID: 0}
+    - target: {fileID: 958431357630163122, guid: 4b2872507402a834ebb7c53624bc16ef, type: 3}
+      propertyPath: playerSpritePositions.Array.data[2].y
+      value: -50
+      objectReference: {fileID: 0}
+    - target: {fileID: 958431357630163122, guid: 4b2872507402a834ebb7c53624bc16ef, type: 3}
+      propertyPath: playerSpritePositions.Array.data[3].x
+      value: 230
+      objectReference: {fileID: 0}
+    - target: {fileID: 958431357630163122, guid: 4b2872507402a834ebb7c53624bc16ef, type: 3}
+      propertyPath: playerSpritePositions.Array.data[3].y
+      value: -50
       objectReference: {fileID: 0}
     - target: {fileID: 2042695055626833370, guid: 4b2872507402a834ebb7c53624bc16ef, type: 3}
       propertyPath: m_Name

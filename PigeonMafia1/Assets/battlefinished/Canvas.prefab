@@ -613,6 +613,32 @@ MonoBehaviour:
   - {fileID: 3696847738602666347}
   - {fileID: 5795893079943499313}
   characterRoot: {fileID: 2969407529652827730}
+  enemySprites:
+  - {fileID: -4745695785516593602, guid: 30d2d75dba46b534d94e85417799cdbf, type: 3}
+  - {fileID: 2884396446733014907, guid: 9db4d283c0bc8584da6a02f7e12bbd17, type: 3}
+  - {fileID: 4161972610685204645, guid: 08e1f4c492f8dc747b91b13e9bd11529, type: 3}
+  - {fileID: -7820006729645664261, guid: d963d8704ef13bf4b933e7aa135f9d92, type: 3}
+  playerSprites:
+  - {fileID: 5611326559276110462, guid: 778b0ea7b33f16a4d805eb678ffdb808, type: 3}
+  - {fileID: 5611326559276110462, guid: 778b0ea7b33f16a4d805eb678ffdb808, type: 3}
+  - {fileID: 5611326559276110462, guid: 778b0ea7b33f16a4d805eb678ffdb808, type: 3}
+  - {fileID: 5611326559276110462, guid: 778b0ea7b33f16a4d805eb678ffdb808, type: 3}
+  playerSpriteSizes:
+  - {x: 600, y: 1050}
+  enemySpriteSizes:
+  - {x: 1200, y: 1050}
+  - {x: 1200, y: 1050}
+  - {x: 500, y: 1050}
+  - {x: 600, y: 1050}
+  playerSpritePositions:
+  - {x: 400, y: -150}
+  enemySpritePositions:
+  - {x: -550, y: -100}
+  - {x: -550, y: -100}
+  - {x: -800, y: -100}
+  - {x: -800, y: -100}
+  characterSpriteIndex: 00000000000000000200000000000000
+  characterIndex: 00000000000000000100000000000000
   dialogues:
   - "\u304F\u305D\uFF01\u8CA0\u3051\u305F\u306E\u304B..."
   - "\u304A\u524D\u3001\u9CE9\u3058\u3083\u306A\u3044\u306A\uFF01\uFF1F\u4F55\u3092\u3057\u306B\u6765\u305F\uFF01"
@@ -621,7 +647,7 @@ MonoBehaviour:
   charInterval: 0.1
   blinkInterval: 0.5
   rewardPanel: {fileID: 7698190514805316394}
-  rewardText: "Fi-0\u304B\u3089\u30A2\u30A4\u30C6\u30E0\u3092\u624B\u306B\u5165\u308C\u305F"
+  rewardText: "Fi-o\u304B\u3089\u30A2\u30A4\u30C6\u30E0\u3092\u624B\u306B\u5165\u308C\u305F"
   seSource: {fileID: 6735268175047331603}
   typeSE: {fileID: 8300000, guid: 4f7ecce0ad988674f98252ff54dd9556, type: 3}
   clickSE: {fileID: 8300000, guid: 050c5e4916286124282d43ac24fdcdcd, type: 3}
@@ -630,7 +656,6 @@ MonoBehaviour:
   isVictory: 0
   rewardItemId: Hint1
   rewardItemType: 1
-  characterIndex: 00000000000000000100000000000000
   startButtonObject: {fileID: 6762362570279851848}
 --- !u!82 &6735268175047331603
 AudioSource:
@@ -1455,7 +1480,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: -7820006729645664261, guid: 6bf72fd03cf86a546aac92cea9953ddb, type: 3}
+  m_Sprite: {fileID: -7820006729645664261, guid: d963d8704ef13bf4b933e7aa135f9d92, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
