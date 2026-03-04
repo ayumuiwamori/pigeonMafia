@@ -81,6 +81,13 @@ public class NewDialogueController : MonoBehaviour
 
     public GameObject startButtonObject;
 
+    [Header("ボスフェード設定")]
+    public bool isBossDialogue = false;
+
+    public CanvasGroup fadeCanvasGroup;
+    public float fadeDuration = 1.5f;
+    public float rewardDelayAfterFade = 2.0f;
+
     void Start()
     {
         if (characterRoot != null)
@@ -410,6 +417,13 @@ public class NewDialogueController : MonoBehaviour
 
         dialogueText.text = "";
 
+        // ボス専用フェード処理
+        if (isBossDialogue && fadeCanvasGroup != null)
+        {
+            yield return StartCoroutine(FadeToBlack());
+            yield return new WaitForSecondsRealtime(rewardDelayAfterFade);
+        }
+
         // 報酬パネル表示
         if (rewardPanel != null)
             rewardPanel.SetActive(true);
@@ -424,5 +438,21 @@ public class NewDialogueController : MonoBehaviour
         }
 
         yield return null;
+    }
+
+    IEnumerator FadeToBlack()
+    {
+        float t = 0f;
+
+        fadeCanvasGroup.gameObject.SetActive(true);
+
+        while (t < fadeDuration)
+        {
+            t += Time.unscaledDeltaTime;
+            fadeCanvasGroup.alpha = Mathf.Lerp(0f, 1f, t / fadeDuration);
+            yield return null;
+        }
+
+        fadeCanvasGroup.alpha = 1f;
     }
 }

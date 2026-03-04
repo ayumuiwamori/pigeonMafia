@@ -748,7 +748,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 958431357630163122, guid: 4b2872507402a834ebb7c53624bc16ef, type: 3}
       propertyPath: 'dialogues.Array.data[3]'
-      value: "\u4EBA\u9593\u3088\u3001\u751F\u7523\u30A8\u30EA\u30A2\u306E\u6A5F\u68B0\u306E\u5F8C\u308D\u306B\u306F\u5C11\u3057\u6CE8\u610F\u3057\u305F\u307B\u3046\u304C\u3044\u3044\u305E\u3002"
+      value: "\u4EBA\u9593\u3088\u3001\u5DE5\u5834\u30A8\u30EA\u30A2\u306E\u6A5F\u68B0\u306E\u5F8C\u308D\u306B\u306F\u5C11\u3057\u6CE8\u610F\u3057\u305F\u307B\u3046\u304C\u3044\u3044\u305E\u3002"
       objectReference: {fileID: 0}
     - target: {fileID: 958431357630163122, guid: 4b2872507402a834ebb7c53624bc16ef, type: 3}
       propertyPath: characterIndex.Array.size
