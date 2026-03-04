@@ -88,6 +88,9 @@ public class NewDialogueController : MonoBehaviour
     public float fadeDuration = 1.5f;
     public float rewardDelayAfterFade = 2.0f;
 
+    bool isDialogueEnding = false;
+    bool rewardTextFinished = false;
+
     void Start()
     {
         if (characterRoot != null)
@@ -122,14 +125,19 @@ public class NewDialogueController : MonoBehaviour
 
     void Update()
     {
+        if (isDialogueEnding)
+            return;
+
         if (isShowingReward)
         {
+            // まだ表示途中なら何もさせない
+            if (!rewardTextFinished)
+                return;
+
             if (Input.GetKeyDown(KeyCode.E) || Input.GetMouseButtonDown(0))
             {
                 rewardPanel.SetActive(false);
-
                 isShowingReward = false;
-
                 EndDialogue(); // 本当の終了
             }
             return;
@@ -147,6 +155,10 @@ public class NewDialogueController : MonoBehaviour
 
         if (Input.GetKeyDown(KeyCode.E) || Input.GetMouseButtonDown(0))
         {
+            // 報酬表示中はスキップ禁止
+            if (isShowingReward)
+                return;
+
             if (isTyping)
             {
                 CompleteTyping();
@@ -283,48 +295,7 @@ public class NewDialogueController : MonoBehaviour
     }
 
     void ShowCharacter(int speakingIndex)
-    {/*
-        for (int i = 0; i < characterImages.Length; i++)
-        {
-            if (i == speakingIndex)
-            {
-                SetAlpha(characterImages[i], 1f);
-
-                // 立ち絵切り替え
-                Sprite newSprite = null;
-                Vector2 newSize = characterImages[i].rectTransform.sizeDelta; // デフォルト
-
-                int spriteIdx = characterSpriteIndex.Length > dialogueIndex ? characterSpriteIndex[dialogueIndex] : 0;
-
-                if (characterIndex[dialogueIndex] == 0) // プレイヤー
-                {
-                    if (playerSprites.Length > spriteIdx)
-                    {
-                        newSprite = playerSprites[spriteIdx];
-                        if (playerSpriteSizes.Length > spriteIdx)
-                            newSize = playerSpriteSizes[spriteIdx];
-                    }
-                }
-                else if (characterIndex[dialogueIndex] == 1) // 敵
-                {
-                    if (enemySprites.Length > spriteIdx)
-                    {
-                        newSprite = enemySprites[spriteIdx];
-                        if (enemySpriteSizes.Length > spriteIdx)
-                            newSize = enemySpriteSizes[spriteIdx];
-                    }
-                }
-
-                // スプライトとサイズの更新
-                if (newSprite != null)
-                    characterImages[i].sprite = newSprite;
-                characterImages[i].rectTransform.sizeDelta = newSize;
-            }
-            else
-            {
-                SetAlpha(characterImages[i], 0.3f); // 話していない側は暗く
-            }
-        }*/
+    {
         if (characterImages.Length < 2) return; // 左右2つのImage
 
         Image leftImg = characterImages[0];   // 左 = プレイヤー
@@ -386,6 +357,9 @@ public class NewDialogueController : MonoBehaviour
 
     void EndDialogue()
     {
+        if (isDialogueEnding) return; // 二重防止
+        isDialogueEnding = true;
+
         dialogueBox.SetActive(false);
         dialogueText.text = "";
         isWaitingInput = false;
@@ -404,7 +378,8 @@ public class NewDialogueController : MonoBehaviour
 
     IEnumerator ShowRewardSequence()
     {
-        isShowingReward = true;
+        isWaitingInput = false;
+        isTyping = false;
 
         // プレイヤー＆敵を暗くする
         for (int i = 0; i < characterImages.Length; i++)
@@ -412,15 +387,13 @@ public class NewDialogueController : MonoBehaviour
             SetAlpha(characterImages[i], 0.3f);
         }
 
-        /*// ダイアログボックスは非表示
-        dialogueBox.SetActive(false);*/
-
         dialogueText.text = "";
 
         // ボス専用フェード処理
         if (isBossDialogue && fadeCanvasGroup != null)
         {
             yield return StartCoroutine(FadeToBlack());
+
             yield return new WaitForSecondsRealtime(rewardDelayAfterFade);
         }
 
@@ -428,8 +401,14 @@ public class NewDialogueController : MonoBehaviour
         if (rewardPanel != null)
             rewardPanel.SetActive(true);
 
+        isShowingReward = true;
+
+        rewardTextFinished = false;
+
         // タイプ表示を流用
         yield return StartCoroutine(TypeMessage(rewardText));
+
+        rewardTextFinished = true;
 
         // 入手処理実行
         if (!string.IsNullOrEmpty(rewardItemId))
