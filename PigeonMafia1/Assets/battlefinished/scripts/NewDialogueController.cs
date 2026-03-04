@@ -62,7 +62,7 @@ public class NewDialogueController : MonoBehaviour
     [Header("シーン遷移")]
     public string victorySceneName;
     public string defeatSceneName;
-    public bool isVictory; // ← 勝利ならtrue、敗北ならfalse
+    public bool isVictory = true; // ← 勝利ならtrue、敗北ならfalse
 
     [Header("会話後に入手するアイテム")]
     [SerializeField] private string rewardItemId;
@@ -84,7 +84,7 @@ public class NewDialogueController : MonoBehaviour
     [Header("ボスフェード設定")]
     public bool isBossDialogue = false;
 
-    public CanvasGroup fadeCanvasGroup;
+    public Image fadeImage;
     public float fadeDuration = 1.5f;
     public float rewardDelayAfterFade = 2.0f;
 
@@ -93,6 +93,14 @@ public class NewDialogueController : MonoBehaviour
 
     void Start()
     {
+        if (fadeImage != null)
+        {
+            Color c = fadeImage.color;
+            c.a = 0f;
+            fadeImage.color = c;
+            fadeImage.gameObject.SetActive(false);
+        }
+
         if (characterRoot != null)
             characterRoot.SetActive(false);
 
@@ -390,7 +398,7 @@ public class NewDialogueController : MonoBehaviour
         dialogueText.text = "";
 
         // ボス専用フェード処理
-        if (isBossDialogue && fadeCanvasGroup != null)
+        if (isBossDialogue && fadeImage != null)
         {
             yield return StartCoroutine(FadeToBlack());
 
@@ -423,15 +431,24 @@ public class NewDialogueController : MonoBehaviour
     {
         float t = 0f;
 
-        fadeCanvasGroup.gameObject.SetActive(true);
+        fadeImage.gameObject.SetActive(true);
+
+        Color c = fadeImage.color;
+        c.a = 0f;
+        fadeImage.color = c;
 
         while (t < fadeDuration)
         {
             t += Time.unscaledDeltaTime;
-            fadeCanvasGroup.alpha = Mathf.Lerp(0f, 1f, t / fadeDuration);
+
+            float alpha = Mathf.Lerp(0f, 1f, t / fadeDuration);
+            c.a = alpha;
+            fadeImage.color = c;
+
             yield return null;
         }
 
-        fadeCanvasGroup.alpha = 1f;
+        c.a = 1f;
+        fadeImage.color = c;
     }
 }

@@ -76,11 +76,6 @@ public class ItemGetMessageUI : MonoBehaviour
         waitForKeyRelease = true; // Å© í«â¡
 
         StartTyping();
-        /*isTyping = true;
-        isWaitingInput = false;
-        //waitForKeyRelease = true;
-
-        currentCoroutine = StartCoroutine(TypeMessage(messages[currentIndex]));*/
     }
 
     void Update()
@@ -90,13 +85,13 @@ public class ItemGetMessageUI : MonoBehaviour
         // EÉLÅ[ÇàÍìxó£Ç∑Ç‹Ç≈ë“Ç¬
         if (waitForKeyRelease)
         {
-            if (!Input.GetKey(KeyCode.E))
+            if (!Input.GetKey(KeyCode.E) && !Input.GetMouseButton(0))
                 waitForKeyRelease = false;
 
             return;
         }
 
-        if (Input.GetKeyDown(KeyCode.E))
+        if (Input.GetKeyDown(KeyCode.E) || Input.GetMouseButtonDown(0))
         {
             if (isTyping)
             {
