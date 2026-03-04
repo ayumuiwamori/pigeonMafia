@@ -47,7 +47,7 @@ public class VariousButton : MonoBehaviour
     }
     public void onClickLoadButton()
     {
-        SceneManager.LoadScene(" ");
+        SceneManager.LoadScene("yuanpeiyu");
     }
     public void onClickEXTRAButton()
     {

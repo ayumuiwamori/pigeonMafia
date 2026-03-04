@@ -56,6 +56,13 @@ public class Shotting : MonoBehaviour
     [Header("Shot SE")]
     [SerializeField] AudioClip shotSE;
 
+    [Header("Ready SE")]
+    [SerializeField] AudioClip readySE;
+    [SerializeField] AudioClip goSE;
+
+    private bool readySEPlayed = false;
+    private bool goSEPlayed = false;
+
     [Header("Fade")]
     [SerializeField] Image fadeImage;
     [SerializeField] float fadeDuration = 1.5f;
@@ -179,13 +186,30 @@ public class Shotting : MonoBehaviour
             {
                 case 0:
                     couDown -= Time.deltaTime;
+
                     if (couDown > 1f)
                     {
                         RerultTxt.text = "Ready?";
+
+                        if (!readySEPlayed)
+                        {
+                            if (seSource != null && readySE != null)
+                                seSource.PlayOneShot(readySE);
+
+                            readySEPlayed = true;
+                        }
                     }
                     else if (couDown <= 1f && couDown >= 0f)
                     {
                         RerultTxt.text = "Go!";
+
+                        if (!goSEPlayed)
+                        {
+                            if (seSource != null && goSE != null)
+                                seSource.PlayOneShot(goSE); // Å©GoópÇï™ÇØÇΩÇ¢Ç»ÇÁï ClipÇ…
+
+                            goSEPlayed = true;
+                        }
                     }
                     else
                     {
@@ -286,9 +310,12 @@ public class Shotting : MonoBehaviour
         isPlay = false;
         isHit = false;
         hitCou = 0;
-        bulletCou = 20;
+        bulletCou = 100;
         isWin = 0;
         couDown = 3f;
         missCou = 0;
+
+        readySEPlayed = false;
+        goSEPlayed = false;
     }
 }

@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::EnemyBattleData
   enemyName: Enemy2
   battleMessages:
-  - "\u300CFi-o\u300D\u306F\u672C\u5F53\u306B\u5F79\u7ACB\u305F\u305A\u3060\u306A\u3002\u50D5\u304C\u8A66\u3057\u3066\u3084\u308D\u3046\u3002"
+  - "<Tamako>\n\u300CFi-o\u300D\u306F\u672C\u5F53\u306B\u5F79\u7ACB\u305F\u305A\u3060\u306A\u3002\u50D5\u304C\u8A66\u3057\u3066\u3084\u308D\u3046\u3002"
   enemyImagePrefab: {fileID: 5677355692195537508, guid: 1af4914209f24d440a00609a5452afbf, type: 3}
   imageAnchoredPosition: {x: 900, y: -500}
   imageScale: {x: 7.5, y: 10, z: 1}

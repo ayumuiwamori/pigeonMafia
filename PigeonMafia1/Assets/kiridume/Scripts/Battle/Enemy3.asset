@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::EnemyBattleData
   enemyName: Enemy3
   battleMessages:
-  - "\u30DC\u30B9\u306B\u4F1A\u3044\u305F\u3044\u306E\uFF1F\u307E\u305A\u306F\u3042\u305F\u3057\u3092\u5012\u3057\u3066\u304B\u3089\u3088\u3002"
+  - "<Miya>\n\u30DC\u30B9\u306B\u4F1A\u3044\u305F\u3044\u306E\uFF1F\u307E\u305A\u306F\u3042\u305F\u3057\u3092\u5012\u3057\u3066\u304B\u3089\u3088\u3002"
   enemyImagePrefab: {fileID: 932453409152449866, guid: f5495400eb4807c4e8b36886ca82d30c, type: 3}
   imageAnchoredPosition: {x: 800, y: -570}
   imageScale: {x: 17, y: 9, z: 1}

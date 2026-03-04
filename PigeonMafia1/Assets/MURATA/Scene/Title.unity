@@ -2908,7 +2908,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b5bce65acd169be47b4bebd4c1326dd1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SEPlayer
-  seClip: {fileID: 0}
+  seClip: {fileID: 8300000, guid: 050c5e4916286124282d43ac24fdcdcd, type: 3}
 --- !u!1 &1312669110
 GameObject:
   m_ObjectHideFlags: 0

@@ -41,6 +41,9 @@ public class Level1Controller : MonoBehaviour
     [Header("Battle Slider")]
     public BattleSliderController battleSliderController;
 
+    [Header("Time Slider")]
+    [SerializeField] private Slider timeSlider;
+
     [Header("Battle Scene")]
     public string NextScene = "lv1";
 
@@ -58,6 +61,12 @@ public class Level1Controller : MonoBehaviour
     void Start()
     {
         timer = gameTime;
+
+        if (timeSlider != null)
+        {
+            timeSlider.maxValue = 1f;
+            timeSlider.value = 1f;
+        }
 
         // 初始化 UI
         playerScoreText.text = "Player: 0";
@@ -96,6 +105,11 @@ public class Level1Controller : MonoBehaviour
         if (timer <= 0)
         {
             EndGame();
+        }
+
+        if (timeSlider != null)
+        {
+            timeSlider.value = timer / gameTime;
         }
 
         // 敵加点処理（ランダム間隔）

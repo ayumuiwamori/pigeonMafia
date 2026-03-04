@@ -5,6 +5,7 @@ using System.Collections;
 using UnityEngine.SceneManagement;
 
 [System.Serializable]
+
 class GameSaveData
 {
     public List<string> obtainedItemIds;

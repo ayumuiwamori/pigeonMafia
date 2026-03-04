@@ -31,6 +31,12 @@ public class Level2Controller : MonoBehaviour
     public AudioSource seSource;          // 音效播放
     public AudioClip correctSE;           // 正确按键音效
 
+    [Header("Time Slider")]
+    [SerializeField] private Slider timeSlider;
+
+    [Header("Arrow Time Slider")]
+    [SerializeField] private Slider arrowTimeSlider;
+
     [Header("Fade")]
     [SerializeField] Image fadeImage;
     [SerializeField] float fadeDuration = 1.5f;
@@ -50,6 +56,13 @@ public class Level2Controller : MonoBehaviour
     void Start()
     {
         timer = gameTime;
+
+        if (timeSlider != null)
+        {
+            timeSlider.maxValue = 1f;
+            timeSlider.value = 1f;
+        }
+
         restartButton.SetActive(false);
         winImage.gameObject.SetActive(false);
         loseImage.gameObject.SetActive(false);
@@ -62,17 +75,7 @@ public class Level2Controller : MonoBehaviour
     }
 
     void Update()
-    {/*
-        // ★ リザルト後の入力待ち
-        if (isWaitingForInput)
-        {
-            if (Input.GetKeyDown(KeyCode.E) || Input.GetMouseButtonDown(0))
-            {
-                ReturnToMap();
-            }
-            return;
-        }*/
-
+    {
         // 勝利時のみクリック受付
         if (isWaitingForInput && finalIsWin)
         {
@@ -86,8 +89,14 @@ public class Level2Controller : MonoBehaviour
 
         // 游戏倒计时
         timer -= Time.deltaTime;
+
         if (timeText != null)
             timeText.text = "" + Mathf.Ceil(timer);
+
+        if (timeSlider != null)
+        {
+            timeSlider.value = Mathf.Clamp01(timer / gameTime);
+        }
 
         if (timer <= 0)
         {
@@ -97,6 +106,12 @@ public class Level2Controller : MonoBehaviour
 
         // 箭头倒计时
         arrowTimer -= Time.deltaTime;
+
+        if (arrowTimeSlider != null)
+        {
+            arrowTimeSlider.value = Mathf.Clamp01(arrowTimer / arrowChangeInterval);
+        }
+
         if (arrowTimer <= 0)
         {
             Lose(); // 超时未按
@@ -108,6 +123,7 @@ public class Level2Controller : MonoBehaviour
     void NextArrow()
     {
         int r = Random.Range(0, 4);
+
         switch (r)
         {
             case 0:
@@ -133,6 +149,9 @@ public class Level2Controller : MonoBehaviour
         }
 
         arrowTimer = arrowChangeInterval;
+
+        if (arrowTimeSlider != null)
+            arrowTimeSlider.value = 1f;   // 初期化
     }
 
     void CheckInput()
