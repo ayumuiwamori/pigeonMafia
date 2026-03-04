@@ -1105,6 +1105,26 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 958431357630163122, guid: 4b2872507402a834ebb7c53624bc16ef, type: 3}
+      propertyPath: rewardText
+      value: "Fi-o\u304B\u3089\u30A2\u30A4\u30C6\u30E0\u3092\u624B\u306B\u5165\u308C\u305F"
+      objectReference: {fileID: 0}
+    - target: {fileID: 958431357630163122, guid: 4b2872507402a834ebb7c53624bc16ef, type: 3}
+      propertyPath: 'dialogues.Array.data[0]'
+      value: "<Fi-o>\n\u304F\u305D\uFF01\u8CA0\u3051\u305F\u306E\u304B..."
+      objectReference: {fileID: 0}
+    - target: {fileID: 958431357630163122, guid: 4b2872507402a834ebb7c53624bc16ef, type: 3}
+      propertyPath: 'dialogues.Array.data[1]'
+      value: "<Fi-o>\n\u304A\u524D\u3001\u9CE9\u3058\u3083\u306A\u3044\u306A\uFF01\uFF1F\u4F55\u3092\u3057\u306B\u6765\u305F\uFF01"
+      objectReference: {fileID: 0}
+    - target: {fileID: 958431357630163122, guid: 4b2872507402a834ebb7c53624bc16ef, type: 3}
+      propertyPath: 'dialogues.Array.data[2]'
+      value: "<Akiya>\n\u3082\u3046\u62B5\u6297\u3059\u308B\u306A\u3001\u77E5\u3063\u3066\u3044\u308B\u3053\u3068\u3092\u3059\u3079\u3066\u8A71\u305B\u3002"
+      objectReference: {fileID: 0}
+    - target: {fileID: 958431357630163122, guid: 4b2872507402a834ebb7c53624bc16ef, type: 3}
+      propertyPath: 'dialogues.Array.data[3]'
+      value: "<Fi-o>\n\u300CTamako\u300D\u306E\u5144\u8CB4\u306F\u304A\u524D\u3092\u8A31\u3055\u306A\u3044\u305E\uFF01\u96FB\u6C17\u3067\u6BBA\u3055\u308C\u308B\u306E\u3092\u5F85\u3064\u3093\u3060\u306A\uFF01"
+      objectReference: {fileID: 0}
     - target: {fileID: 2042695055626833370, guid: 4b2872507402a834ebb7c53624bc16ef, type: 3}
       propertyPath: m_Name
       value: Canvas

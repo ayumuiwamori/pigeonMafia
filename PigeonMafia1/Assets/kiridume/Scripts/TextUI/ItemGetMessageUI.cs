@@ -123,63 +123,7 @@ public class ItemGetMessageUI : MonoBehaviour
     }
 
     IEnumerator TypeMessage(string message)
-    {/*
-        // Eキーを一度離すまで待つ
-        while (waitForKeyRelease)
-        {
-            if (!Input.GetKey(KeyCode.E))
-                waitForKeyRelease = false;
-
-            yield return null;
-        }
-
-        messageText.text = "";
-        isTyping = true;
-
-        bool skip = false;
-
-        for (int i = 0; i < message.Length; i++)
-        {
-            // 表示中に E → 全文表示
-            if (Input.GetKey(KeyCode.E))
-            {
-                skip = true;
-                break;
-            }
-
-            messageText.text += message[i];
-
-            // 文字送りSE
-            if (typeSE != null && audioSource != null)
-            {
-                audioSource.PlayOneShot(typeSE);
-            }
-
-            yield return new WaitForSecondsRealtime(charInterval);
-        }
-
-        // スキップされた場合は全文をセット
-        if (skip)
-        {
-            messageText.text = message;
-        }
-
-        // 表示完了
-        isTyping = false;
-        isWaitingInput = true;
-
-        // 点滅開始
-        if (nextIcon != null)
-            blinkCoroutine = StartCoroutine(BlinkNextIcon());
-
-        // 入力待ち
-        while (!Input.GetKeyDown(KeyCode.E))
-        {
-            yield return null;
-        }
-
-        Close();*/
-
+    {
         for (int i = 0; i < message.Length; i++)
         {
             messageText.text += message[i];
@@ -230,12 +174,6 @@ public class ItemGetMessageUI : MonoBehaviour
             Close();
         }
     }
-    /*
-    // 外から今入力待ちかを見れるように
-    public bool IsWaitingInput()
-    {
-        return isWaitingInput || isTyping;
-    }*/
 
     IEnumerator BlinkNextIcon()
     {

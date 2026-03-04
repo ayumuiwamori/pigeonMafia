@@ -8,9 +8,17 @@ public class VariousButton : MonoBehaviour
     public void onClickStartButton()
     {
         //BGMManager.Instance.PlayGameBGM();
-        SceneManager.LoadScene("K_StartScene");
+        //SceneManager.LoadScene("K_StartScene");
 
-
+        if (K_GameManager.Instance != null)
+        {
+            K_GameManager.Instance.ResetAllAndLoad("K_StartScene");
+        }
+        else
+        {
+            // –œ‚ªˆêGameManager‚ª‚Ü‚¾–³‚¢ê‡
+            SceneManager.LoadScene("K_StartScene");
+        }
     }
     public void onClickOptionButton()
     {
@@ -47,7 +55,7 @@ public class VariousButton : MonoBehaviour
     }
     public void onClickLoadButton()
     {
-        SceneManager.LoadScene("yuanpeiyu");
+        K_GameManager.Instance.LoadGameFromTitle("yuanpeiyu");
     }
     public void onClickEXTRAButton()
     {

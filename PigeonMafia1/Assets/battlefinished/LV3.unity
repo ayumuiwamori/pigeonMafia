@@ -406,19 +406,19 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 958431357630163122, guid: 4b2872507402a834ebb7c53624bc16ef, type: 3}
       propertyPath: 'dialogues.Array.data[0]'
-      value: "\u79C1\u306E\u8CA0\u3051\u3060\u3002\n\u30DC\u30B9\u306F\u3044\u3064\u3082\u652F\u914D\u529B\u304C\u4E00\u756A\u5F37\u3044\u5834\u6240\u306B\u3044\u308B\u3002"
+      value: "<Miya>\n\u79C1\u306E\u8CA0\u3051\u3060\u3002\n\u30DC\u30B9\u306F\u3044\u3064\u3082\u652F\u914D\u529B\u304C\u4E00\u756A\u5F37\u3044\u5834\u6240\u306B\u3044\u308B\u3002"
       objectReference: {fileID: 0}
     - target: {fileID: 958431357630163122, guid: 4b2872507402a834ebb7c53624bc16ef, type: 3}
       propertyPath: 'dialogues.Array.data[1]'
-      value: "\u5B89\u5FC3\u3057\u308D\u3001\u3059\u3050\u306B\u518D\u958B\u3067\u304D\u308B\u3002"
+      value: "<Akiya>\n\u5B89\u5FC3\u3057\u308D\u3001\u3059\u3050\u306B\u518D\u958B\u3067\u304D\u308B\u3002"
       objectReference: {fileID: 0}
     - target: {fileID: 958431357630163122, guid: 4b2872507402a834ebb7c53624bc16ef, type: 3}
       propertyPath: 'dialogues.Array.data[2]'
-      value: "\u30DC\u30B9\u306F\u6700\u5F37\u3088\u3001\u30AB\u30E9\u30B9\u306E\u3075\u308A\u3092\u3057\u305F\u4EBA\u9593\u3067\u306F\u30FB\u30FB\u30FB"
+      value: "<Miya>\n\u30DC\u30B9\u306F\u6700\u5F37\u3088\u3001\u30AB\u30E9\u30B9\u306E\u3075\u308A\u3092\u3057\u305F\u4EBA\u9593\u3067\u306F\u30FB\u30FB\u30FB"
       objectReference: {fileID: 0}
     - target: {fileID: 958431357630163122, guid: 4b2872507402a834ebb7c53624bc16ef, type: 3}
       propertyPath: 'dialogues.Array.data[3]'
-      value: "\u307E\u3060...\u8CC7\u683C\u304C\u8DB3\u308A\u306A\u3044\u3002"
+      value: "<Miya>\n\u307E\u3060...\u8CC7\u683C\u304C\u8DB3\u308A\u306A\u3044\u3002"
       objectReference: {fileID: 0}
     - target: {fileID: 958431357630163122, guid: 4b2872507402a834ebb7c53624bc16ef, type: 3}
       propertyPath: playerSprites.Array.size

@@ -21,7 +21,8 @@ class GameSaveData
 
 public class K_GameManager : MonoBehaviour
 {
-    public static K_GameManager Instance;
+    //public static K_GameManager Instance;
+    public static K_GameManager _instance;
 
     [Header("UI")]
     public ItemGetMessageUI itemGetMessageUI;
@@ -54,18 +55,36 @@ public class K_GameManager : MonoBehaviour
         hasSavedPlayerPosition = true;
     }
 
+    public static K_GameManager Instance
+    {
+        get
+        {
+            if (_instance == null)
+            {
+                _instance = FindFirstObjectByType<K_GameManager>();
+
+                if (_instance == null)
+                {
+                    GameObject go = new GameObject("K_GameManager");
+                    _instance = go.AddComponent<K_GameManager>();
+                }
+            }
+            return _instance;
+        }
+    }
+
     void Awake()
     {
-        if (Instance != null)
+        if (_instance != null && _instance != this)
         {
             Destroy(gameObject);
             return;
         }
 
-        Instance = this;
+        _instance = this;
         DontDestroyOnLoad(gameObject);
 
-        SceneManager.sceneLoaded += OnSceneLoaded; // ★追加
+        SceneManager.sceneLoaded += OnSceneLoaded;
     }
 
     void Start()
@@ -270,5 +289,46 @@ public class K_GameManager : MonoBehaviour
         // 追加
         fadeImage.raycastTarget = false;
 
+    }
+
+    // タイトルやリスタート用：完全初期化＋シーン移動
+    public void ResetAllAndLoad(string sceneName)
+    {
+        Time.timeScale = 1f;
+
+        // ゲームデータ初期化
+        ResetGameData();
+
+        // 所持アイテム初期化
+        if (OwnedItemsData.Instance != null)
+        {
+            OwnedItemsData.Instance.ResetData();
+        }
+
+        SceneManager.LoadScene(sceneName);
+    }
+
+    // タイトル用：ロードしてからデータ読み込み
+    public void LoadGameFromTitle(string sceneName)
+    {
+        Time.timeScale = 1f;
+
+        // シーンロード後に実行する処理を登録
+        SceneManager.sceneLoaded += OnLoadAfterScene;
+
+        SceneManager.LoadScene(sceneName);
+    }
+
+    private void OnLoadAfterScene(Scene scene, LoadSceneMode mode)
+    {
+        // 一回だけ実行
+        SceneManager.sceneLoaded -= OnLoadAfterScene;
+
+        Load();
+
+        if (OwnedItemsData.Instance != null)
+        {
+            OwnedItemsData.Instance.Load();
+        }
     }
 }
