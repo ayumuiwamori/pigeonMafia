@@ -67,7 +67,7 @@ public class CompassController : MonoBehaviour
                 if (OwnedItemsData.Instance.HasItem(data.requiredItem))
                 {
                     targetToUse = data.target;
-                    break; // Å‰‚Éˆê’v‚µ‚½‚à‚Ì‚ğg‚¤
+                    //break; // Å‰‚Éˆê’v‚µ‚½‚à‚Ì‚ğg‚¤
                 }
             }
         }
