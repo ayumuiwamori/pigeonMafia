@@ -720,15 +720,23 @@ PrefabInstance:
       objectReference: {fileID: 1709574347212344892, guid: 224b6a965a7398c47ba7a34eb7e17e3a, type: 3}
     - target: {fileID: 958431357630163122, guid: 4b2872507402a834ebb7c53624bc16ef, type: 3}
       propertyPath: rewardText
-      value: "Tamako.\u304B\u3089\u30A2\u30A4\u30C6\u30E0\u3092\u624B\u306B\u5165\u308C\u305F"
+      value: "Tamako\u304B\u3089\u30A2\u30A4\u30C6\u30E0\u3092\u624B\u306B\u5165\u308C\u305F"
       objectReference: {fileID: 0}
     - target: {fileID: 958431357630163122, guid: 4b2872507402a834ebb7c53624bc16ef, type: 3}
       propertyPath: rewardItemId
       value: Hint2
       objectReference: {fileID: 0}
     - target: {fileID: 958431357630163122, guid: 4b2872507402a834ebb7c53624bc16ef, type: 3}
+      propertyPath: isBossDialogue
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 958431357630163122, guid: 4b2872507402a834ebb7c53624bc16ef, type: 3}
       propertyPath: rewardItemType
       value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 958431357630163122, guid: 4b2872507402a834ebb7c53624bc16ef, type: 3}
+      propertyPath: victorySceneName
+      value: yuanpeiyu
       objectReference: {fileID: 0}
     - target: {fileID: 958431357630163122, guid: 4b2872507402a834ebb7c53624bc16ef, type: 3}
       propertyPath: dialogues.Array.size
@@ -749,6 +757,10 @@ PrefabInstance:
     - target: {fileID: 958431357630163122, guid: 4b2872507402a834ebb7c53624bc16ef, type: 3}
       propertyPath: 'dialogues.Array.data[3]'
       value: "<Tamako>\n\u4EBA\u9593\u3088\u3001\u5DE5\u5834\u30A8\u30EA\u30A2\u306E\u6A5F\u68B0\u306E\u5F8C\u308D\u306B\u306F\u5C11\u3057\u6CE8\u610F\u3057\u305F\u307B\u3046\u304C\u3044\u3044\u305E\u3002"
+      objectReference: {fileID: 0}
+    - target: {fileID: 958431357630163122, guid: 4b2872507402a834ebb7c53624bc16ef, type: 3}
+      propertyPath: playerSprites.Array.size
+      value: 4
       objectReference: {fileID: 0}
     - target: {fileID: 958431357630163122, guid: 4b2872507402a834ebb7c53624bc16ef, type: 3}
       propertyPath: characterIndex.Array.size
@@ -795,8 +807,20 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 0}
     - target: {fileID: 958431357630163122, guid: 4b2872507402a834ebb7c53624bc16ef, type: 3}
+      propertyPath: characterSpriteIndex.Array.size
+      value: 4
+      objectReference: {fileID: 0}
+    - target: {fileID: 958431357630163122, guid: 4b2872507402a834ebb7c53624bc16ef, type: 3}
       propertyPath: playerSpritePositions.Array.size
       value: 4
+      objectReference: {fileID: 0}
+    - target: {fileID: 958431357630163122, guid: 4b2872507402a834ebb7c53624bc16ef, type: 3}
+      propertyPath: playerSpriteSizes.Array.data[0].x
+      value: 600
+      objectReference: {fileID: 0}
+    - target: {fileID: 958431357630163122, guid: 4b2872507402a834ebb7c53624bc16ef, type: 3}
+      propertyPath: playerSpriteSizes.Array.data[0].y
+      value: 1050
       objectReference: {fileID: 0}
     - target: {fileID: 958431357630163122, guid: 4b2872507402a834ebb7c53624bc16ef, type: 3}
       propertyPath: playerSpriteSizes.Array.data[1].x
@@ -959,6 +983,14 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 6937817954938267909, guid: 447da502146071c4e8443561fa6b3801, type: 3}
     - target: {fileID: 4320251137305870348, guid: 4b2872507402a834ebb7c53624bc16ef, type: 3}
+      propertyPath: m_SizeDelta.x
+      value: 700
+      objectReference: {fileID: 0}
+    - target: {fileID: 4320251137305870348, guid: 4b2872507402a834ebb7c53624bc16ef, type: 3}
+      propertyPath: m_SizeDelta.y
+      value: 1100
+      objectReference: {fileID: 0}
+    - target: {fileID: 4320251137305870348, guid: 4b2872507402a834ebb7c53624bc16ef, type: 3}
       propertyPath: m_LocalScale.x
       value: 3.3
       objectReference: {fileID: 0}
@@ -989,6 +1021,14 @@ PrefabInstance:
     - target: {fileID: 7698190514805316394, guid: 4b2872507402a834ebb7c53624bc16ef, type: 3}
       propertyPath: m_IsActive
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8231259447708941500, guid: 4b2872507402a834ebb7c53624bc16ef, type: 3}
+      propertyPath: m_SizeDelta.x
+      value: 100
+      objectReference: {fileID: 0}
+    - target: {fileID: 8231259447708941500, guid: 4b2872507402a834ebb7c53624bc16ef, type: 3}
+      propertyPath: m_SizeDelta.y
+      value: 100
       objectReference: {fileID: 0}
     - target: {fileID: 8231259447708941500, guid: 4b2872507402a834ebb7c53624bc16ef, type: 3}
       propertyPath: m_LocalScale.x
