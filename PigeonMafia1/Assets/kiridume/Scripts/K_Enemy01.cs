@@ -4,69 +4,62 @@ using System.Collections;
 using DG.Tweening;
 using UnityEngine.UI;
 
+// 戦闘の進行状態
 enum BattleState
 {
-    None,
-    CutInPlaying,
-    Talking,
-    //WaitInput,
-    Transitioning
+    None,            // 何もしていない状態
+    CutInPlaying,    // カットイン演出中
+    Talking,         // 会話中
+    Transitioning    // シーン遷移中
 }
 
+// このスクリプトにはCollider2Dが必須
 [RequireComponent(typeof(Collider2D))]
+
 public class K_Enemy01 : MonoBehaviour
 {
     [Header("敵データ")]
-    [SerializeField] EnemyBattleData enemyData;
+    [SerializeField] EnemyBattleData enemyData;// 敵の設定データ（画像・セリフ・遷移先など）
 
     [Header("演出UI")]
-    [SerializeField] GameObject battleCutInUI;
-    [SerializeField] K_BattleCutInAnimation cutInAnim;
-    [SerializeField] K_BattleRedFlash redFlash;
-    [SerializeField] UIVisibliController uiController;
-    [SerializeField] ItemGetMessageUI messageUI;
+    [SerializeField] GameObject battleCutInUI;         // カットインUI全体
+    [SerializeField] K_BattleCutInAnimation cutInAnim; // カットインアニメーション制御
+    [SerializeField] K_BattleRedFlash redFlash;        // 赤点滅演出
+    [SerializeField] UIVisibliController uiController; // 通常UIの表示制御
+    [SerializeField] ItemGetMessageUI messageUI;       // メッセージ表示UI
 
     [Header("接触時UI")]
-    [SerializeField] GameObject undiscoveredUI;
-    [SerializeField] GameObject discoveryUI;
-    //[SerializeField] GameObject getTextCanvas;
-    [SerializeField] Text text;
+    [SerializeField] GameObject undiscoveredUI; // 未発見表示
+    [SerializeField] GameObject discoveryUI;    // 発見表示
+    [SerializeField] Text text;                 // 頭上テキスト
+
     [Header("表示する文章")]
     [TextArea]
-    [SerializeField] string displayMessage;
+    [SerializeField] string displayMessage; // プレイヤー接触時のテキスト
 
     [Header("非表示にしたい")]
     [SerializeField] GameObject notesInfo;
 
     [Header("出現条件")]
-    [SerializeField] Interect.ItemType requiredItem;
+    [SerializeField] Interect.ItemType requiredItem; // 出現に必要なアイテム
 
     [Header("この敵を消すアイテム（自分の報酬）")]
     [SerializeField] Interect.ItemType clearItem;
 
     [Header("表示制御用")]
-    [SerializeField] GameObject enemyVisualRoot; // 見た目や当たり判定をまとめた親
+    [SerializeField] GameObject enemyVisualRoot; // 見た目や当たり判定
 
-    bool isPlayerInRange = false;
+    bool isPlayerInRange = false; // プレイヤーが範囲内か
 
-    //bool isUnlocked = false;
+    BattleState state = BattleState.None; // 現在の戦闘状態
 
-    BattleState state = BattleState.None;
+    PlayerController player; // プレイヤー参照
 
-    PlayerController player;
-
-    GameObject spawnedEnemyImage;
+    GameObject spawnedEnemyImage; // 会話中に表示する敵画像
 
     void Start()
-    {/*
-        // すでに倒されているなら削除
-        if (K_GameManager.Instance.defeatedEnemyIds.Contains(enemyData.enemyId))
-        {
-            Destroy(gameObject);
-            return;
-        }*/
-
-        // 自分の落としたヒントアイテムをすでに所持していれば削除
+    {
+        // 自分の落とすヒントアイテムをすでに所持していれば削除
         if (OwnedItemsData.Instance != null &&
         OwnedItemsData.Instance.HasItem(clearItem))
         {
@@ -77,6 +70,7 @@ public class K_Enemy01 : MonoBehaviour
         // 出現条件のチェック
         UpdateSpawnState();
 
+        // UI初期状態
         if (undiscoveredUI != null)
             undiscoveredUI.SetActive(true);
 
@@ -96,33 +90,34 @@ public class K_Enemy01 : MonoBehaviour
             return;
         }
 
-        if (OwnedItemsData.Instance == null)
-            return;
-
         // 前の敵のアイテムを持っているか？
         bool hasRequiredItem = OwnedItemsData.Instance.HasItem(requiredItem);
 
+        // 条件を満たしたら表示
         enemyVisualRoot.SetActive(hasRequiredItem);
     }
 
     void Awake()
     {
-        // トリガー化
+        // // Colliderをトリガーにする
         var col = GetComponent<Collider2D>();
         col.isTrigger = true;
     }
 
     void Update()
     {
-
+        // プレイヤーが範囲外なら何もしない
         if (!isPlayerInRange) return;
 
+        // 通常状態のときEキーを押すと → 戦闘開始
         if (state == BattleState.None && Input.GetKeyDown(KeyCode.E))
         {
+            // プレイヤー位置保存（戦闘後戻る用）
             K_GameManager.Instance.SavePlayerPosition(transform);
-            //ID
+            // 現在の敵IDを保存
             K_GameManager.Instance.currentEnemyId = enemyData.enemyId;
 
+            // 戦闘開始コルーチン
             StartCoroutine(StartBattleCoroutine());
         }
     }
@@ -131,12 +126,15 @@ public class K_Enemy01 : MonoBehaviour
     {
         if (!collision.CompareTag("Player")) return;
 
+        // 頭上テキスト表示
         if (text != null)
             text.text = displayMessage;
 
         isPlayerInRange = true;
+        // プレイヤー取得
         player = collision.GetComponent<PlayerController>();
 
+        // 発見状態
         ShowDiscovery();
     }
 
@@ -146,9 +144,11 @@ public class K_Enemy01 : MonoBehaviour
 
         isPlayerInRange = false;
 
+        // 未発見状態
         HideDiscovery();
     }
 
+    // 戦闘開始処理
     IEnumerator StartBattleCoroutine()
     {
         state = BattleState.CutInPlaying;
@@ -159,6 +159,7 @@ public class K_Enemy01 : MonoBehaviour
             K_GameManager.Instance.savedBattery = player.GetCurrentBattery();
             K_GameManager.Instance.hasSavedBattery = true;
 
+            // プレイヤー操作ロック
             player.SetControlLock(true);
         }
 
@@ -183,6 +184,7 @@ public class K_Enemy01 : MonoBehaviour
 
         bool animationFinished = false;
 
+        // 敵画像設定
         if (cutInAnim != null)
         {
             cutInAnim.SetEnemyImage(enemyData.cutInEnemyId);
@@ -200,6 +202,8 @@ public class K_Enemy01 : MonoBehaviour
         // 赤点滅停止
         if (redFlash != null)
             redFlash.Stop();
+
+        // 会話フェーズ
 
         // セリフ表示
         state = BattleState.Talking;
@@ -222,6 +226,7 @@ public class K_Enemy01 : MonoBehaviour
             rect.localScale = enemyData.imageScale;
         }
 
+        // メッセージ表示 → 終了後戦闘
         messageUI.ShowMessage(enemyData.battleMessages, () =>
         {
             if (spawnedEnemyImage != null)
@@ -234,6 +239,7 @@ public class K_Enemy01 : MonoBehaviour
         Time.timeScale = 1f;
     }
 
+    // 戦闘シーンへ遷移
     IEnumerator LoadBattleScene()
     {
         state = BattleState.Transitioning;
@@ -246,6 +252,7 @@ public class K_Enemy01 : MonoBehaviour
         yield break;
     }
 
+    // 発見状態
     void ShowDiscovery()
     {
         if (undiscoveredUI != null)
@@ -264,6 +271,7 @@ public class K_Enemy01 : MonoBehaviour
         }
     }
 
+    // 未発見状態
     void HideDiscovery()
     {
         if (undiscoveredUI != null)

@@ -206,12 +206,6 @@ public class K_GameManager : MonoBehaviour
             StopAllCoroutines();     // ← 重要
             StartCoroutine(FadeIn());
         }
-        /*
-        // シーン内の fadeImage を探す
-        fadeImage = GameObject.Find("Fade")?.GetComponent<Image>();
-
-        if (fadeImage != null)
-            StartCoroutine(FadeIn());*/
     }
 
     public void ResetGameData()

@@ -9,8 +9,8 @@ public class FadeImageBinder : MonoBehaviour
         //K_GameManagerにInstanceが存在しているなら
         if (K_GameManager.Instance != null)
         {
-            //このオブジェクトにアタッチされているImageコンポーネントを取得して
-            //K_GameManagerにフェード用の画像として渡す
+            // このオブジェクトにアタッチされているImageコンポーネントを取得して
+            // K_GameManagerにフェード用の画像として渡す
             K_GameManager.Instance.SetFadeImage(GetComponent<Image>());
         }
     }
