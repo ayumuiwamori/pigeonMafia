@@ -50,33 +50,7 @@ public class BatteryController : MonoBehaviour
     }
 
     void Update()
-    {/*
-        if (K_PlayerOnTrigger && Input.GetKeyDown(KeyCode.E)) //プレイヤーが範囲内にいるときにEキーを押したら
-        {
-            if (player != null && messageUI != null) //プレイヤーとメッセージのUIが存在しているなら
-            {
-                K_PlayerOnTrigger = false; //プレイヤーのトリガー範囲をリセット
-
-                player.SetControlLock(true); //プレイヤーの操作をロック
-
-                player.RechargeBattery(K_rechargeAmount); //バッテリー回復
-
-                SEManager.Instance.Play(SEType.BatteryGet, 0.2f); //取得SE再生
-
-                K_GameManager.Instance.destroyedObjectIds.Add(objectId); //取得済みIDとして登録
-
-                // メッセージ表示
-                messageUI.ShowMessage(
-            new string[] { "バッテリーを拾いました" },
-            () =>
-            {
-                player.SetControlLock(false); //メッセージ終了後にプレイヤーの操作を解放
-                Destroy(gameObject); //オブジェクト削除
-            }
-        );
-            }
-        }*/
-
+    {
         if (!K_PlayerOnTrigger) return;
 
         if (isProcessing) return; // ← 追加
@@ -118,30 +92,7 @@ public class BatteryController : MonoBehaviour
     }
 
     private void OnTriggerEnter2D(Collider2D collision)
-    {/*
-        // プレイヤーにPlayerタグがついているか確認
-        if (collision.CompareTag("Player"))
-        {
-            K_PlayerOnTrigger = true;
-            player = collision.GetComponent<PlayerController>();// PlayerControllerスクリプト参照
-            // 頭上Textを設定
-            if (getText != null)
-                getText.text = TextString;
-        }
-
-        ShowDiscovery();// 発見時UI表示
-        // 頭上UI表示
-        if (getTextCanvas != null)
-            getTextCanvas.SetActive(true);
-        if (!collision.CompareTag("Player")) return; // プレイヤー以外なら終了
-
-        player = collision.GetComponent<PlayerController>(); // PlayerControllerスクリプト参照
-
-        if (getText != null)
-            getText.text = TextString;
-
-        ShowDiscovery();*/
-
+    {
         if (!collision.CompareTag("Player")) return;
 
         K_PlayerOnTrigger = true;
@@ -156,23 +107,7 @@ public class BatteryController : MonoBehaviour
     }
 
     private void OnTriggerExit2D(Collider2D collision)
-    {/*
-        if (collision.CompareTag("Player"))
-        {
-            K_PlayerOnTrigger = false;
-            player = null;
-        }
-
-        HideDiscovery();
-
-        if (getTextCanvas != null)
-            getTextCanvas.SetActive(false);
-        if (!collision.CompareTag("Player")) return;
-
-        player = null;
-
-        HideDiscovery();*/
-
+    {
         if (!collision.CompareTag("Player")) return;
 
         K_PlayerOnTrigger = false;
