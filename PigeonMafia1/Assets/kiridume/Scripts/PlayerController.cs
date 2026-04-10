@@ -5,46 +5,51 @@ using System.Collections;
 
 public class PlayerController : MonoBehaviour
 {
-    public Light2D K_flashlight;
-    private bool K_isFlashlightOn = false;
+    // ライト関連
+    public Light2D K_flashlight; // 懐中電灯
+    private bool K_isFlashlightOn = false; // ON/OFF状態
 
-    public float K_moveSpeed = 2f;
+    // 移動関連
+    public float K_moveSpeed = 2f; // 移動速度
 
-    public float K_maxBattery = 100f;
-    public float K_batteryDrainRate = 5f;
-    public float K_batteryRechargeRate = 2f;
-    private float K_currentBattery;
+    // バッテリー関連
+    public float K_maxBattery = 100f; // 最大バッテリー
+    public float K_batteryDrainRate = 5f; // 消費速度
+    public float K_batteryRechargeRate = 2f; // 回復速度
+    private float K_currentBattery; // 現在のバッテリー
 
-    private Vector3 K_moveDir;
-    private Vector3 K_lastMoveDir = Vector3.down;
+    private Vector3 K_moveDir; // 現在の移動方向
+    private Vector3 K_lastMoveDir = Vector3.down; // 最後に動いた方向
 
+    // ライトの位置（方向ごと）
     public Vector3 K_lightPosRight = new Vector3(0.3f, 0f, 0f);
     public Vector3 K_lightPosLeft = new Vector3(-0.3f, 0f, 0f);
     public Vector3 K_lightPosUp = new Vector3(0f, 0.3f, 0f);
     public Vector3 K_lightPosDown = new Vector3(0f, -0.3f, 0f);
 
+    // バッテリーUI用のライト表示
     public GameObject K_BatteryLightON;
     public GameObject K_BatteryLightOFF;
 
-    [Header("�A�C�e������UI")]
+    [Header("探索用UI")]
     public GameObject detectionUI;
-    private GameObject undiscoveredUI;
-    private GameObject discoveryUI;
+    private GameObject undiscoveredUI; // 未発見表示
+    private GameObject discoveryUI; // 発見表示
 
     public Text K_batteryText;
     public Slider K_batterySlider;
 
     private Animator K_Walk;
 
-    [Header("����")]
-    public float K_footstepInterval = 0.3f;
+    [Header("足音")]
+    public float K_footstepInterval = 0.3f; // 足音間隔
     public float K_footstepPlayTime = 0.1f;
     private float K_footstepTimer;
     private Coroutine K_footstepCoroutine;
 
-    private bool K_hasPlayedBatteryEmptySE = false;
+    private bool K_hasPlayedBatteryEmptySE = false; // バッテリー切れSE再生防止
 
-    bool isControlLocked = false;
+    bool isControlLocked = false; // 操作ロック状態
 
     [Header("バッテリー警告UI")]
     [SerializeField] GameObject lowBatteryCanvas;
@@ -61,18 +66,20 @@ public class PlayerController : MonoBehaviour
     [Header("インタラクションUI")]
     [SerializeField] GameObject interactionUI; // 頭上テキストCanvas
 
-    private int interactionCount = 0;
+    private int interactionCount = 0; // インタラクト対象数
 
     Rigidbody2D rb;
     Vector2 moveInput;
 
     void Start()
     {
+        // セーブデータから位置復元
         if (K_GameManager.Instance != null && K_GameManager.Instance.hasSavedPlayerPosition)
         {
             transform.position = K_GameManager.Instance.savedPlayerPosition;
         }
 
+        // バッテリー復元
         if (K_GameManager.Instance != null && K_GameManager.Instance.hasSavedBattery)
         {
             K_currentBattery = K_GameManager.Instance.savedBattery;
@@ -85,17 +92,20 @@ public class PlayerController : MonoBehaviour
             K_currentBattery = K_maxBattery;
         }
 
+        // 警告UI非表示
         if (lowBatteryCanvas != null)
             lowBatteryCanvas.SetActive(false);
 
         rb = GetComponent<Rigidbody2D>();
         K_Walk = GetComponent<Animator>();
 
+        // ライト初期OFF
         if (K_flashlight != null)
         {
             K_flashlight.enabled = false;
         }
 
+        // バッテリーUI初期化
         if (K_batteryText != null)
         {
             K_batteryText.text = $"Battery: {K_currentBattery:F0}/{K_maxBattery}";
@@ -107,6 +117,7 @@ public class PlayerController : MonoBehaviour
             K_batterySlider.value = K_currentBattery;
         }
 
+        // 探索UI初期化
         if (detectionUI != null)
         {
             undiscoveredUI = detectionUI.transform.Find("Undiscovered")?.gameObject;
@@ -119,6 +130,7 @@ public class PlayerController : MonoBehaviour
 
     void Update()
     {
+        // 操作ロック中は何もしない
         if (isControlLocked)
         {
             // 移動・入力を完全停止
@@ -127,6 +139,7 @@ public class PlayerController : MonoBehaviour
             return;
         }
 
+        // 入力取得（上下移動優先）
         float h = Input.GetAxisRaw("Horizontal");
         float v = Input.GetAxisRaw("Vertical");
 
@@ -137,18 +150,24 @@ public class PlayerController : MonoBehaviour
 
         moveInput = moveInput.normalized;
 
+        // 移動＆アニメーション
         PlayerMove();
+        // ライト制御
         LightMove();
+        // UI更新
         UpdateBatteryUI();
-
+        // ライト方向
         UpdateLightDirection(K_moveDir);
-
+        // 足音
         UpdateFootstep();
+
+        // 所持アイテム表示
         if (Input.GetKeyDown(KeyCode.T))
         {
             ShowOwnedItems();
         }
 
+        // 警告チェック
         CheckBatteryWarnings();
     }
 
@@ -160,11 +179,13 @@ public class PlayerController : MonoBehaviour
             return;
         }
 
+        // Rigidbodyで移動
         rb.linearVelocity = moveInput * K_moveSpeed;
     }
 
     void UpdateFootstep()
     {
+        // 移動しているか判定
         bool isMoving = rb.linearVelocity.magnitude > 0.1f;
 
         if (isMoving)
@@ -173,13 +194,14 @@ public class PlayerController : MonoBehaviour
 
             if (K_footstepTimer <= 0f)
             {
-                // ここで足音SE
+                // 足音SE
                 SEManager.Instance.PlayFootstep();
                 K_footstepTimer = K_footstepInterval;
             }
         }
         else
         {
+            // 停止時は足音止める
             K_footstepTimer = 0f;
             SEManager.Instance.StopFootstep();
         }
@@ -192,6 +214,7 @@ public class PlayerController : MonoBehaviour
         float h = Input.GetAxisRaw("Horizontal");
         float v = Input.GetAxisRaw("Vertical");
 
+        // 4方向移動（上下移動優先）
         if (v != 0)
         {
             K_moveDir = new Vector3(0, v, 0);
@@ -211,8 +234,9 @@ public class PlayerController : MonoBehaviour
             K_moveDir.Normalize();
             K_lastMoveDir = K_moveDir;
 
-            PlayAnimation();
+            PlayAnimation(); // アニメ再生
 
+            // 方向ごとのアニメ切り替え
             if (Mathf.Abs(K_moveDir.x) > Mathf.Abs(K_moveDir.y))
             {
                 if (K_moveDir.x > 0)
@@ -232,6 +256,7 @@ public class PlayerController : MonoBehaviour
         }
         else
         {
+            // 停止時
             StopAnimation();
             UpdateLightDirection(K_lastMoveDir);
         }
@@ -251,6 +276,7 @@ public class PlayerController : MonoBehaviour
 
     void LightMove()
     {
+        // 右クリックでライトON/OFF
         if (Input.GetMouseButtonDown(1))
         {
             if (K_flashlight != null)
@@ -260,6 +286,7 @@ public class PlayerController : MonoBehaviour
                     K_isFlashlightOn = !K_isFlashlightOn;
                     K_flashlight.enabled = K_isFlashlightOn;
 
+                    // SE再生
                     if (K_isFlashlightOn)
                     {
                         SEManager.Instance.Play(SEType.FlashlightOn);
@@ -269,6 +296,7 @@ public class PlayerController : MonoBehaviour
                         SEManager.Instance.Play(SEType.FlashlightOff);
                     }
 
+                    // UI切り替え
                     if (!K_isFlashlightOn)
                     {
                         if (K_BatteryLightON != null) K_BatteryLightON.SetActive(false);
@@ -282,19 +310,24 @@ public class PlayerController : MonoBehaviour
                 }
             }
         }
+
+        // ライトON中はバッテリー消費
         if (K_isFlashlightOn)
         {
             K_currentBattery -= K_batteryDrainRate * Time.deltaTime;
+
             if (K_currentBattery <= 0f)
             {
                 K_currentBattery = 0f;
 
+                // 一度だけSE
                 if (!K_hasPlayedBatteryEmptySE)
                 {
                     SEManager.Instance.Play(SEType.BatteryEmpty, 0.2f);
                     K_hasPlayedBatteryEmptySE = true;
                 }
 
+                // 強制OFF
                 K_isFlashlightOn = false;
                 K_flashlight.enabled = false;
 
@@ -375,34 +408,20 @@ public class PlayerController : MonoBehaviour
 
     void ShowBatteryMessage(string message)
     {
+        // テキスト表示
         if (lowBatteryText != null)
             lowBatteryText.text = message;
 
+        // UI表示
         if (lowBatteryCanvas != null)
             lowBatteryCanvas.SetActive(true);
 
+        // 既存コルーチン停止
         if (lowBatteryCoroutine != null)
             StopCoroutine(lowBatteryCoroutine);
 
+        // 一定時間後に消す
         lowBatteryCoroutine = StartCoroutine(HideLowBatteryAfterTime());
-    }
-
-    void PlayIdleAnimation(Vector3 dir)
-    {
-        if (Mathf.Abs(dir.x) > Mathf.Abs(dir.y))
-        {
-            if (dir.x > 0)
-                K_Walk.Play("IdleRight_Player");
-            else
-                K_Walk.Play("IdleLeft_Player");
-        }
-        else
-        {
-            if (dir.y > 0)
-                K_Walk.Play("IdleUp_Player");
-            else
-                K_Walk.Play("IdleDown_Player");
-        }
     }
 
     void StopAnimation()
@@ -472,24 +491,15 @@ public class PlayerController : MonoBehaviour
     void UpdateInteractionUI()
     {
         Debug.Log("IsOpen: " + K_NotesClick.isOpened);
+
         // ノートが開いているなら常に非表示
         if (K_NotesClick.isOpened)
         {
-            //if (interactionUI != null)
             interactionUI.SetActive(false);
             return;
         }
+
         interactionUI.SetActive(interactionCount > 0);
-        /*if (interactionUI != null)
-            interactionUI.SetActive(interactionCount > 0);*/
-    }
-
-    void GetItem(GameObject item)
-    {
-        Destroy(item);
-
-        if (undiscoveredUI != null) undiscoveredUI.SetActive(true);
-        if (discoveryUI != null) discoveryUI.SetActive(false);
     }
 
     void ShowOwnedItems()
