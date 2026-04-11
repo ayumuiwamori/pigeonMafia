@@ -28,7 +28,6 @@ public class Interect : MonoBehaviour
     private Transform transformCache;
     private bool isPlayerInRange;
 
-    // Awake is called when the script instance is being loaded
     void Awake()
     {
         colliderCache = GetComponent<Collider2D>();
@@ -40,10 +39,9 @@ public class Interect : MonoBehaviour
         }
     }
 
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        // ★ 敵撃破後でなければ出さない
+        // 敵撃破後でなければ出さない
         if (!string.IsNullOrEmpty(requiredEnemyId))
         {
             if (K_GameManager.Instance == null ||
@@ -150,16 +148,11 @@ public class Interect : MonoBehaviour
             Debug.Log("itemIdが空なので追加されていません！");
         }
         OwnedItemsData.Instance.Add(type);
-        //OwnedItemsData.Instance.Save();
 
         foreach (var item in OwnedItemsData.Instance.OwnedItems)
         {
             Debug.Log($"{item.Type}を{item.Number}個所持");
         }
-
-
-        // ★ ここを追加
-        //K_GameManager.Instance?.RefreshAllItemUI();
 
 
         Destroy(gameObject);
