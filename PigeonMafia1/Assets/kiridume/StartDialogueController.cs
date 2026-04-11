@@ -5,14 +5,16 @@ using UnityEngine.SceneManagement;
 
 public class StartDialogueController : MonoBehaviour
 {
+    // UI関連
     [Header("UI")]
-    public GameObject dialogueBox;
-    public Text dialogueText;
-    public GameObject nextIcon;
+    public GameObject dialogueBox; // 会話全体のUI
+    public Text dialogueText; // テキスト表示
+    public GameObject nextIcon; // 「次へ」アイコン
 
+    // キャラクター表示
     [Header("画像")]
-    public Image[] characterImages;
-    public GameObject characterRoot;
+    public Image[] characterImages; // 左右の立ち絵
+    public GameObject characterRoot; // 立ち絵の親オブジェクト
 
     [Header("立ち絵スプライト")]
     public Sprite[] enemySprites;
@@ -27,7 +29,7 @@ public class StartDialogueController : MonoBehaviour
     public Vector2[] enemySpritePositions;
 
     [Header("誰の何番目の立ち絵か")]
-    public int[] characterSpriteIndex;
+    public int[] characterSpriteIndex; // どのスプライトを使うか
 
     [Header("誰が話しているか")]
     public int[] characterIndex;
@@ -37,52 +39,56 @@ public class StartDialogueController : MonoBehaviour
     public string[] dialogues;
 
     [Header("表示設定")]
-    public float charInterval = 0.05f;
-    public float blinkInterval = 0.5f;
+    public float charInterval = 0.05f; // 1文字ずつ表示する速度
+    public float blinkInterval = 0.5f; // 次アイコンの点滅速度
 
     [Header("サウンド")]
     public AudioSource seSource;
-    public AudioClip typeSE;
+    public AudioClip typeSE; // タイピング音
 
     [Header("会話終了後に遷移するシーン")]
     public string nextSceneName;
 
-    Coroutine typingCoroutine;
-    Coroutine blinkCoroutine;
+    Coroutine typingCoroutine; // 文字表示コルーチン
+    Coroutine blinkCoroutine; // 点滅コルーチン
 
-    int dialogueIndex = 0;
-    bool isTyping = false;
-    bool isWaitingInput = false;
-    bool waitForKeyRelease = false;
+    int dialogueIndex = 0; // 現在の会話番号
+    bool isTyping = false; // 文字表示中か
+    bool isWaitingInput = false; // 入力待ちか
+    bool waitForKeyRelease = false; // 押しっぱなし防止
 
-    CanvasGroup nextIconCanvas;
+    CanvasGroup nextIconCanvas; // 透明度制御用
 
     void Start()
     {
-        /*if (characterRoot != null)
-            characterRoot.SetActive(false);*/
+        dialogueBox.SetActive(false); // 会話UI非表示
+        dialogueText.text = ""; // テキスト初期化
 
-        dialogueBox.SetActive(false);
-        dialogueText.text = "";
-
+        // 次アイコン初期化
         if (nextIcon != null)
         {
             nextIcon.SetActive(false);
+
+            // CanvasGroupを取得（なければ追加）
             nextIconCanvas = nextIcon.GetComponent<CanvasGroup>();
             if (nextIconCanvas == null)
                 nextIconCanvas = nextIcon.AddComponent<CanvasGroup>();
         }
 
+        // 全キャラを半透明にする
         for (int i = 0; i < characterImages.Length; i++)
             SetAlpha(characterImages[i], 0.5f);
 
+        // 少し待ってから会話開始
         StartCoroutine(AutoStartDialogue());
     }
 
     void Update()
     {
+        // UIが表示されていないなら何もしない
         if (!dialogueBox.activeSelf) return;
 
+        // 押しっぱなし防止処理
         if (waitForKeyRelease)
         {
             if (!Input.GetKey(KeyCode.E) && !Input.GetMouseButton(0))
@@ -90,17 +96,19 @@ public class StartDialogueController : MonoBehaviour
             return;
         }
 
+        // 入力処理
         if (Input.GetKeyDown(KeyCode.E) || Input.GetMouseButtonDown(0))
         {
             if (isTyping)
-                CompleteTyping();
+                CompleteTyping(); // 文字を一気に表示
             else if (isWaitingInput)
-                NextDialogue();
+                NextDialogue(); // 次へ進む
         }
     }
 
     IEnumerator AutoStartDialogue()
     {
+        // 少し待ってから開始
         yield return new WaitForSeconds(1f);
         StartCoroutine(StartSequence());
     }
@@ -111,7 +119,7 @@ public class StartDialogueController : MonoBehaviour
 
         yield return new WaitForSeconds(1f);
 
-        dialogueBox.SetActive(true);
+        dialogueBox.SetActive(true); // UI表示
 
         if (characterRoot != null)
             characterRoot.SetActive(true);
@@ -122,6 +130,7 @@ public class StartDialogueController : MonoBehaviour
 
     void StartTyping()
     {
+        // 新しいセリフ開始
         dialogueText.text = "";
         isTyping = true;
         isWaitingInput = false;
@@ -129,12 +138,16 @@ public class StartDialogueController : MonoBehaviour
         if (nextIcon != null)
             nextIcon.SetActive(false);
 
+        // 話しているキャラを更新
         ShowCharacter(characterIndex[dialogueIndex]);
+
+        // 1文字ずつ表示開始
         typingCoroutine = StartCoroutine(TypeMessage(dialogues[dialogueIndex]));
     }
 
     IEnumerator TypeMessage(string message)
     {
+        // 1文字ずつ表示
         for (int i = 0; i < message.Length; i++)
         {
             dialogueText.text += message[i];
@@ -146,15 +159,18 @@ public class StartDialogueController : MonoBehaviour
             yield return new WaitForSecondsRealtime(charInterval);
         }
 
+        // 表示完了
         isTyping = false;
         isWaitingInput = true;
 
+        // 次アイコン点滅
         if (nextIcon != null)
             blinkCoroutine = StartCoroutine(BlinkNextIcon());
     }
 
     void CompleteTyping()
     {
+        // スキップ処理（全文表示）
         if (typingCoroutine != null)
             StopCoroutine(typingCoroutine);
 
@@ -168,6 +184,7 @@ public class StartDialogueController : MonoBehaviour
 
     void NextDialogue()
     {
+        // 次のセリフ
         if (blinkCoroutine != null)
             StopCoroutine(blinkCoroutine);
 
@@ -181,12 +198,14 @@ public class StartDialogueController : MonoBehaviour
 
     void EndDialogue()
     {
+        // 会話終了 → シーン遷移
         dialogueBox.SetActive(false);
         SceneManager.LoadScene(nextSceneName);
     }
 
     IEnumerator BlinkNextIcon()
     {
+        // 次アイコンをフェード点滅
         nextIcon.SetActive(true);
         nextIconCanvas.alpha = 0f;
 
@@ -213,6 +232,7 @@ public class StartDialogueController : MonoBehaviour
 
     void ShowCharacter(int speakingIndex)
     {
+        // 話しているキャラを強調表示
         if (characterImages.Length < 2) return;
         if (dialogueIndex >= characterIndex.Length) return;
         if (dialogueIndex >= characterSpriteIndex.Length) return;
@@ -222,7 +242,7 @@ public class StartDialogueController : MonoBehaviour
 
         int spriteIdx = characterSpriteIndex[dialogueIndex];
 
-        // まず両方暗くする
+        // 両方暗くする
         SetAlpha(leftImg, 0.3f);
         SetAlpha(rightImg, 0.3f);
 

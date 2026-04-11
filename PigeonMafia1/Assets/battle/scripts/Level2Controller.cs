@@ -5,15 +5,16 @@ using UnityEngine.SceneManagement;
 
 public class Level2Controller : MonoBehaviour
 {
-    private int missCount = 0;
-    [SerializeField] private int maxMiss = 3;
+    // ミス管理
+    private int missCount = 0; // 現在のミス回数
+    [SerializeField] private int maxMiss = 3; // 許容ミス数
 
     [Header("Miss UI")]
-    [SerializeField] private TextMeshProUGUI missText;
+    [SerializeField] private TextMeshProUGUI missText; // ミス表示
 
     [Header("UI")]
-    public Image directionImage;          // 箭头
-    public TextMeshProUGUI timeText;
+    public Image directionImage; // 矢印画像
+    public TextMeshProUGUI timeText; // 時間表示
     public GameObject restartButton;
 
     [Header("Arrow Sprites")]
@@ -23,25 +24,25 @@ public class Level2Controller : MonoBehaviour
     public Sprite rightArrow;
 
     [Header("Result Images")]
-    public Image winImage;                // 胜利图片
-    public Image loseImage;               // 失败图片
-    public Image greatImage;              // 玩家按对提示图片
+    public Image winImage;
+    public Image loseImage;
+    public Image greatImage;
 
     [Header("Game Settings")]
-    public float gameTime = 10f;
-    public float arrowChangeInterval = 2f;    // 每几秒切换箭头
-    public float greatDisplayTime = 0.5f;     // great图片显示时间
+    public float gameTime = 10f; // 制限時間
+    public float arrowChangeInterval = 2f; // 矢印制限時間
+    public float greatDisplayTime = 0.5f; // Great表示時間
 
     [Header("Audio")]
-    public AudioSource bgmSource;         // 背景音乐
-    public AudioSource seSource;          // 音效播放
-    public AudioClip correctSE;           // 正确按键音效
+    public AudioSource bgmSource;
+    public AudioSource seSource;
+    public AudioClip correctSE;
 
     [Header("Time Slider")]
-    [SerializeField] private Slider timeSlider;
+    [SerializeField] private Slider timeSlider; // 全体時間
 
     [Header("Arrow Time Slider")]
-    [SerializeField] private Slider arrowTimeSlider;
+    [SerializeField] private Slider arrowTimeSlider; // 矢印時間
 
     [Header("Fade")]
     [SerializeField] Image fadeImage;
@@ -50,12 +51,14 @@ public class Level2Controller : MonoBehaviour
     [SerializeField] AudioClip winSE;
     [SerializeField] AudioClip loseSE;
 
-    private bool isWaitingForInput = false;
-    private bool finalIsWin = false;
+    private bool isWaitingForInput = false; // 勝利後クリック待ち
+    private bool finalIsWin = false; // 勝敗結果
 
-    private float timer;
-    private float arrowTimer;
+    private float timer; // 全体タイマー
+    private float arrowTimer; // 矢印タイマー
     private bool isGameOver = false;
+
+    // 正解キー
     private KeyCode correctKey1;
     private KeyCode correctKey2;
 
@@ -78,6 +81,7 @@ public class Level2Controller : MonoBehaviour
         if (bgmSource != null)
             bgmSource.Play();
 
+        // 最初の矢印生成
         NextArrow();
     }
 
@@ -94,7 +98,7 @@ public class Level2Controller : MonoBehaviour
 
         if (isGameOver) return;
 
-        // 游戏倒计时
+        // 全体時間カウント
         timer -= Time.deltaTime;
 
         if (timeText != null)
@@ -111,7 +115,7 @@ public class Level2Controller : MonoBehaviour
             return;
         }
 
-        // 箭头倒计时
+        // 矢印制限時間
         arrowTimer -= Time.deltaTime;
 
         if (arrowTimeSlider != null)
@@ -119,16 +123,19 @@ public class Level2Controller : MonoBehaviour
             arrowTimeSlider.value = Mathf.Clamp01(arrowTimer / arrowChangeInterval);
         }
 
+        // 入力間に合わなかった → 負け
         if (arrowTimer <= 0)
         {
-            Lose(); // 超时未按
+            Lose();
         }
 
+        // 入力チェック
         CheckInput();
     }
 
     void NextArrow()
     {
+        // ランダムで矢印を決定
         int r = Random.Range(0, 4);
 
         switch (r)
@@ -155,6 +162,7 @@ public class Level2Controller : MonoBehaviour
                 break;
         }
 
+        // タイマーリセット
         arrowTimer = arrowChangeInterval;
 
         if (arrowTimeSlider != null)
@@ -165,18 +173,21 @@ public class Level2Controller : MonoBehaviour
     {
         if (Input.anyKeyDown)
         {
+            // 正解
             if (Input.GetKeyDown(correctKey1) || Input.GetKeyDown(correctKey2))
             {
-                // 播放正确音效
+                // SE再生
                 if (seSource != null && correctSE != null)
                     seSource.PlayOneShot(correctSE);
 
-                // 显示 Great 图片
+                // Great表示
                 if (greatImage != null)
                     StartCoroutine(ShowGreat());
 
+                // 次の矢印へ
                 NextArrow();
             }
+            // 不正解
             else if (Input.GetKeyDown(KeyCode.W) ||
                      Input.GetKeyDown(KeyCode.A) ||
                      Input.GetKeyDown(KeyCode.S) ||
@@ -195,6 +206,7 @@ public class Level2Controller : MonoBehaviour
 
                 Debug.Log("ミス回数: " + missCount);
 
+                // ミス上限で敗北
                 if (missCount >= maxMiss)
                 {
                     Lose();
@@ -205,6 +217,7 @@ public class Level2Controller : MonoBehaviour
 
     System.Collections.IEnumerator ShowGreat()
     {
+        // 一瞬Great表示
         greatImage.gameObject.SetActive(true);
         yield return new WaitForSeconds(greatDisplayTime);
         greatImage.gameObject.SetActive(false);
@@ -244,18 +257,19 @@ public class Level2Controller : MonoBehaviour
         if (seSource != null && loseSE != null)
             seSource.PlayOneShot(loseSE, 1.5f);
 
-        //isWaitingForInput = true;
         // 敗北時はクリック待ちしない
         isWaitingForInput = false;
     }
 
     public void Restart()
     {
+        // リスタート
         SceneManager.LoadScene(SceneManager.GetActiveScene().name);
     }
 
     void ReturnToMap()
     {
+        // フェードして戻る
         StartCoroutine(FadeAndLoad());
     }
 
@@ -275,7 +289,7 @@ public class Level2Controller : MonoBehaviour
             yield return null;
         }
 
-        // ▼ 勝利時の登録処理
+        // 勝利時データ保存
         if (finalIsWin && K_GameManager.Instance != null)
         {
             string enemyId = K_GameManager.Instance.currentEnemyId;
@@ -300,6 +314,7 @@ public class Level2Controller : MonoBehaviour
 
     System.Collections.IEnumerator FadeAndLoadFromExit()
     {
+        // EXIT用フェード
         float timer = 0f;
         Color color = fadeImage.color;
 
