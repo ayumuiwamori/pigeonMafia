@@ -73,7 +73,7 @@ public class ItemGetMessageUI : MonoBehaviour
             bgmAudioSource.PlayOneShot(enemyMessageBGM);
         }
 
-        waitForKeyRelease = true; // Å© í«â¡
+        waitForKeyRelease = true;
 
         StartTyping();
     }

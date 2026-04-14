@@ -27,9 +27,6 @@ public class PressEMessageZone : MonoBehaviour
     [Header("参照")]
     [SerializeField] ItemGetMessageUI messageUI;
 
-    /*[Header("NPC画像")]
-    [SerializeField] GameObject npcImage;*/
-
     [Header("会話中の画像切り替え設定")]
     [SerializeField] NPCImageChange[] imageChanges;
 
@@ -48,9 +45,6 @@ public class PressEMessageZone : MonoBehaviour
     {
         if (textCanvas != null)
             textCanvas.SetActive(false);
-
-        /*if (npcImage != null)
-            npcImage.SetActive(false);   // 画像非表示*/
 
         player = FindFirstObjectByType<PlayerController>();
     }
@@ -80,11 +74,6 @@ public class PressEMessageZone : MonoBehaviour
         {
             ShowMessage();
         }
-
-        /*if (isMessageShowing && messageUI != null)
-        {
-            UpdateNPCImage();
-        }*/
     }
 
     void ShowMessage()
@@ -94,10 +83,6 @@ public class PressEMessageZone : MonoBehaviour
         // プレイヤー操作ロック
         if (player != null)
             player.SetControlLock(true);
-
-        /*// NPC画像表示
-        if (npcImage != null)
-            npcImage.SetActive(true);*/
 
         if (textCanvas != null)
             textCanvas.SetActive(false);
@@ -111,7 +96,7 @@ public class PressEMessageZone : MonoBehaviour
 
             isMessageShowing = false;
 
-            inputBlockTimer = 0.2f;   // ← 追加（0.2秒だけ受付しない）
+            inputBlockTimer = 0.2f;   // 0.2秒だけ受付しない
 
             if (isPlayerInside && textCanvas != null)
                 textCanvas.SetActive(true);
@@ -128,7 +113,7 @@ public class PressEMessageZone : MonoBehaviour
         {
             if (change.messageIndex == current)
             {
-                HideAllNPCImages();   // ← 先に全部消す
+                HideAllNPCImages();   // 先に全部消す
 
                 // 該当画像だけ表示
                 if (change.image != null)
@@ -141,9 +126,6 @@ public class PressEMessageZone : MonoBehaviour
 
     void HideAllNPCImages()
     {
-        /*if (npcImage != null)
-            npcImage.SetActive(false);*/
-
         if (imageChanges == null) return;
 
         foreach (var c in imageChanges)

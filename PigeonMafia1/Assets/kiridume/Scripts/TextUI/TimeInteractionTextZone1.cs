@@ -21,7 +21,7 @@ public class TimeInteractionTextZone : MonoBehaviour
 
     void Awake()
     {
-        // Trigger ‘O’ñ
+        // Trigger
         GetComponent<Collider2D>().isTrigger = true;
     }
 
